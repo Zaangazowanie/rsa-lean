@@ -109,6 +109,30 @@
     }
   }
 
+  // ---- every section at a glance: two views, and a card on hover
+  const atlas = $("#atlas");
+  if (atlas) {
+    const grid = $(".atlas-grid", atlas), card = $(".tcard", atlas);
+    atlas.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+      atlas.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+      const v = b.dataset.view;
+      grid.classList.toggle("v-hard-on", v === "hard"); grid.classList.toggle("v-last-on", v === "last");
+      $(".v-hard", atlas).hidden = v !== "hard"; $(".v-last", atlas).hidden = v !== "last";
+    }));
+    grid.addEventListener("mouseover", ev => {
+      const t = ev.target.closest(".tile"); if (!t) return;
+      const f = +t.dataset.f;
+      card.innerHTML = `<small>${esc(t.dataset.l)}</small><b>${esc(t.dataset.h)}</b>To change it: ${esc(t.dataset.req)}.
+        <div class="m">${esc(t.dataset.when)}${f ? ` · ${f} finding${f > 1 ? "s" : ""}` : ""}</div>`;
+      card.hidden = false;
+      const a = atlas.getBoundingClientRect(), r = t.getBoundingClientRect();
+      let x = r.left - a.left, y = r.bottom - a.top + 8;
+      if (x + 300 > a.width) x = a.width - 300;
+      card.style.left = Math.max(0, x) + "px"; card.style.top = y + "px";
+    });
+    grid.addEventListener("mouseleave", () => { card.hidden = true; });
+  }
+
   // ---- explore: every word of the Constitution, coloured by who wrote it, with the findings woven in
   const cloth = $("#cloth");
   if (!cloth) return;

@@ -844,6 +844,70 @@ FIND_SHORT = [
     "Floor-crossing was written into sections 46 and 105 in 2003 and taken out in 2009; both now read exactly as in 1996.",
 ]
 
+def grid_html():
+    """Every section and schedule as a tile, in chapters: coloured by what s 74 requires to change it, or by the
+    amendment that last changed it."""
+    fl = findings_list()
+    nfind = {}
+    for i, ids in enumerate(FIND_AT):
+        for pid in ids:
+            nfind[pid] = nfind.get(pid, 0) + 1
+    def tier(p):
+        if p["id"] in ("s1", "s74"):
+            return "t1"
+        if p["kind"] == "section" and p["chapter"] == 2:
+            return "t2"
+        return "t3"
+    def provincial(p):
+        # s 74(3)(b): affects the NCOP, alters provincial boundaries, powers, functions or institutions, or deals
+        # specifically with a provincial matter. Marked only where that is plain from the words.
+        return (p.get("part") == "National Council of Provinces" or (p["kind"] == "section" and p["chapter"] == 6)
+                or p["id"] in ("sch1A", "sch4", "sch5"))
+    TIER = {"t1": "75 per cent of the Assembly and six provinces", "t2": "two thirds of the Assembly and six provinces",
+            "t3": "two thirds of the Assembly"}
+    rows, counts = [], {"t1": 0, "t2": 0, "t3": 0, "prov": 0}
+    chapters = {}
+    for p in provs:
+        if p["kind"] == "preamble":
+            continue
+        chapters.setdefault((p["chapter"], p["chapterTitle"] if p["kind"] == "section" else "Schedules"), []).append(p)
+    for (c, t), ps in sorted(chapters.items(), key=lambda x: x[0][0]):
+        cells = []
+        for p in ps:
+            tr = tier(p)
+            prov = tr == "t3" and provincial(p)
+            counts[tr] += 1
+            counts["prov"] += prov
+            v = VERS.get(p["id"])
+            last = v["steps"][-1]["n"] if v and v["steps"] else 0
+            if p["id"] in ("sch6A", "sch6B"):
+                last = v["steps"][-1]["n"]
+            lab = p["num"] if p["kind"] == "section" else "Sch " + p["num"]
+            req = TIER[tr] + (" (s 74(1) only; the rest of s 74 needs two thirds)" if p["id"] == "s74" else "") + \
+                  ("; six provinces as well, as it deals with the provinces or the NCOP (s 74(3)(b))" if prov else "")
+            when = (f"last changed by the {ORD[last]} Amendment, {LT[last]['date'][:4]}" if last else "never amended since 1997")
+            if p["repealed"]:
+                when = f"repealed by the {ORD[last]} Amendment, {LT[last]['date'][:4]}"
+            data = (f'data-h="{e(p["heading"])}" data-req="{e(req)}" data-when="{e(when)}" '
+                    f'data-f="{nfind.get(p["id"], 0)}" data-l="{e(label(p["id"]))}"')
+            cls = f"tile {tr}{' prov' if prov else ''} {era(last) if last else 'e-none'}{' rep' if p['repealed'] else ''}{' part' if p['id'] == 's74' else ''}"
+            cells.append(f'<a class="{cls}" href="{url(p["id"])}" {data}>{e(lab)}</a>')
+        head = (f'<span>Chapter {c}</span>{e(t)}' if c and c <= 14 else '<span>Schedules</span>')
+        rows.append(f'<div class="grow2"><p>{head}</p><div class="cells2">{"".join(cells)}</div></div>')
+    eras = "".join(f'<li class="{c}"><i></i>{e(x["label"])}</li>' for x, (_, _, c) in zip(threads["eras"], ERA) if c != "e0")
+    return f"""
+<section class="narrow wide atlas" id="atlas">
+  <h2>Every section, at a glance</h2>
+  <div class="tabs" role="tablist"><button type="button" class="on" data-view="hard">How hard to change</button><button type="button" data-view="last">Last changed by Parliament</button></div>
+  <ul class="legend v-hard"><li class="t1"><i></i><b>{counts['t1']}</b> need 75 per cent and six provinces</li>
+    <li class="t2"><i></i><b>{counts['t2']}</b> need two thirds and six provinces (Bill of Rights)</li>
+    <li class="t3"><i></i><b>{counts['t3']}</b> need two thirds of the Assembly</li>
+    <li class="pv"><i></i><b>{counts['prov']}</b> of those plainly need six provinces too (s 74(3)(b)): <a href="/s/74/">see why</a></li></ul>
+  <ul class="legend v-last" hidden><li class="e-none"><i></i>never amended since 1997</li>{eras}<li class="rp"><i></i>repealed</li></ul>
+  <div class="atlas-grid v-hard-on">{"".join(rows)}</div>
+  <div class="tcard" hidden></div>
+</section>"""
+
 def home_html():
     s = stats_all()
     fl = findings_list()
@@ -870,6 +934,8 @@ def home_html():
   <ol class="finds">{finds}</ol>
   <p class="meta"><a href="/findings/">The findings in full, with the Lean proofs</a></p>
 </section>
+
+{grid_html()}
 
 <section class="explore">
   <h2>How the text changed, amendment by amendment</h2>
