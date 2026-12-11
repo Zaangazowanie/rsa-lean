@@ -135,6 +135,17 @@ FINDINGS = [
      "lower-cases two words in section 47, and runs the Schedule on after section 115.", []),
 ]
 
+SHORT = [
+    "The proclamations that brought POPIA into force cover every section once, except section 115, which neither names.",
+    "The Regulator moved the date to 1 February 2022; the government's POPIA page still says 1 July 2021.",
+    "The Information Regulator was set up in 2014; the rules it enforces only started on 1 July 2020.",
+    "Twelve offences, each with exactly one maximum penalty: seven up to ten years, five up to twelve months.",
+    "Objecting stops processing based on legitimate interests, but not processing needed for a contract or required by law.",
+    "Without consent, marketing by SMS or e-mail needs a customer from a sale, own similar products and a free opt-out.",
+    "Section 4's list of the eight conditions and Chapter 3's headings agree exactly, covering sections 8 to 25.",
+    "The Laws.Africa copy leaves words out of section 82(2); the gazette has them.",
+]
+
 def build(page, write, e, stmts, out, numbers):
     pst = [s for s in stmts if s["popia"]]
     names = {s["name"] for s in pst}
@@ -169,7 +180,7 @@ def build(page, write, e, stmts, out, numbers):
             split = " split" if n in START and len({i["day"] for _, i in START[n]}) > 1 else ""
             cells.append(f'<a class="cell {cls}{split}" href="{url(p["id"])}" title="s {n}. {e(p["heading"])}">{n}</a>')
         grid.append(f'<div class="grow"><p><span>Chapter {c}</span> {e(t)}</p><div class="cells">{"".join(cells)}</div></div>')
-    finds = "".join(f'<li><span class="fn">{i + 1}</span><div><a href="/popia/findings/#{fid}">{e(t)}</a><p>{e(x.split(". ")[0] + ".")}</p></div></li>'
+    finds = "".join(f'<li><span class="fn">{i + 1}</span><div><a href="/popia/findings/#{fid}">{e(t)}</a><p>{e(SHORT[i])}</p></div></li>'
                     for i, (fid, t, x, _) in enumerate(FINDINGS))
     starts = [("s11", "Section 11", "The six grounds for processing, and the right to object."),
               ("s26", "Section 26", "Special personal information: what may not be processed."),
