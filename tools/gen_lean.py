@@ -88,8 +88,14 @@ def gen_versions(provs, versions, amends, groups):
             counts["provisions"] += 1
             nm, name = ident(pid), (f"section {p['num']}" if p["kind"] == "section" else f"Schedule {p['num']}")
             vs = v["versions"]
-            lines.append(f"/-- {name.capitalize()} as it took effect on 4 February 1997. -/")
-            lines.append(f"def {nm}_1996 : Text := {law(vs[0]['text'])}")
+            if v.get("inserted"):
+                # inserted by an Act: the chain starts from nothing, and the first step is the insertion
+                vs = [{"n": 0, "text": ""}] + vs
+                lines.append(f"/-- {name.capitalize()} was not in the Constitution as adopted: it starts empty. -/")
+                lines.append(f"def {nm}_1996 : Text := law!\"\"")
+            else:
+                lines.append(f"/-- {name.capitalize()} as it took effect on 4 February 1997. -/")
+                lines.append(f"def {nm}_1996 : Text := {law(vs[0]['text'])}")
             lines.append("")
             if pid == "s6":
                 lines.append("/-- Section 6 read the same from 1997 until the Eighteenth Amendment: the 2026 print is that text. -/")
@@ -116,7 +122,7 @@ def gen_versions(provs, versions, amends, groups):
             if names:
                 lines.append(f"/-- The whole history of {name}: every Act in turn, from 1997 to today. -/")
                 lines.append(f"theorem {nm}_history : replaysTo ({' ++ '.join(names)}) {nm}_1996 {nm}.text = true := by decide +kernel")
-                if vs[0]["text"] == vs[-1]["text"]:
+                if vs[0]["text"] == vs[-1]["text"] and not v.get("inserted"):
                     lines.append(f"/-- Amended {len(names)} times, {name} reads today exactly as it did in 1997. -/")
                     lines.append(f"theorem {nm}_back_to_1996 : {nm}_1996.same {nm}.text = true := by decide +kernel")
             else:

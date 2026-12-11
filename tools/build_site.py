@@ -40,7 +40,7 @@ def version_runs(pid):
     for k, ver in enumerate(v["versions"]):
         paras = version_paras(ver["text"], kind)
         runs = authorship(v["versions"][:k + 1], paras)
-        res.append({"n": ver["n"], "d": ver["date"], "paras": paras,
+        res.append({"n": ver["n"], "d": ver["date"], "paras": paras, "text": ver["text"],
                     "runs": [[[r["w"], r["by"]] for r in runs.get(str(i), [])] for i in range(len(paras))]})
     return res
 
@@ -354,6 +354,9 @@ def paths_from_labels(paras):
 
 def render_version(ver):
     """One version of an amended provision, each Act's words marked."""
+    if not ver["text"]:
+        return (f'<p class="vnote">Not in the Constitution on this day: repealed by the '
+                f'<a href="/amendments/#a{ver["n"]}">{e(LT[ver["n"]]["title"])}</a>, in force {e(day_str(LT[ver["n"]]["date"]))}.</p>')
     paras = [dict(x) for x in ver["paras"]]
     paths_from_labels(paras)
     out = []
@@ -434,7 +437,8 @@ def build():
         if p["id"] not in VERS:
             continue
         vr = version_runs(p["id"])
-        p["vs"] = [{"n": x["n"], "d": x["d"], "q": [[pa["label"], rn] for pa, rn in zip(x["paras"], x["runs"])]} for x in vr]
+        p["vs"] = [{"n": x["n"], "d": x["d"], "q": [[pa["label"], rn] for pa, rn in zip(x["paras"], x["runs"])] if x["text"] else []}
+                   for x in vr]
         v = VERS[p["id"]]
         hist[p["id"]] = {"t": [x["text"] for x in v["versions"]],
                          "steps": [{"n": st["n"], "e": [[ed["old"], ed["new"]] for ed in st["edits"]]} for st in v["steps"]],
@@ -574,12 +578,23 @@ def build_provision(p):
         vr = version_runs(pid)
         asat["versions"] = [{"d": x["d"], "n": x["n"]} for x in vr]
         asat.pop("exactBefore", None)
+        # a repealed provision opens on its last words in force
+        shown = len(vr) - 1 if vr[-1]["text"] or len(vr) == 1 else len(vr) - 2
+        asat["shown"] = shown
         versions_html = "".join(
-            f'<div class="text version" data-from="{x["d"]}" data-n="{x["n"]}"{"" if k == len(vr) - 1 else " hidden"}>\n'
+            f'<div class="text version" data-from="{x["d"]}" data-n="{x["n"]}"{"" if k == shown else " hidden"}>\n'
             + render_version(x) + "\n</div>" for k, x in enumerate(vr))
+        if VERS[pid].get("inserted"):
+            asat["inserted"] = True
+            if VERS[pid].get("note"):
+                prev_text = f'<p class="vnote">{e(VERS[pid]["note"])}</p>'
+        if p["repealed"]:
+            last_in = vr[shown]
+            status = (f"Repealed on {day_str(vr[-1]['d'])}. Shown as it stood from {day_str(last_in['d'])}; "
+                      "pick a date to see it at any time it was in force. Each Act’s words are marked in its colour.")
         changes = changes_html(pid)
         nsteps = len(VERS[pid]["steps"])
-        if nsteps:
+        if nsteps and not p["repealed"]:
             last = VERS[pid]["steps"][-1]["n"]
             status = (f"Amended by {nsteps} Act{'s' if nsteps > 1 else ''}. In this form since "
                       f"{day_str(LT[last]['date'])}. Each Act’s words are marked in its colour.")

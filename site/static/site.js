@@ -35,14 +35,22 @@
       let k = -1;
       info.versions.forEach((v, i) => { if (v.d <= d) k = i; });
       blocks.forEach((b, i) => { b.hidden = i !== Math.max(0, k); b.classList.toggle("dim", k < 0); });
-      if (k < 0) out.textContent = "The Constitution took effect on 4 February 1997. Before that, the interim Constitution (Act 200 of 1993) applied.";
+      if (k < 0) out.textContent = info.inserted ? `Not yet in the Constitution on that day: the ${ORDA[info.versions[0].n]} Amendment inserted it on ${fmt(info.versions[0].d)}.`
+                                                 : "The Constitution took effect on 4 February 1997. Before that, the interim Constitution (Act 200 of 1993) applied.";
       else {
         const v = info.versions[k], nxt = info.versions[k + 1];
-        out.textContent = (v.n ? `The words in force on that day, as amended by the ${ORDA[v.n]} Amendment` : "The words in force on that day, as the section took effect in 1997")
-          + (nxt ? `, until the ${ORDA[nxt.n]} Amendment on ${fmt(nxt.d)}.` : ". This is today’s text.");
+        out.dataset.lead = blocks[k] && blocks[k].querySelector(".vnote") && !blocks[k].querySelector("p:not(.vnote)") ? "Repealed" : "";
+        out.textContent = (out.dataset.lead ? "Repealed by then"
+          : info.inserted && k === 0 ? `The words as the ${ORDA[v.n]} Amendment inserted them`
+          : v.n ? `The words in force on that day, as amended by the ${ORDA[v.n]} Amendment` : "The words in force on that day, as the section took effect in 1997")
+          + (/^Repealed/.test(out.dataset.lead || "") ? "." : nxt ? `, until the ${ORDA[nxt.n]} Amendment on ${fmt(nxt.d)}.` : ". This is today’s text.");
       }
     };
-    if (info.versions) { input.addEventListener("input", showV); showV(); }
+    if (info.versions) {
+      input.addEventListener("input", showV);
+      if (info.shown !== info.versions.length - 1) { input.value = info.versions[info.shown].d; }
+      showV();
+    }
     const show = () => {
       const d = input.value || today;
       const pending = info.history.filter(h => !h.date || h.date > d);
@@ -140,7 +148,7 @@
   // an amended provision: the version in force on day d, and who wrote each of its words as at then
   const verAt = (p, d) => { let k = 0; p.vs.forEach((v, i) => { if (v.d <= d) k = i; }); return k; };
   function versionRuns(p, d) {
-    if (d < "1997-02-04") return [];
+    if (d < p.vs[0].d) return [];
     const k = verAt(p, d), last = k === p.vs.length - 1;
     p._vq = p._vq || [];
     if (!p._vq[k]) {

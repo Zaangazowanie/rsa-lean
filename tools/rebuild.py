@@ -312,6 +312,21 @@ def main():
         if len(vs) > 1 or silent or slip:
             out[pid] = {"versions": vs, "steps": steps, "runs": runs, "silent": silent, "slip": slip,
                         "hunks": [{k: v for k, v in h.items() if k not in ("a", "b", "eq")} for h in hunks if not h["eq"]]}
+    # provisions an Act inserted (Schedules 1A, 6A and 6B): their words from the Acts (tools/inserted.py)
+    ins = json.loads((D / "inserted.json").read_text()) if (D / "inserted.json").exists() else {}
+    for pid, spec in ins.items():
+        if pid.startswith("_"):
+            continue
+        p = next(x for x in provs if x["id"] == pid)
+        today = ptext(p["paras"])
+        vs = [{"n": v["n"], "date": DATE[v["n"]], "text": v["text"], "src": v["src"]} for v in spec["versions"]]
+        assert vs[-1]["text"] == today, pid
+        steps = [{"n": vs[0]["n"], "edits": edits_between("", vs[0]["text"])}] + \
+                [{"n": vs[i + 1]["n"], "edits": edits_between(vs[i]["text"], vs[i + 1]["text"])} for i in range(len(vs) - 1)]
+        lines = vs[-1]["text"].split("\n") if vs[-1]["text"] else []
+        out[pid] = {"versions": vs, "steps": steps, "inserted": True, "note": spec.get("note"),
+                    "runs": authorship(vs, [{"label": "", "text": l} for l in lines]) if lines else {},
+                    "silent": [], "slip": None, "hunks": []}
     res = {"provisions": out, "variants": variants, "unresolved": unresolved}
     (D / "versions.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(f"{len(out)} amended provisions rebuilt; {sum(len(v['steps']) for v in out.values())} steps; "
