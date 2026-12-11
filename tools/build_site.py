@@ -805,7 +805,7 @@ subsection was changed by two Acts, the words in between are taken from the Acts
 Act’s edits turn one version into the next, and that the last is today’s text. That is how the Explore view and every
 section page know who wrote each word, and what the text said on any day since 4 February 1997. Every provision no Act
 touched is checked against the 1996 text word for word; the only differences are layout and a handful of spellings.
-Schedules 6A and 6B (floor-crossing, 2003 to 2009) and Schedule 1A are counted but their words are not yet rebuilt.</p>
+Schedules 6A and 6B (floor-crossing, 2002 to 2009) and Schedule 1A are rebuilt from the Acts that inserted them, from insertion to repeal.</p>
 <h2>What Lean cannot do</h2>
 <p>Lean checks structure and consistency. It cannot say whether a limitation of a right is reasonable and justifiable,
 or what a court would decide. That weighing is an input to the s 36 model, not something it computes.</p>

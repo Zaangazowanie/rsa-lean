@@ -11,6 +11,7 @@ jobs:
       - name: Regenerate the 1996 text, the version history and the Lean, and fail if any differs from what is committed
         run: |
           python3 tools/base1996.py
+          python3 tools/inserted.py
           python3 tools/rebuild.py
           python3 tools/gen_lean.py
           git diff --exit-code -- RsaLean data
