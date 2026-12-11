@@ -33,6 +33,10 @@ def main():
     total = bad = ext = 0
     for p in P:
         refs = []
+        if p["id"] == "sch":
+            # the Schedule quotes amendments to other Acts: its references are theirs, not POPIA's
+            p["refs"] = []
+            continue
         for x in p["paras"]:
             t = x["text"]
             here_sub = x["path"].split(".")[0] if x["path"] and re.match(r"^\d", x["path"]) else ""

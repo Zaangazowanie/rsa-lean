@@ -168,13 +168,16 @@ def about(st):
     return ids
 
 for st in stmts:
-    st["about"] = sorted(about(st))
+    st["popia"] = "/Popia" in st["file"]
+    st["about"] = [] if st["popia"] else sorted(about(st))
 by_prov = {}
 for st in stmts:
     for i in st["about"]:
         by_prov.setdefault(i, []).append(st)
 
 stats = json.loads(subprocess.run([sys.executable, str(ROOT / "tools/stats.py")], capture_output=True, text=True).stdout)
+# the Constitution's numbers on its pages; POPIA has its own
+stats["theorems"], stats["lines"] = stats["constitution"]["theorems"], stats["constitution"]["lines"]
 nrefs = sum(1 for p in provs for r in p.get("refs", []) if r["ok"])
 nbad = sum(1 for p in provs for r in p.get("refs", []) if not r["ok"])
 nsec = sum(p["kind"] == "section" for p in provs)
@@ -203,7 +206,7 @@ LT = {a["n"]: a for a in threads["amendments"]}
 # ---------------------------------------------------------------------------------------------- layout
 CSS_V = "11"
 NAV = [("/", "Explore"), ("/constitution/", "Read"), ("/amendments/", "Amendments"), ("/checks/", "Checks"),
-       ("/findings/", "Findings"), ("/verify/", "Verify")]
+       ("/findings/", "Findings"), ("/verify/", "Verify"), ("/popia/", "POPIA")]
 
 def page(title, body, desc="", path="/", cls=""):
     canon = SITE + path
@@ -507,12 +510,15 @@ def build():
     # checks
     groups = {}
     for st in stmts:
-        g = st["file"].split("/")[-1].replace(".lean", "")
+        if st["popia"]:
+            continue
+        g = "Versions" if "/History/" in st["file"] else st["file"].split("/")[-1].replace(".lean", "")
         groups.setdefault(g, []).append(st)
-    order = ["Amending", "Emergency", "Limitation", "Powers", "Eighteenth", "History", "Anchors", "Refs"]
+    order = ["Amending", "Emergency", "Limitation", "Powers", "Eighteenth", "Versions", "History", "Anchors", "Refs"]
     gtitle = {"Amending": "Section 74: amending the Constitution", "Emergency": "Section 37: states of emergency",
               "Limitation": "Section 36: limitation of rights", "Powers": "Separation of powers",
               "Eighteenth": "The Eighteenth Amendment, word for word", "History": "The amendment history",
+              "Versions": "Every amendment, word for word, from 1996 to today",
               "Anchors": "The exact words each model rests on", "Refs": "Cross-references"}
     secs = []
     for g in order + [g for g in groups if g not in order]:
@@ -549,6 +555,11 @@ def build():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{u}</loc></url>" for u in sm) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    import popia_site
+    popia_site.build(page, write, e, stmts, OUT, {"theorems": stats["popia"]["theorems"], "sorry": stats["sorry"]})
+    sm2 = [SITE + u for u in ["/popia/", "/popia/read/", "/popia/checks/", "/popia/findings/"]] + \
+          [SITE + popia_site.url(p["id"]) for p in popia_site.P]
+    (OUT / "sitemap.xml").write_text((OUT / "sitemap.xml").read_text().replace("</urlset>", "".join(f"<url><loc>{u}</loc></url>" for u in sm2) + "</urlset>"))
     print(f"built {sum(1 for _ in OUT.rglob('*.html'))} pages into {OUT}")
 
 def build_provision(p):

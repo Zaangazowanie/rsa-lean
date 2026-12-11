@@ -198,13 +198,11 @@ theorem s112_refs : popia.provisionOk p_s112 = true := by decide +kernel
 theorem s113_refs : popia.provisionOk p_s113 = true := by decide +kernel
 /-- The 2 references in s114 resolve, quoted from its text. -/
 theorem s114_refs : popia.provisionOk p_s114 = true := by decide +kernel
-/-- The 86 references in sch resolve, quoted from its text. -/
-theorem sch_refs : popia.provisionOk p_sch = true := by decide +kernel
 
 theorem keys_unique : popia.keysUnique = true := by decide +kernel
 
-/-- POPIA makes 503 references to its own sections, subsections and chapters. -/
-theorem ref_count : popia.refCount = 503 := by decide +kernel
+/-- POPIA makes 417 references to its own sections, subsections and chapters. -/
+theorem ref_count : popia.refCount = 417 := by decide +kernel
 
 /-- Every one of them resolves. -/
 theorem all_refs_resolve : popia.allOk = true := by decide +kernel

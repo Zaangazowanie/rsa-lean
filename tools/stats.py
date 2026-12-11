@@ -8,5 +8,11 @@ src = "\n".join(f.read_text() for f in files)
 theorems = len(re.findall(r"^theorem ", src, re.M))
 sorries = len(re.findall(r"\bsorry\b", src))
 nd = len(re.findall(r"native_decide", src))
-out = {"files": len(files), "lines": lines, "theorems": theorems, "sorry": sorries, "native_decide": nd}
+pfiles = [f for f in files if "/Popia" in f.as_posix()]
+psrc = "\n".join(f.read_text() for f in pfiles)
+out = {"files": len(files), "lines": lines, "theorems": theorems, "sorry": sorries, "native_decide": nd,
+       "popia": {"files": len(pfiles), "lines": sum(len(f.read_text().splitlines()) for f in pfiles),
+                 "theorems": len(re.findall(r"^theorem ", psrc, re.M))},
+       "constitution": {"lines": lines - sum(len(f.read_text().splitlines()) for f in pfiles),
+                        "theorems": theorems - len(re.findall(r"^theorem ", psrc, re.M))}}
 print(json.dumps(out))
