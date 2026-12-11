@@ -160,8 +160,8 @@ def main():
             continue
         nref += n
         name = ident(p["id"])
-        chk.append(f"/-- The {n} reference{'s' if n > 1 else ''} in {p['id']} all resolve, "
-                   f"and each is quoted from its text. -/")
+        chk.append(f"/-- The {n} references in {p['id']} all resolve, and each is quoted from its text. -/" if n > 1 else
+                   f"/-- The reference in {p['id']} resolves, and is quoted from its text. -/")
         chk.append(f"theorem {name}_refs : constitution.provisionOk {name} = true := by decide +kernel")
     chk += ["", "/-- No two provisions share a name. -/",
             "theorem keys_unique : constitution.keysUnique = true := by decide +kernel", "",

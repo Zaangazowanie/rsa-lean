@@ -146,10 +146,22 @@ for p in provs:
         if r["ok"] and r["to"] != p["id"]:
             inbound.setdefault(r["to"], set()).add(p["id"])
 
+threads = json.loads((D / "threads.json").read_text())
+tbyid = {p["id"]: p for p in threads["provisions"]}
+ERA = [(0, 0, "e0"), (1, 5, "e1"), (6, 11, "e2"), (12, 16, "e3"), (17, 17, "e4"), (18, 18, "e5")]
+def era(n):
+    return next(c for a, b, c in ERA if a <= n <= b)
+LT = {a["n"]: a for a in threads["amendments"]}
+
 # ---------------------------------------------------------------------------------------------- layout
-CSS_V = "6"
-def page(title, body, desc="", path="/", wide=False):
+CSS_V = "10"
+NAV = [("/", "Explore"), ("/constitution/", "Read"), ("/amendments/", "Amendments"), ("/checks/", "Checks"),
+       ("/findings/", "Findings"), ("/verify/", "Verify")]
+
+def page(title, body, desc="", path="/", cls=""):
     canon = SITE + path
+    nav = "".join(f'<a href="{u}"{" aria-current=page" if u == path or (u != "/" and path.startswith(u)) else ""}>{t}</a>'
+                  for u, t in NAV)
     return f"""<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -159,67 +171,78 @@ def page(title, body, desc="", path="/", wide=False):
 <meta name="description" content="{e(desc or 'The Constitution of the Republic of South Africa, 1996, formalised in Lean 4 and checked by computer.')}">
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc or 'The Constitution of South Africa as code a computer can check.')}">
+<meta property="og:description" content="{e(desc or 'Every word of the 1996 Constitution, and who wrote it, checked in Lean.')}">
 <meta property="og:url" content="{canon}">
-<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={CSS_V}">
 <script defer src="/site.js?v={CSS_V}"></script>
 </head>
-<body>
-<div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<body class="{cls}">
 <header class="top">
-  <a class="brand" href="/"><span class="mark">RSA</span><span class="lean">Lean</span></a>
-  <nav>
-    <a href="/constitution/">Constitution</a>
-    <a href="/amendments/">Amendments</a>
-    <a href="/checks/">Checks</a>
-    <a href="/findings/">Findings</a>
-    <a href="/verify/">Verify</a>
-  </nav>
-  <form class="search" action="/search/" role="search">
-    <input name="q" type="search" placeholder="Search the Constitution" aria-label="Search the Constitution" autocomplete="off">
-  </form>
+  <a class="brand" href="/">RSA Lean <span>(Grondwet · Umthethosisekelo)</span></a>
+  <nav>{nav}</nav>
+  <form class="search" action="/search/" role="search"><input name="q" type="search" placeholder="Search" aria-label="Search the Constitution" autocomplete="off"></form>
+  <button class="theme" type="button" aria-label="Switch between light and dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
 </header>
-<main class="{'wide' if wide else ''}">
+<main>
 {body}
 </main>
 <footer>
-  <p><strong>A formal model of the text, not legal advice.</strong> For the law, read the official text and consult a lawyer.</p>
-  <p>Code MIT · Text: official public text of the Republic of South Africa ·
-     <a href="{GH}">GitHub</a> · <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> ·
-     sister project: <a href="https://bwlean.michaelponcana.com">Botswana</a> ·
-     a <a href="https://www.michaelponcana.com">Michael Poncana</a> project{(' · build ' + e(commit)) if commit else ''}</p>
+  A formal model of the text, not legal advice. ·
+  <a href="{GH}">Source</a> · <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> ·
+  sister project <a href="https://bwlean.michaelponcana.com">BW Lean</a> · <a href="https://www.michaelponcana.com">Michael Poncana</a>{(' · build ' + e(commit)) if commit else ''}
 </footer>
 </body>
 </html>
 """
 
 def write(path, content):
+    if path == "/404.html":
+        (OUT / "404.html").write_text(content)
+        return
     f = OUT / path.lstrip("/")
-    if path.endswith("/") or path == "/404.html":
-        if path == "/404.html":
-            f = OUT / "404.html"; f.write_text(content); return
+    if path.endswith("/"):
         f = f / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(content)
 
 SEC_RE = re.compile(r"\b([Ss]ections?|[Ss]chedules?|Chapters?)\s+(\d{1,3}[A-Z]?)((?:\(\w{1,4}\))*)")
-def linkify(text, pid):
+def linkify(text, pid=""):
     t = e(text)
     def rep(m):
-        kind, num, sub = m.group(1).lower(), m.group(2), m.group(3)
+        kind, num = m.group(1).lower(), m.group(2)
         tid = ("s" if kind.startswith("section") else "sch" if kind.startswith("schedule") else "ch") + num
-        tail = text[text.find(m.group(0)) + len(m.group(0)):][:140] if m.group(0) in text else ""
+        i = text.find(m.group(0))
+        tail = text[i + len(m.group(0)):][:140] if i >= 0 else ""
         if re.match(r"^[^.;]{0,80}?\bof the previous Constitution|^[^.;]{0,30}?\bof (the|that|this) [A-Z]?\w* ?Act", tail):
             return m.group(0)
         if tid in byid or (tid.startswith("ch") and tid[2:].isdigit() and 1 <= int(tid[2:]) <= 14):
             return f'<a href="{url(tid)}">{m.group(0)}</a>'
         return m.group(0)
     return SEC_RE.sub(rep, t)
+
+def depth_of(x):
+    labs = re.findall(r"\(([^)]+)\)", x.get("label", ""))
+    if not labs:
+        return 0
+    if re.match(r"^\d", labs[0]):
+        return 0          # "(3)(a)" starts a subsection
+    path = x.get("path", "")
+    return max(0, path.count(".")) if path else 0
+
+def para_author(pid, path):
+    tp = tbyid.get(pid)
+    if not tp:
+        return None
+    for q in tp["paras"]:
+        if q["path"] == path and path:
+            runs = [r for r in q["runs"] if r["by"]]
+            if runs and len(q["runs"]) == 1:
+                return runs[0]
+    return None
 
 def render_text(p, text_override=None):
     out = []
@@ -229,194 +252,135 @@ def render_text(p, text_override=None):
         for line in text_override.split("\n"):
             m = re.match(r"^((?:\([^)]+\))+)\s(.*)$", line)
             paras.append({"label": m.group(1) if m else "", "text": m.group(2) if m else line, "path": ""})
+        # work the paths out from the labels, as the parser does
+        stack, prev_letter = [], None
+        for x in paras:
+            for lab in re.findall(r"\(([^)]+)\)", x["label"]):
+                if re.match(r"^\d", lab):
+                    stack, prev_letter = [lab], None
+                elif re.fullmatch(r"[ivxl]+", lab) and not (lab in "iv" and prev_letter and ord(lab[0]) == ord(prev_letter) + 1):
+                    stack = [y for y in stack if re.match(r"^\d", y)] + ([prev_letter] if prev_letter else []) + [lab]
+                else:
+                    stack, prev_letter = [y for y in stack if re.match(r"^\d", y)] + [lab], lab
+            x["path"] = ".".join(stack) if x["label"] else ""
     rows = [x for x in paras if x.get("table")]
     for x in paras:
         if x.get("table"):
             if x is rows[0]:
                 out.append('<table class="ndr"><thead><tr><th>Section</th><th>Title</th><th>Extent to which the right '
                            'is protected</th></tr></thead><tbody>' + "".join(
-                    "<tr>" + "".join(f"<td>{linkify(c, p['id']) if i != 0 else '<a href="/s/' + c.split()[-1] + '/">' + e(c.split()[-1]) + '</a>'}</td>"
-                                     for i, c in enumerate(r["text"].split(" | "))) + "</tr>" for r in rows) + "</tbody></table>")
+                    "<tr>" + "".join(
+                        (f'<td><a href="/s/{c.split()[-1]}/">{e(c.split()[-1])}</a></td>' if i == 0 else f"<td>{linkify(c)}</td>")
+                        for i, c in enumerate(r["text"].split(" | "))) + "</tr>" for r in rows) + "</tbody></table>")
             continue
         if x["text"] == "Table of Non-Derogable Rights" and not x["label"]:
             out.append('<p class="tabletitle">Table of Non-Derogable Rights</p>')
             continue
-        lab = x["label"]
-        depth = 0
-        if lab:
-            last = re.findall(r"\(([^)]+)\)", lab)[-1]
-            depth = 0 if re.match(r"^\d", last) else 2 if re.match(r"^[ivxl]+$", last) and last not in "a" else 1
-            if p["kind"] == "section" and re.match(r"^[ivxl]+$", last):
-                # (i) after (h) is a letter
-                depth = 2 if not x.get("path", "").endswith("." + last) or x.get("path", "").count(".") >= 2 else 1
-        cls = f"d{depth}"
+        d = depth_of(x)
+        au = para_author(p["id"], x.get("path", "")) if (text_override is None or p["id"] == "s6") else None
+        cls = [f"d{min(d, 3)}"]
+        title = ""
+        if au:
+            cls.append(era(au["by"]))
+            cls.append("by" if au["exact"] else "part")
+            title = f' title="{"Written" if au["exact"] else "Amended"} by the {e(LT[au["by"]]["title"])}"'
         anchor = f' id="p-{x["path"].replace(".", "-")}"' if x.get("path") else ""
-        out.append(f'<p class="{cls}"{anchor}>' + (f'<span class="lab">{e(lab)}</span> ' if lab else "")
-                   + linkify(x["text"], p["id"]) + "</p>")
+        body = linkify(x["text"])
+        if p["id"] == "s6" and x.get("path") == "1":
+            body = body.replace("South African Sign Language,", '<mark class="e5" title="Inserted by the Eighteenth '
+                                'Amendment, in force 26 June 2026">South African Sign Language,</mark>')
+        out.append(f'<p class="{" ".join(cls)}"{anchor}{title}>' + (f'<span class="lab">{e(x["label"])}</span> ' if x["label"] else "")
+                   + body + "</p>")
     return "\n".join(out)
 
-def stmt_card(st, show_about=False):
+def stmt_row(st, show_about=False):
     gh = f'{GH}/blob/main/{st["file"]}#L{st["line"]}'
     ab = ""
     if show_about and st["about"]:
-        ab = '<span class="about">' + " ".join(f'<a href="{url(i)}">{e(label(i))}</a>' for i in st["about"][:8]) + "</span>"
-    return (f'<article class="stmt"><header><code class="name">{e(st["name"])}</code>'
-            f'<span class="ok" title="Checked by the Lean kernel">✓ checked</span>{ab}</header>'
-            + (f'<p>{linkify(st["doc"], "")}</p>' if st["doc"] else "")
-            + f'<details><summary>Lean statement</summary><pre><code>{e(st["stmt"])}</code></pre>'
-              f'<a class="src" href="{gh}">{e(st["file"])}:{st["line"]} ↗</a></details></article>')
+        ab = " <span class='about'>" + ", ".join(f'<a href="{url(i)}">{e(label(i))}</a>' for i in st["about"][:6]) + "</span>"
+    return (f'<details class="stmt" id="{st["name"]}"><summary><span class="tick">✓</span> '
+            f'<span class="sdoc">{linkify(st["doc"]) if st["doc"] else "<code>" + e(st["name"]) + "</code>"}</span>{ab}</summary>'
+            f'<pre><code>{e(st["stmt"])}</code></pre><a class="src" href="{gh}">{e(st["file"])} line {st["line"]}</a></details>')
+
+def numbers_line():
+    s = stats_all()
+    return (f'<p class="numbers">{s["lines"]:,} lines of Lean · <a href="/checks/">{s["theorems"]} statements checked</a> · '
+            f'{s["sorry"]} sorry · {nrefs} references resolved, <a href="/findings/">1 does not</a> · '
+            f'<a href="/amendments/">18 amendments</a> · {nsec} sections</p>')
 
 # ---------------------------------------------------------------------------------------------- pages
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    static = ROOT / "site" / "static"
-    for f in static.iterdir():
+    for f in (ROOT / "site" / "static").iterdir():
         shutil.copy(f, OUT / f.name)
+    (OUT / "data").mkdir(exist_ok=True)
+    # the Explore view loads this; text is added so the pane can show the words
+    th = json.loads(json.dumps(threads))
+    for p in th["provisions"]:
+        src = byid.get(p["id"])
+        texts = {x["path"]: x["text"] for x in (src["paras"] if src else [])}
+        for q in p["paras"]:
+            if not q.get("gone"):
+                q["t"] = texts.get(q["path"], "")[:400] if q["path"] else ""
+        if src and p["paras"] and not p["paras"][0].get("t"):
+            p["paras"][0]["t"] = src["paras"][0]["text"][:400] if src["paras"] else ""
+        p["u"] = url(p["id"])
+        p["checks"] = len(by_prov.get(p["id"], []))
+    (OUT / "data" / "threads.json").write_text(json.dumps(th, ensure_ascii=False, separators=(",", ":")))
 
     chapters = {}
     for p in provs:
         chapters.setdefault((p["chapter"], p["chapterTitle"]), []).append(p)
 
-    # ---- provision pages
     for p in provs:
-        pid = p["id"]
-        hist = touching.get(pid, [])
-        name = {"preamble": "Preamble", "section": f"Section {p['num']}", "schedule": f"Schedule {p['num']}"}[p["kind"]]
-        ctx = (f'<a href="/chapter/{p["chapter"]}/">Chapter {p["chapter"]} · {e(p["chapterTitle"])}</a>'
-               if p["kind"] == "section" else '<a href="/constitution/#schedules">Schedules</a>'
-               if p["kind"] == "schedule" else "")
-        part = f' · {e(p["part"])}' if p.get("part") else ""
-        cur_text = e18["after"] if pid == "s6" else None
-        asat = {"id": pid, "commenced": "1997-02-04",
-                "history": [{"n": h["n"], "date": h["date"], "title": h["title"], "op": h["op"]} for h in hist]}
-        if pid == "s6":
-            asat["exactBefore"] = {"date": "2026-06-26", "n": 18}
-        status = ("Never amended: these are its words on every day since 4 February 1997."
-                  if not hist else
-                  f"Amended by {len(hist)} Act{'s' if len(hist) > 1 else ''}. Text below is in force from "
-                  f"{day_str(max(h['date'] for h in hist if h['date']))}.")
-        if p["repealed"]:
-            status = "Repealed."
-        prev_text = ""
-        if pid == "s6":
-            prev_text = (f'<div class="version" data-version="before" hidden><p class="vnote">Section 6 as it stood '
-                         f'from 4 February 1997 to 25 June 2026, as printed in the DoJ 2026 edition '
-                         f'(<a href="/checks/#eighteenth_replays">replayed exactly</a>).</p>'
-                         + render_text(p, e18["before"]) + "</div>")
-        refs_out = [r for r in p.get("refs", [])]
-        ro = ""
-        if refs_out:
-            items = []
-            for r in refs_out:
-                tgt = label(r["to"], r["path"])
-                cls = "" if r["ok"] else ' class="bad"'
-                items.append(f'<li{cls}><a href="{url(r["to"])}{("#p-" + r["path"].replace(".", "-")) if r["path"] else ""}">{e(tgt)}</a>'
-                             f' <span class="muted">from {e(label(pid, r["fromPath"]))}</span>'
-                             + ("" if r["ok"] else f' <strong>does not resolve: {e(r["why"])}</strong>') + "</li>")
-            ro = f'<section class="side"><h3>References out <span class="count">{len(refs_out)}</span></h3><ul class="refs">{"".join(items)}</ul></section>'
-        ri = ""
-        if inbound.get(pid):
-            ri = ('<section class="side"><h3>Referred to by <span class="count">' + str(len(inbound[pid])) + '</span></h3><ul class="refs">'
-                  + "".join(f'<li><a href="{url(x)}">{e(label(x))}</a> <span class="muted">{e(byid[x]["heading"][:60])}</span></li>'
-                            for x in sorted(inbound[pid], key=lambda k: (k[:1] != "s" or k.startswith("sch"), int(re.sub(r"\D", "", k) or 0))))
-                  + "</ul></section>")
-        hs = ""
-        if hist:
-            hs = ('<section class="side"><h3>Amendment history</h3><ol class="timeline">'
-                  + "".join(f'<li><time>{e(day_str(h["date"]))}</time><a href="/amendments/#a{h["n"]}">{e(h["title"])}</a>'
-                            f' <span class="muted">s {h["actSection"]} · {e(h["op"].lower())}</span></li>' for h in hist)
-                  + "</ol></section>")
-        notes = ""
-        if p["notes"]:
-            notes = ('<section class="side"><h3>Notes in the official print</h3>'
-                     + "".join(f'<p class="note">{e(n)}</p>' for n in p["notes"]) + "</section>")
-        sts = by_prov.get(pid, [])
-        lean = ""
-        dn = pid.replace("-", "_")
-        if dn in defs:
-            f, ln = defs[dn]
-            paths = sorted({x["path"] for x in p["paras"] if x["path"]})
-            snippet = (f"def {dn} : Provision where\n  key := key!\"{pid}\"\n  kind := .{p['kind']}\n"
-                       f"  chapter := {p['chapter']}\n  paths := [{', '.join(chr(34) + x + chr(34) for x in paths[:6])}"
-                       f"{', …' if len(paths) > 6 else ''}]  -- {len(paths)} subsections\n"
-                       f"  refs := [ … ]  -- {len([r for r in refs_out if r['ok']])} references, each checked\n"
-                       f"  repealed := {'true' if p['repealed'] else 'false'}\n  text := law!\"{e((cur_text or (p['paras'][0]['text'] if p['paras'] else ''))[:90])}…\"")
-            lean = (f'<section class="lean"><h3>In Lean</h3><pre><code>{snippet}</code></pre>'
-                    f'<a class="src" href="{GH}/blob/main/{f}#L{ln}">{f}:{ln} ↗</a></section>')
-        stb = ""
-        if sts:
-            stb = (f'<section class="checks"><h3>Checked statements <span class="count">{len(sts)}</span></h3>'
-                   + "".join(stmt_card(s) for s in sts) + "</section>")
-        body = f"""
-<nav class="crumbs">{ctx}{part}</nav>
-<article class="prov" data-asat='{e(json.dumps(asat))}'>
-  <header class="prov-head">
-    <p class="kicker">{name}</p>
-    <h1>{e(p['heading'])}</h1>
-    <p class="status">{e(status)}</p>
-    <div class="asat" hidden>
-      <label>Show as at <input type="date" min="1997-02-04" max="2030-12-31"></label>
-      <output></output>
-    </div>
-  </header>
-  <div class="text version" data-version="current">
-{render_text(p, cur_text)}
-  </div>
-  {prev_text}
-</article>
-<div class="grid2">
-  <div>{lean}{stb}</div>
-  <aside>{hs}{ro}{ri}{notes}</aside>
-</div>
-"""
-        desc = f"{name}, {p['heading']}: the Constitution of South Africa, formalised in Lean."
-        write(url(pid), page(f"{name}. {p['heading']} · RSA Lean", body, desc, url(pid)))
+        build_provision(p)
 
-    # ---- chapters + contents
+    # contents
     toc = []
     for (c, t), ps in sorted(chapters.items(), key=lambda x: x[0][0]):
         if c == 0:
             continue
         items = "".join(
-            f'<li><a href="{url(p["id"])}"><span class="num">{e(p["num"])}</span>{e(p["heading"])}</a>'
-            + (' <span class="tag">amended</span>' if p["id"] in touching else "")
-            + (' <span class="tag rep">repealed</span>' if p["repealed"] else "") + "</li>" for p in ps)
+            f'<li><a href="{url(p["id"])}"><span class="num">{e(p["num"])}</span> {e(p["heading"])}</a>'
+            + (' <span class="flag">amended</span>' if p["id"] in touching else "")
+            + (' <span class="flag rep">repealed</span>' if p["repealed"] else "") + "</li>" for p in ps)
         if c <= 14:
             write(f"/chapter/{c}/", page(f"Chapter {c}: {t} · RSA Lean",
-                  f'<p class="kicker">Chapter {c}</p><h1>{e(t)}</h1><ol class="toc">{items}</ol>', path=f"/chapter/{c}/"))
-            toc.append(f'<section class="chap"><h2><a href="/chapter/{c}/"><span class="num">Chapter {c}</span> {e(t)}</a></h2>'
-                       f'<p class="muted">ss {ps[0]["num"]}–{ps[-1]["num"]} · {len(ps)} sections</p><ol class="toc">{items}</ol></section>')
+                  f'<div class="narrow"><p class="crumbs"><a href="/constitution/">Contents</a></p><h1>Chapter {c}<br><span class="sub">{e(t)}</span></h1>'
+                  f'<ol class="toc">{items}</ol></div>', path=f"/chapter/{c}/"))
+            toc.append(f'<section class="chap"><h2><a href="/chapter/{c}/">{c}. {e(t)}</a></h2><ol class="toc">{items}</ol></section>')
         else:
-            toc.append(f'<section class="chap" id="schedules"><h2><span class="num">Schedules</span></h2><ol class="toc">{items}</ol></section>')
-    write("/constitution/", page("The Constitution · RSA Lean",
-          f'<p class="kicker">The Constitution of the Republic of South Africa, 1996</p><h1>Contents</h1>'
-          f'<p class="lede"><a href="/preamble/">Preamble</a> · 14 chapters · {nsec} sections · {nsch} schedules. '
-          f'“Amended” marks the {nsec - untouched} sections an amendment Act has touched.</p>'
-          + "".join(toc), path="/constitution/", wide=True))
+            toc.append(f'<section class="chap" id="schedules"><h2>Schedules</h2><ol class="toc">{items}</ol></section>')
+    write("/constitution/", page("Contents · RSA Lean",
+          f'<div class="narrow wide"><h1>The Constitution of the Republic of South Africa, 1996</h1>'
+          f'<p class="lede"><a href="/preamble/">Preamble</a>, fourteen chapters, {nsec} sections and {nsch} schedules. '
+          f'“Amended” marks the {nsec - untouched} sections an amending Act has changed.</p>'
+          f'<div class="cols">{"".join(toc)}</div></div>', path="/constitution/"))
 
-    # ---- amendments
+    # amendments
     rows = []
     for a in amends:
-        srcs = "".join(f'<li>{e(day_str(c["date"]))}: {e(c.get("scope", ""))} '
-                       f'<a href="{e(c["source_url"])}">source</a> <span class="tag {"prim" if c["primary"] else "sec"}">'
-                       f'{"primary" if c["primary"] else "secondary"}</span></li>' for c in a.get("commencement", []))
+        lt = LT[a["n"]]
+        srcs = "".join(f'<li>{e(day_str(c["date"]))}, {e(c.get("scope", ""))}. <a href="{e(c["source_url"])}">Source</a>'
+                       f' ({"primary" if c["primary"] else "secondary"})</li>' for c in a.get("commencement", []))
         tg = sorted({c["target"] for c in a["changes"]}, key=lambda k: (k.startswith("sch"), int(re.sub(r"\D", "", k) or 0)))
-        rows.append(f'<article class="amend" id="a{a["n"]}"><header><span class="n">{a["n"]}</span>'
-                    f'<div><h2>{e(a["title"])}</h2><p class="muted">{e(a["act"])} · assented {e(day_str(a["assent"]))} · '
-                    f'<strong>in force {e(day_str(a["date"]))}</strong></p></div></header>'
-                    f'<p class="touches">Changes: ' + ", ".join(f'<a href="{url(t)}">{e(label(t))}</a>' for t in tg) + "</p>"
-                    + (f'<p class="muted">{e(a["notes"])}</p>' if a.get("notes") else "")
-                    + f'<details><summary>Commencement sources</summary><ul>{srcs}</ul>'
-                    f'<p class="muted">Text of the Act: <a href="{GH}/blob/main/{a["source"]}">{e(a["source"])}</a></p></details></article>')
-    write("/amendments/", page("The 18 amendments · RSA Lean",
-          '<p class="kicker">History</p><h1>Eighteen amendment Acts</h1>'
-          f'<p class="lede">Each Act is modelled as a dated list of changes, read from the Act itself. '
-          f'{untouched} of the {nsec} sections have never been amended. Every date links to its source, and we say '
-          f'when that source is a secondary one.</p>' + "".join(rows), path="/amendments/"))
+        rows.append(f'<article class="amend {era(a["n"])}" id="a{a["n"]}"><div class="when"><b>{a["n"]}</b>'
+                    f'<time>{e(day_str(a["date"]))}</time></div><div><h2>{e(a["title"])}</h2>'
+                    f'<p class="long">{e(lt["longTitle"])}</p>'
+                    f'<p class="meta">{e(a["act"])}. Assented to {e(day_str(a["assent"]))}. Changes '
+                    + ", ".join(f'<a href="{url(t)}">{e(label(t))}</a>' for t in tg) + ".</p>"
+                    + f'<details><summary>Where the dates come from</summary><ul>{srcs}</ul>'
+                    + (f'<p class="meta">{e(a["notes"])}</p>' if a.get("notes") else "") + f'
+                    f'<p class="meta">Text of the Act as used here: <a href="{GH}/blob/main/{a["source"]}">{e(a["source"])}</a></p></details></div></article>')
+    write("/amendments/", page("The eighteen amendments · RSA Lean",
+          '<div class="narrow"><h1>Eighteen amendments</h1>'
+          f'<p class="lede">Each Act is in the model as a dated list of the changes it makes, taken from the Act itself. '
+          f'The summary under each is the Act’s own long title. {untouched} of the {nsec} sections have never been amended.</p>'
+          + "".join(rows) + "</div>", path="/amendments/"))
 
-    # ---- checks
+    # checks
     groups = {}
     for st in stmts:
         g = st["file"].split("/")[-1].replace(".lean", "")
@@ -425,41 +389,34 @@ def build():
     gtitle = {"Amending": "Section 74: amending the Constitution", "Emergency": "Section 37: states of emergency",
               "Limitation": "Section 36: limitation of rights", "Powers": "Separation of powers",
               "Eighteenth": "The Eighteenth Amendment, word for word", "History": "The amendment history",
-              "Anchors": "Anchors: the exact words each model rests on", "Refs": "Cross-references"}
+              "Anchors": "The exact words each model rests on", "Refs": "Cross-references"}
     secs = []
     for g in order + [g for g in groups if g not in order]:
         if g not in groups:
             continue
         sts = groups[g]
-        secs.append(f'<section class="group" id="{g.lower()}"><h2>{e(gtitle.get(g, g))} <span class="count">{len(sts)}</span></h2>'
-                    + "".join(f'<div id="{st["name"]}">{stmt_card(st, True)}</div>' for st in sts) + "</section>")
-    nav = " · ".join(f'<a href="#{g.lower()}">{e(gtitle.get(g, g).split(":")[0])} ({len(groups[g])})</a>' for g in order if g in groups)
+        secs.append(f'<section id="{g.lower()}"><h2>{e(gtitle.get(g, g))} <span class="n">{len(sts)}</span></h2>'
+                    + "".join(stmt_row(st, True) for st in sts) + "</section>")
+    nav = " · ".join(f'<a href="#{g.lower()}">{e(gtitle.get(g, g).split(":")[0])}</a>' for g in order if g in groups)
     write("/checks/", page("Checked statements · RSA Lean",
-          f'<p class="kicker">The library</p><h1>{stats["theorems"]} checked statements</h1>'
-          f'<p class="lede">Every statement here is proved in Lean 4 and checked by its kernel on every build. '
-          f'There are {stats["sorry"]} unproved steps (<code>sorry</code>) and {stats["native_decide"]} uses of '
-          f'<code>native_decide</code>. Each one links to its line in the source.</p><p class="jump">{nav}</p>'
-          + "".join(secs), path="/checks/"))
+          f'<div class="narrow"><h1>{stats["theorems"]} checked statements</h1>'
+          f'<p class="lede">Each statement is proved in Lean 4, and Lean’s kernel checks it on every build. '
+          f'{stats["sorry"]} are left unproved, and none use <code>native_decide</code>. Open any one to see the exact statement and its line in the source.</p>'
+          f'<p class="jump">{nav}</p>' + "".join(secs) + "</div>", path="/checks/"))
 
-    # ---- findings
     write("/findings/", page("Findings · RSA Lean", findings_html(), path="/findings/"))
-    # ---- verify
     write("/verify/", page("Verify it yourself · RSA Lean", verify_html(), path="/verify/"))
-    # ---- search
     write("/search/", page("Search · RSA Lean",
-          '<h1>Search</h1><form class="bigsearch" action="/search/"><input name="q" type="search" autofocus '
-          'placeholder="dignity, s 36, Public Protector, emergency…" aria-label="Search"></form>'
-          '<p class="muted" id="search-status"></p><ol id="results" class="results"></ol>', path="/search/"))
+          '<div class="narrow"><h1>Search</h1><form class="bigsearch" action="/search/"><input name="q" type="search" autofocus '
+          'placeholder="dignity, s 36, Public Protector" aria-label="Search"></form>'
+          '<p class="meta" id="search-status"></p><ol id="results" class="results"></ol></div>', path="/search/"))
     idx = [{"id": p["id"], "u": url(p["id"]), "t": label(p["id"]), "h": p["heading"], "c": p["chapterTitle"],
             "x": (e18["after"] if p["id"] == "s6" else " ".join(x["text"] for x in p["paras"]))} for p in provs]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
-    # ---- home
-    write("/", page("RSA Lean · The Constitution of South Africa, checked by computer", home_html(), path="/", wide=True))
-    write("/404.html", page("Not found · RSA Lean", '<p class="kicker">404</p><h1>No such page</h1>'
-          '<p class="lede">Try the <a href="/constitution/">contents</a> or search for a word or a section number above.</p>', path="/404.html"))
-    # ---- machine-readable
-    (OUT / "data").mkdir(exist_ok=True)
-    for f in ["provisions.json", "amendments.json", "commencement.json", "sources.json", "eighteenth.json"]:
+    write("/", page("RSA Lean · The Constitution of South Africa in Lean", home_html(), path="/", cls="home"))
+    write("/404.html", page("Not found · RSA Lean", '<div class="narrow"><h1>No such page</h1>'
+          '<p class="lede">Try the <a href="/constitution/">contents</a>, or search for a word or a section number.</p></div>', path="/404.html"))
+    for f in ["provisions.json", "amendments.json", "commencement.json", "sources.json", "eighteenth.json", "longtitles.json"]:
         shutil.copy(D / f, OUT / "data" / f)
     (OUT / "data" / "statements.json").write_text(json.dumps(stmts, indent=1))
     (OUT / "data" / "stats.json").write_text(json.dumps(stats_all(), indent=1))
@@ -470,12 +427,120 @@ def build():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"built {sum(1 for _ in OUT.rglob('*.html'))} pages into {OUT}")
 
+def build_provision(p):
+    pid = p["id"]
+    hist = touching.get(pid, [])
+    name = {"preamble": "Preamble", "section": f"Section {p['num']}", "schedule": f"Schedule {p['num']}"}[p["kind"]]
+    crumbs = (f'<a href="/chapter/{p["chapter"]}/">Chapter {p["chapter"]}, {e(p["chapterTitle"])}</a>'
+              if p["kind"] == "section" else '<a href="/constitution/#schedules">Schedules</a>' if p["kind"] == "schedule"
+              else '<a href="/constitution/">Contents</a>')
+    if p.get("part"):
+        crumbs += f' · {e(p["part"])}'
+    cur_text = e18["after"] if pid == "s6" else None
+    asat = {"id": pid, "commenced": "1997-02-04",
+            "history": [{"n": h["n"], "date": h["date"], "title": h["title"], "op": h["op"]} for h in hist]}
+    if pid == "s6":
+        asat["exactBefore"] = {"date": "2026-06-26", "n": 18}
+    if p["repealed"]:
+        status = "Repealed. " + " ".join(n["text"].strip("[]") for n in p["notes"])
+    elif not hist:
+        status = "Never amended. These are its words on every day since 4 February 1997."
+    else:
+        status = (f"Amended by {len(hist)} Act{'s' if len(hist) > 1 else ''}. In this form since "
+                  f"{day_str(max(h['date'] for h in hist if h['date']))}.")
+    prev_text = ""
+    if pid == "s6":
+        prev_text = (f'<div class="version" data-version="before" hidden><p class="vnote">Section 6 as it stood from '
+                     f'4 February 1997 to 25 June 2026, as printed in the DoJ 2026 edition. Lean replays the Eighteenth '
+                     f'Amendment on these words and gets today’s text (<a href="/checks/#eighteenth_replays">the check</a>).</p>'
+                     + render_text(p, e18["before"]) + "</div>")
+    # who wrote it
+    who = []
+    tp = tbyid.get(pid, {"paras": []})
+    seen = {}
+    for q in tp["paras"]:
+        for r in q["runs"]:
+            if r["by"]:
+                k = (r["by"], r["exact"])
+                seen.setdefault(k, []).append(q["path"] or "whole")
+    for t in tp.get("touched", []):
+        seen.setdefault((t["n"], False), []).append("somewhere in it")
+    for (n, exact), paths in sorted(seen.items()):
+        where = ", ".join(f"({x.replace('.', ')(')})" if x not in ("whole", "somewhere in it") else x for x in paths[:6])
+        who.append(f'<li class="{era(n)}"><i></i><a href="/amendments/#a{n}">{e(LT[n]["title"])}</a> '
+                   f'<span>{"wrote" if exact else "amended"} {e(where)}. {e(LT[n]["caption"])}</span></li>')
+    for h in hist:
+        if not any(k[0] == h["n"] for k in seen):
+            who.append(f'<li class="{era(h["n"])}"><i></i><a href="/amendments/#a{h["n"]}">{e(h["title"])}</a> '
+                       f'<span>changed it ({e(h["op"].lower())}). {e(LT[h["n"]]["caption"])}</span></li>')
+    whohtml = ('<section><h3>Who wrote it</h3><ul class="who">'
+               + (f'<li class="e0"><i></i>The Constitutional Assembly, 1996 <span>wrote the rest.</span></li>' if who else
+                  '<li class="e0"><i></i>The Constitutional Assembly, 1996 <span>wrote every word.</span></li>')
+               + "".join(who) + "</ul></section>")
+    refs_out = p.get("refs", [])
+    ro = ""
+    if refs_out:
+        items = []
+        for r in refs_out:
+            items.append(f'<li{"" if r["ok"] else " class=bad"}><a href="{url(r["to"])}{("#p-" + r["path"].replace(".", "-")) if r["path"] else ""}">{e(label(r["to"], r["path"]))}</a>'
+                         + ("" if r["ok"] else f' does not resolve: {e(r["why"])}') + "</li>")
+        ro = f'<section><h3>Refers to</h3><ul class="inline">{"".join(items)}</ul></section>'
+    ri = ""
+    if inbound.get(pid):
+        ri = ('<section><h3>Referred to by</h3><ul class="inline">'
+              + "".join(f'<li><a href="{url(x)}">{e(label(x))}</a></li>'
+                        for x in sorted(inbound[pid], key=lambda k: (k.startswith("sch") or not k.startswith("s"), int(re.sub(r"\D", "", k) or 0))))
+              + "</ul></section>")
+    notes = ""
+    if p["notes"] and not p["repealed"]:
+        notes = '<section><h3>Notes in the official print</h3>' + "".join(f'<p class="note">{e(n["text"])}</p>' for n in p["notes"]) + "</section>"
+    sts = by_prov.get(pid, [])
+    lean = ""
+    dn = pid.replace("-", "_")
+    if dn in defs:
+        f, ln = defs[dn]
+        paths = sorted({x["path"] for x in p["paras"] if x["path"]})
+        nref = len([r for r in refs_out if r["ok"]])
+        snippet = (f"def {dn} : Provision where\n  key      := key!\"{pid}\"\n  kind     := .{p['kind']}\n"
+                   f"  chapter  := {p['chapter']}\n  paths    := [ {len(paths)} subsections ]\n"
+                   f"  refs     := [ {nref} references ]\n  repealed := {'true' if p['repealed'] else 'false'}\n"
+                   f"  text     := law!\"…\"")
+        lean = (f'<section><h3>In Lean</h3><pre><code>{e(snippet)}</code></pre>'
+                f'<a class="src" href="{GH}/blob/main/{f}#L{ln}">{f} line {ln}</a></section>')
+    stb = ""
+    if sts:
+        stb = f'<section><h3>Checked <span class="n">{len(sts)}</span></h3>' + "".join(stmt_row(s) for s in sts) + "</section>"
+    nav_ids = [x["id"] for x in provs]
+    k = nav_ids.index(pid)
+    prev_l = f'<a href="{url(nav_ids[k-1])}">← {e(label(nav_ids[k-1]))}</a>' if k > 0 else "<span></span>"
+    next_l = f'<a href="{url(nav_ids[k+1])}">{e(label(nav_ids[k+1]))} →</a>' if k + 1 < len(nav_ids) else "<span></span>"
+    body = f"""
+<div class="twopane">
+  <article class="prov" data-asat='{e(json.dumps(asat))}'>
+    <p class="crumbs">{crumbs}</p>
+    <h1><span class="num">{name}</span>{e(p['heading'])}</h1>
+    <p class="status">{e(status)}</p>
+    <div class="text version" data-version="current">
+{render_text(p, cur_text)}
+    </div>
+    {prev_text}
+    <nav class="pn">{prev_l}{next_l}</nav>
+  </article>
+  <aside class="pane">
+    <div class="asat" hidden><label>As at <input type="date" min="1997-02-04" max="2030-12-31"></label><output></output></div>
+    {whohtml}{stb}{lean}{ro}{ri}{notes}
+  </aside>
+</div>
+"""
+    desc = f"{name}, {p['heading']}. The Constitution of South Africa, formalised in Lean."
+    write(url(pid), page(f"{name}. {p['heading']} · RSA Lean", body, desc, url(pid)))
+
 def stats_all():
     return {**stats, "sections": nsec, "schedules": nsch, "references": nrefs, "danglingReferences": nbad,
             "externalReferences": len(ext_refs), "amendments": len(amends), "untouchedSections": untouched,
-            "commit": commit, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
+            "wordsToday": threads["total"], "commit": commit,
+            "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
 
-FINDINGS = None
 def findings_list():
     return [
         ("South African Sign Language is missing from the official texts",
@@ -521,110 +586,100 @@ def findings_list():
          "both show that the official texts are not checked against each other.", "/s/1/", []),
     ]
 
+
 def findings_html():
     names = {s["name"] for s in stmts}
-    out = ['<p class="kicker">What Lean found</p><h1>Findings</h1><p class="lede">These come from building the model. '
-           'Some are proved in Lean, and those link to the statements that prove them. The others are facts from the '
-           'primary sources that the model had to account for. None of them is a legal opinion.</p>']
-    for i, (t, txt, link, proofs) in enumerate(findings_list(), 1):
-        pr = " ".join(f'<a class="pill" href="/checks/#{n}">{e(n)}</a>' for n in proofs if n in names)
-        out.append(f'<article class="finding"><span class="n">{i}</span><div><h2>{e(t)}</h2><p>{e(txt)}</p>'
-                   f'<p><a href="{link}">See it →</a> {pr}</p></div></article>')
+    out = ['<div class="narrow"><h1>Findings</h1><p class="lede">These turned up while building the model. Where Lean '
+           'proves a finding, the statements are linked. The rest are facts from the primary sources that the model had '
+           'to account for. None of this is a legal opinion.</p><ol class="findings">']
+    for t, txt, link, proofs in findings_list():
+        pr = ", ".join(f'<a href="/checks/#{n}"><code>{e(n)}</code></a>' for n in proofs if n in names)
+        out.append(f'<li><h2>{e(t)}</h2><p>{e(txt)}</p><p class="meta"><a href="{link}">See it in the text</a>'
+                   + (f". Proved by {pr}." if pr else ".") + "</p></li>")
+    out.append("</ol></div>")
     return "\n".join(out)
 
 def verify_html():
-    return f"""<p class="kicker">Don't trust us</p><h1>Verify it yourself</h1>
-<p class="lede">Every number on this site comes from a build that anyone can repeat. Lean's kernel checks each statement.
-If a single one were false, the build would fail.</p>
+    return f"""<div class="narrow"><h1>Verify it yourself</h1>
+<p class="lede">Every number on this site comes from a build that anyone can repeat. Lean’s kernel checks each
+statement, and if one were false the build would fail.</p>
 <p><a href="{GH}/actions/workflows/build.yml"><img alt="build status" src="{GH}/actions/workflows/build.yml/badge.svg"></a></p>
 <h2>Build it</h2>
-<pre><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh     # installs Lean (elan)
+<pre><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh   # installs Lean
 git clone {GH}
 cd rsa-lean
-lake build                                                 # about a minute; no Mathlib needed</code></pre>
-<p>The toolchain is pinned to <code>leanprover/lean4:v4.36.0</code>. The shared kernel
-<a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> is pinned by commit in <code>lake-manifest.json</code>.</p>
-<h2>Check that the text is the official text</h2>
+lake build                                               # about a minute, no Mathlib</code></pre>
+<p>The toolchain is pinned to <code>leanprover/lean4:v4.36.0</code>, and the shared kernel
+<a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> by commit in <code>lake-manifest.json</code>.</p>
+<h2>Check the text is the official text</h2>
+<p>Download the sources below (the URLs and retrieval dates are in <a href="/data/sources.json">sources.json</a>). Then:</p>
 <ol>
-<li>Download the sources listed below. Every URL and its retrieval date are in <a href="/data/sources.json">sources.json</a>.</li>
-<li>Run <code>pdftotext -layout</code> on them, then <code>python3 tools/parse_edition.py</code>, <code>tools/refs.py</code>,
-<code>tools/amendments.py</code> and <code>tools/gen_lean.py</code>.</li>
-<li>Run <code>git diff</code>. It should show nothing. CI does exactly this on every commit and fails if the generated Lean differs.</li>
+<li>Run <code>pdftotext -layout</code> on each source.</li>
+<li>Run <code>tools/parse_edition.py</code>, <code>tools/refs.py</code>, <code>tools/amendments.py</code> and <code>tools/gen_lean.py</code>.</li>
+<li>Run <code>git diff</code>. It should be empty. CI does this on every commit.</li>
 </ol>
 <h2>What “checked” means here</h2>
-<ul>
-<li><strong>References</strong>: each reference names a provision, and the subsection it cites, that exist and are in force. The quoted words are at the recorded place in the text.</li>
-<li><strong>Amendments</strong>: the Acts are numbered in order, every change names a real provision, and every date is valid. The Eighteenth is replayed word for word.</li>
-<li><strong>Models</strong> (s 74, s 36, s 37, separation of powers): each is pinned to the exact words it encodes by an <a href="/checks/#anchors">anchor</a>. If the text changed, the anchor would fail.</li>
-</ul>
+<p><b>References.</b> Each one names a provision, and a subsection of it, that exists and is in force. The words it
+quotes sit at the recorded place in the text.</p>
+<p><b>Amendments.</b> The Acts are numbered in order, every change names a real provision and every date is valid.
+The Eighteenth is replayed word for word.</p>
+<p><b>Models</b> of s 74, s 36, s 37 and the separation of powers. Each is pinned to the exact words it encodes by an
+<a href="/checks/#anchors">anchor</a>. If the words changed, the build would fail.</p>
+<p><b>Who wrote each word</b> (the Explore view). This comes from the official notes printed under every changed
+subsection, and from the Acts themselves. Of {threads["total"]:,} words, those in a subsection an Act substituted or inserted
+are coloured exactly. Where an Act only “amended” a subsection, the whole subsection is marked as amended in part,
+because the changed words are not yet separated out. The words as they stood before each change are being rebuilt.</p>
 <h2>What Lean cannot do</h2>
-<p>Lean checks structure and consistency. It cannot say whether a limitation of a right is reasonable and
-justifiable, or what a court would decide. That weighing is an input to the s 36 model, not something it computes.
-Where the official texts disagree with each other, we say so on the <a href="/findings/">findings</a> page.</p>
+<p>Lean checks structure and consistency. It cannot say whether a limitation of a right is reasonable and justifiable,
+or what a court would decide. That weighing is an input to the s 36 model, not something it computes.</p>
 <h2>Sources</h2>
-<ul class="sources">{''.join(f'<li><a href="{e(s["url"])}">{e(s["what"])}</a> <span class="muted">retrieved {e(s["retrieved"])}</span></li>' for s in sources)}</ul>
-<h2>Machine-readable data</h2>
-<p><a href="/data/provisions.json">provisions.json</a> · <a href="/data/amendments.json">amendments.json</a> ·
-<a href="/data/commencement.json">commencement.json</a> · <a href="/data/statements.json">statements.json</a> ·
-<a href="/data/stats.json">stats.json</a></p>
+<ul class="sources">{''.join(f'<li><a href="{e(s["url"])}">{e(s["what"])}</a>, retrieved {e(s["retrieved"])}</li>' for s in sources)}</ul>
+<h2>Data</h2>
+<p><a href="/data/provisions.json">provisions.json</a> · <a href="/data/threads.json">threads.json</a> ·
+<a href="/data/amendments.json">amendments.json</a> · <a href="/data/commencement.json">commencement.json</a> ·
+<a href="/data/statements.json">statements.json</a> · <a href="/data/stats.json">stats.json</a></p></div>
 """
 
 def home_html():
-    s = stats_all()
-    nums = [(f"{s['theorems']}", "statements checked by Lean"), (f"{s['lines']:,}", "lines of Lean"),
-            (f"{s['sorry']}", "unproved steps"), (f"{nsec}", "sections, all 14 chapters"),
-            (f"{nrefs}", "cross-references resolved"), ("18", "amendments, each dated"),
-            (f"{len(findings_list())}", "findings")]
-    tiles = "".join(f'<div class="tile"><b>{v}</b><span>{e(k)}</span></div>' for v, k in nums)
-    feats = [
-        ("/s/74/", "Section 74", "What it takes to change the Constitution: 75 per cent for s 1, two thirds and six provinces for the Bill of Rights. Checked at every lawful size of the Assembly."),
-        ("/s/37/", "Section 37", "The Table of Non-Derogable Rights, row by row, checked against the sections and subsections it names."),
-        ("/s/36/", "Section 36", "The limitation clause: law of general application, then the court's weighing. Lean checks the structure, not the verdict."),
-        ("/s/6/", "Section 6", "Twelve official languages since 26 June 2026. The Eighteenth Amendment, replayed word for word."),
-    ]
-    fc = "".join(f'<a class="feature" href="{u}"><span class="kicker">{e(k)}</span><p>{e(t)}</p></a>' for u, k, t in feats)
-    top = findings_list()[:3]
-    short = ["In force since 26 June 2026, yet the DoJ's 2026 print and website still list eleven languages in s 6(1).",
-             "Schedule 6 item 21 cites s 199(3)(a). Section 199(3) has no paragraph (a), and never had one.",
-             "The Sixteenth Amendment took effect two weeks before the Fourteenth and Fifteenth."]
-    top = [findings_list()[0], findings_list()[2], findings_list()[3]]
-    ff = "".join(f'<li><a href="/findings/"><strong>{e(t)}.</strong></a> {e(sh)}</li>' for (t, _, _, _), sh in zip(top, short))
+    legend = "".join(f'<li class="{c}"><i></i>{e(x["label"])}</li>' for x, (_, _, c) in zip(threads["eras"], ERA))
     return f"""
-<section class="hero">
-  <p class="kicker">The Constitution of the Republic of South Africa, 1996</p>
-  <h1>The Constitution,<br>as code a computer can check.</h1>
-  <p class="lede">Every section of all fourteen chapters and every schedule, in the official words, written in
-  <a href="https://lean-lang.org">Lean 4</a>. Cross-references resolve. The eighteen amendments are dated. The amendment
-  majorities, the emergency powers and the limitation clause are modelled and proved. Lean's kernel checks it all on every build.</p>
-  <p class="cta"><a class="btn" href="/constitution/">Read the Constitution</a> <a class="btn ghost" href="/findings/">What Lean found</a> <a class="btn ghost" href="/verify/">Verify it yourself</a></p>
-</section>
-<section class="tiles">{tiles}</section>
-<section class="two">
-  <div>
-    <h2>What it found</h2>
-    <ul class="fl">{ff}</ul>
-    <p><a href="/findings/">All {len(findings_list())} findings →</a></p>
+<section class="explore">
+  <h1>The South African Constitution, in Lean</h1>
+  <p class="sub">Every word of the 1996 Constitution, and who wrote it.</p>
+  <div class="stage">
+    <div class="cloth-wrap">
+      <canvas id="cloth" aria-label="Every word of the Constitution as a line, coloured by the amendment that wrote it"></canvas>
+      <div class="timeline">
+        <canvas id="ticks" aria-hidden="true"></canvas>
+        <input id="when" type="range" aria-label="Date">
+      </div>
+      <div class="playbar">
+        <button id="play" type="button" aria-label="Play">▶</button>
+        <div><p class="date" id="date">11 December 2026</p><p class="count" id="count"></p></div>
+        <p class="caption" id="caption"></p>
+      </div>
+      <ul class="legend">{legend}<li class="part"><i></i>amended in part</li></ul>
+    </div>
+    <aside class="pane" id="pane">
+      <div id="pane-body">
+        <p class="hint">Hover over the lines to read the words. Each line is a subsection, and its length is the
+        number of words. Press play to watch the text change from 1997 to today.</p>
+      </div>
+    </aside>
   </div>
-  <div>
-    <h2>How to use it</h2>
-    <ol class="how">
-      <li><strong>Read</strong> any section. You see its words, its Lean definition, the statements about it and every reference in and out.</li>
-      <li><strong>Go back in time</strong>: pick a date to see a section as it stood. Where the old words are not yet rebuilt, the site says so.</li>
-      <li><strong>Search</strong> the whole text from the box at the top.</li>
-      <li><strong>Check</strong> it: clone the repo and run <code>lake build</code>.</li>
-    </ol>
-  </div>
+  {numbers_line()}
 </section>
-<section class="features">{fc}</section>
-<section class="method">
-  <h2>What “formalised” means here</h2>
-  <p>Each provision is a Lean definition: its exact words, its subsections and the references it makes. Each amendment
-  Act is a dated list of changes. Statements about the text, such as “every reference resolves” or “only dignity and life
-  are beyond derogation in an emergency”, are theorems. Lean will not accept a theorem until its kernel has checked the
-  proof. Lean checks structure and consistency. It does not judge what is just or how a court will read the words.</p>
-  <p class="muted">The idea comes from Kuber's <a href="https://leanvidhan.kuber.studio">Leanvidhan</a>, which did this for
-  India's Constitution. The shared library is <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, and
-  the sister project, for <a href="https://bwlean.michaelponcana.com">Botswana</a>, uses it too.</p>
+<section class="below narrow">
+  <h2>What this is</h2>
+  <p>Each section of the Constitution is a Lean definition holding its exact words, its subsections and the references it makes.
+  Each of the eighteen amending Acts is a dated list of changes. Statements such as “every reference resolves”
+  or “only dignity and life are beyond derogation in an emergency” are theorems, and Lean’s kernel checks every proof
+  on every build. Lean checks structure and consistency. It does not judge what is just, or how a court will read the words.</p>
+  <h2>What it found</h2>
+  <ol class="findings short">{"".join(f'<li><a href="/findings/">{e(t)}</a></li>' for t, _, _, _ in findings_list()[:5])}</ol>
+  <p class="meta">After Kuber’s <a href="https://leanvidhan.kuber.studio">Leanvidhan</a>, which did this for India.
+  The shared library, <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, also powers
+  <a href="https://bwlean.michaelponcana.com">BW Lean</a> for Botswana.</p>
 </section>
 """
 

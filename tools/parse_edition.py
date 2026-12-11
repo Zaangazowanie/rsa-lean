@@ -110,6 +110,7 @@ def main():
         if in_note or (s.startswith("[") and cur is not None and cur["kind"] != "preamble"):
             if s.startswith("["):
                 cur["notes"].append(s)
+                cur["raw"].append(f"\x00NOTE{len(cur['notes']) - 1}")
             else:
                 cur["notes"][-1] += " " + s
             in_note = not s.endswith("]") and not s.endswith("].")
@@ -140,12 +141,15 @@ def main():
             if last_sec <= n <= last_sec + 3:
                 # heading = last non-empty raw line of the previous provision
                 raw = cur["raw"]
-                while raw and not raw[-1].strip():
-                    raw.pop()
+                markers = []   # note markers stay with the provision they belong to
+                while raw and (not raw[-1].strip() or raw[-1].startswith("\x00")):
+                    x = raw.pop()
+                    if x.startswith("\x00"):
+                        markers.insert(0, x)
                 heading = norm(raw.pop()) if raw else ""
                 # headings that wrap: earlier lines also at column 0 belong to the heading
                 while raw and raw[-1].strip() and not raw[-1][:1].isspace() and not SECTION.match(raw[-1]) \
-                        and len(raw[-1].strip()) > 3:
+                        and len(raw[-1].strip()) > 3 and not raw[-1].startswith("\x00"):
                     heading = norm(raw.pop()) + " " + heading
                 # a centred part heading just before (e.g. "General Financial Matters")
                 while raw and not raw[-1].strip():
@@ -153,6 +157,7 @@ def main():
                 if raw and len(raw[-1]) - len(raw[-1].lstrip()) >= 20 and len(raw[-1].split()) <= 7 \
                         and not re.search(r"[.;:,—]$", raw[-1].strip()):
                     part = norm(raw.pop())
+                raw.extend(markers)
                 new("section", num, heading)
                 last_sec = n
                 rest = m.group(3) or ""
@@ -180,6 +185,10 @@ def main():
                     paras.append({"label": "", "path": "", "table": True,
                                   "text": f"Section {row['section']} | {row['title']} | {row['extent']}"})
                 buf = None
+                continue
+            mn = re.fullmatch(r"\x00NOTE(\d+)", s)
+            if mn:
+                p.setdefault("noteAt", {})[mn.group(1)] = buf["path"] if buf else ""
                 continue
             ma = re.fullmatch(r"ANNEXURE ([A-Z])", s)
             if ma and p["kind"] == "schedule":
@@ -225,6 +234,8 @@ def main():
         for x in paras:
             x["text"] = norm(x["text"])
         p["paras"] = paras
+        at = p.pop("noteAt", {})
+        p["notes"] = [{"text": n, "after": at.get(str(k), "")} for k, n in enumerate(p["notes"])]
         p["repealed"] = bool(paras) and all(re.fullmatch(r"\.{3,}|…+|\.\s?\.\s?\.+", x["text"]) for x in paras) \
             or (not paras and p["kind"] == "section") or bool(p.pop("repealedSchedule", False))
         del p["raw"]

@@ -2884,7 +2884,10 @@
   "part": "The National Assembly",
   "heading": "Composition and election",
   "notes": [
-   "[Sub-s. (1) amended by s. 1 of the Constitution Tenth Amendment Act of 2003 and by s. 1 of the Constitution Fifteenth Amendment Act of 2008.]"
+   {
+    "text": "[Sub-s. (1) amended by s. 1 of the Constitution Tenth Amendment Act of 2003 and by s. 1 of the Constitution Fifteenth Amendment Act of 2008.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -2930,7 +2933,10 @@
   "part": "The National Assembly",
   "heading": "Membership",
   "notes": [
-   "[Sub-s. (3) substituted by s. 2 of the Constitution Tenth Amendment Act of 2003 and by s. 2 of the Constitution Fifteenth Amendment Act of 2008.]"
+   {
+    "text": "[Sub-s. (3) substituted by s. 2 of the Constitution Tenth Amendment Act of 2003 and by s. 2 of the Constitution Fifteenth Amendment Act of 2008.]",
+    "after": "3.c"
+   }
   ],
   "paras": [
    {
@@ -3055,7 +3061,10 @@
   "part": "The National Assembly",
   "heading": "Duration of National Assembly",
   "notes": [
-   "[Sub-s. (2) substituted by s. 1 of the Constitution Fifth Amendment Act of 1999.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 1 of the Constitution Fifth Amendment Act of 1999.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -3154,7 +3163,10 @@
   "part": "The National Assembly",
   "heading": "Sittings and recess periods",
   "notes": [
-   "[Sub-s. (1) substituted by s. 1 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 1 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1"
+   }
   ],
   "paras": [
    {
@@ -3185,7 +3197,10 @@
   "part": "The National Assembly",
   "heading": "Speaker and Deputy Speaker",
   "notes": [
-   "[Sub-s. (2) substituted by s. 2 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 2 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -3285,7 +3300,10 @@
   "part": "The National Assembly",
   "heading": "Rights of certain Cabinet members and Deputy Ministers in the National Assembly",
   "notes": [
-   "[S. 54 substituted by s. 3 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[S. 54 substituted by s. 3 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": ""
+   }
   ],
   "paras": [
    {
@@ -3453,7 +3471,10 @@
   "part": "The National Assembly",
   "heading": "Privilege",
   "notes": [
-   "[S. 58 amended by s. 4 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[S. 58 amended by s. 4 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -3607,8 +3628,14 @@
   "part": "National Council of Provinces",
   "heading": "Allocation of delegates",
   "notes": [
-   "[Para. (b) omitted by s. 1 of the Constitution Fourteenth Amendment Act of 2008.]",
-   "[Sub-s. (2) substituted by s. 1 of the Constitution Ninth Amendment Act of 2002 and by s. 1 of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Para. (b) omitted by s. 1 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "2.b"
+   },
+   {
+    "text": "[Sub-s. (2) substituted by s. 1 of the Constitution Ninth Amendment Act of 2002 and by s. 1 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "2.b"
+   }
   ],
   "paras": [
    {
@@ -3678,8 +3705,14 @@
   "part": "National Council of Provinces",
   "heading": "Permanent delegates",
   "notes": [
-   "[Para. (b) omitted by s. 2 of the Constitution Fourteenth Amendment Act of 2008.]",
-   "[Sub-s. (3) substituted by s. 2 of the Constitution Ninth Amendment Act of 2002 and substituted by s. 2 of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Para. (b) omitted by s. 2 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "3.b"
+   },
+   {
+    "text": "[Sub-s. (3) substituted by s. 2 of the Constitution Ninth Amendment Act of 2002 and substituted by s. 2 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "3.b"
+   }
   ],
   "paras": [
    {
@@ -3799,7 +3832,10 @@
   "part": "National Council of Provinces",
   "heading": "Chairperson and Deputy Chairpersons",
   "notes": [
-   "[Sub-s. (4) substituted by s. 5 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (4) substituted by s. 5 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "4"
+   }
   ],
   "paras": [
    {
@@ -4242,8 +4278,14 @@
   "part": "National Legislative Process",
   "heading": "All Bills",
   "notes": [
-   "[Sub-s. (2) substituted by s. 1(a) of the Constitution Seventh Amendment Act of 2001.]",
-   "[Sub-s. (3) substituted by s. 1(b) of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 1(a) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "2.b"
+   },
+   {
+    "text": "[Sub-s. (3) substituted by s. 1(b) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -4637,7 +4679,10 @@
   "part": "National Legislative Process",
   "heading": "Ordinary Bills affecting provinces",
   "notes": [
-   "[Para. (b) substituted by s. 1 of the Constitution Eleventh Amendment Act of 2003.]"
+   {
+    "text": "[Para. (b) substituted by s. 1 of the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "4.b"
+   }
   ],
   "paras": [
    {
@@ -5111,7 +5156,10 @@
   "part": "National Legislative Process",
   "heading": "Money Bills",
   "notes": [
-   "[S. 77 substituted by s. 2 of the Constitution Seventh Amendment Act 2001.]"
+   {
+    "text": "[S. 77 substituted by s. 2 of the Constitution Seventh Amendment Act 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -5477,7 +5525,10 @@
   "part": null,
   "heading": "Powers and functions of President",
   "notes": [
-   "[General Note: Honourable tributes instituted in Government Gazette 24155 of 6 December, 2002 and Government Gazette 25213 of 25 July, 2003.]"
+   {
+    "text": "[General Note: Honourable tributes instituted in Government Gazette 24155 of 6 December, 2002 and Government Gazette 25213 of 25 July, 2003.]",
+    "after": "2.k"
+   }
   ],
   "paras": [
    {
@@ -5607,8 +5658,14 @@
   "part": null,
   "heading": "Election of President",
   "notes": [
-   "[Sub-s. (2) substituted by s. 6 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s. (3) substituted by s. 6 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 6 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   },
+   {
+    "text": "[Sub-s. (3) substituted by s. 6 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -5751,7 +5808,10 @@
   "part": null,
   "heading": "Acting President",
   "notes": [
-   "[Sub-s. (4) added by s. 1 of the Constitution First Amendment Act of 1997]"
+   {
+    "text": "[Sub-s. (4) added by s. 1 of the Constitution First Amendment Act of 1997]",
+    "after": "4"
+   }
   ],
   "paras": [
    {
@@ -5910,7 +5970,10 @@
   "part": null,
   "heading": "Deputy Ministers",
   "notes": [
-   "[S. 93 substituted by s. 7 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[S. 93 substituted by s. 7 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -6091,7 +6154,10 @@
   "part": null,
   "heading": "Assignment of functions",
   "notes": [
-   "[Heading amended by s. 2(a) the Constitution Eleventh Amendment Act of 2003.]"
+   {
+    "text": "[Heading amended by s. 2(a) the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "c"
+   }
   ],
   "paras": [
    {
@@ -6127,9 +6193,18 @@
   "part": null,
   "heading": "National intervention in provincial administration",
   "notes": [
-   "[Sub-s. (1) amended by s. 2(b) of the Constitution Eleventh Amendment Act of 2003.]",
-   "[Sub-s. (2) substituted by s. 2(c) of the Constitution Eleventh Amendment Act of 2003.]",
-   "[S. 100 amended by s. 2 of the Constitution Eleventh Amendment Act of 2003.]"
+   {
+    "text": "[Sub-s. (1) amended by s. 2(b) of the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "1.b.iv"
+   },
+   {
+    "text": "[Sub-s. (2) substituted by s. 2(c) of the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "2.c"
+   },
+   {
+    "text": "[S. 100 amended by s. 2 of the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -6303,9 +6378,18 @@
   "part": null,
   "heading": "Provinces",
   "notes": [
-   "[Sub-s. (1) substituted by s. 3 of the Constitution Eleventh Amendment Act of 2003 and substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005]",
-   "[Sub-s. (2) substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]",
-   "[S.103 substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 3 of the Constitution Eleventh Amendment Act of 2003 and substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005]",
+    "after": "1.i"
+   },
+   {
+    "text": "[Sub-s. (2) substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]",
+    "after": "2"
+   },
+   {
+    "text": "[S.103 substituted by s. 1 of the Constitution Twelfth Amendment Act of 2005.]",
+    "after": "3.b"
+   }
   ],
   "paras": [
    {
@@ -6516,7 +6600,10 @@
   "part": "Provincial Legislatures",
   "heading": "Composition and election of provincial legislatures",
   "notes": [
-   "[Sub-s. (1) amended by s. 3 of the Constitution Tenth Amendment Act of 2003 and by s. 3 of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Sub-s. (1) amended by s. 3 of the Constitution Tenth Amendment Act of 2003 and by s. 3 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "1.d"
+   }
   ],
   "paras": [
    {
@@ -6562,7 +6649,10 @@
   "part": "Provincial Legislatures",
   "heading": "Membership",
   "notes": [
-   "[Sub-s. (3) substituted by s. 4 of the Constitution Tenth Amendment Act of 2003 and by s. 4 of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Sub-s. (3) substituted by s. 4 of the Constitution Tenth Amendment Act of 2003 and by s. 4 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "3.c"
+   }
   ],
   "paras": [
    {
@@ -6687,7 +6777,10 @@
   "part": "Provincial Legislatures",
   "heading": "Duration of provincial legislatures",
   "notes": [
-   "[Sub-s. (2) substituted by s. 1 of the Constitution Fourth Amendment Act of 1999.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 1 of the Constitution Fourth Amendment Act of 1999.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -6786,7 +6879,10 @@
   "part": "Provincial Legislatures",
   "heading": "Sittings and recess periods",
   "notes": [
-   "[Sub-s. (1) substituted by s. 8 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 8 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1"
+   }
   ],
   "paras": [
    {
@@ -6817,7 +6913,10 @@
   "part": "Provincial Legislatures",
   "heading": "Speakers and Deputy Speakers",
   "notes": [
-   "[Sub-s. (2) substituted by s. 9 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 9 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -7195,7 +7294,10 @@
   "part": "Provincial Legislatures",
   "heading": "Money Bills",
   "notes": [
-   "[S. 120 substituted by s. 3 of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[S. 120 substituted by s. 3 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -7648,8 +7750,14 @@
   "part": "Provincial Executives",
   "heading": "Election of Premiers",
   "notes": [
-   "[Sub-s. (2) substituted by s. 10 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s. (3) substituted by s. 10 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 10 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   },
+   {
+    "text": "[Sub-s. (3) substituted by s. 10 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -8035,7 +8143,10 @@
   "part": "Provincial Executives",
   "heading": "Provincial intervention in local government",
   "notes": [
-   "[S. 139 substituted by s. 4 of the Constitution Eleventh Amendment Act of 2003.]"
+   {
+    "text": "[S. 139 substituted by s. 4 of the Constitution Eleventh Amendment Act of 2003.]",
+    "after": "8"
+   }
   ],
   "paras": [
    {
@@ -9029,7 +9140,10 @@
   "part": null,
   "heading": "Establishment of municipalities",
   "notes": [
-   "[Sub-s. (6A) inserted by s. 1 of the Constitution Third Amendment Act of 1998 and deleted by s. 2 of the Constitution Twelfth Amendment Act of 2005.]"
+   {
+    "text": "[Sub-s. (6A) inserted by s. 1 of the Constitution Third Amendment Act of 1998 and deleted by s. 2 of the Constitution Twelfth Amendment Act of 2005.]",
+    "after": "6A"
+   }
   ],
   "paras": [
    {
@@ -9312,10 +9426,22 @@
   "part": null,
   "heading": "Composition and election of Municipal Councils",
   "notes": [
-   "[Sub-s. (1) substituted by s. 1 (a) of the Constitution Eighth Amendment Act of 2002 and by s. 3 of the Constitution Fifteenth Amendment Act of 2008.]",
-   "[Sub-s. (3) substituted by s. 1(b) of the Constitution Eighth Amendment Act of 2002.]",
-   "[Para. (b) deleted by s. 3 of the Constitution Twelfth Amendment Act of 2005.]",
-   "[Sub-s. (4) substituted by s. 2 of the Constitution Third Amendment Act of 1998.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 1 (a) of the Constitution Eighth Amendment Act of 2002 and by s. 3 of the Constitution Fifteenth Amendment Act of 2008.]",
+    "after": "1.b.ii"
+   },
+   {
+    "text": "[Sub-s. (3) substituted by s. 1(b) of the Constitution Eighth Amendment Act of 2002.]",
+    "after": "3"
+   },
+   {
+    "text": "[Para. (b) deleted by s. 3 of the Constitution Twelfth Amendment Act of 2005.]",
+    "after": "4.b"
+   },
+   {
+    "text": "[Sub-s. (4) substituted by s. 2 of the Constitution Third Amendment Act of 1998.]",
+    "after": "4.b"
+   }
   ],
   "paras": [
    {
@@ -9442,7 +9568,10 @@
   "part": null,
   "heading": "Membership of Municipal Councils",
   "notes": [
-   "[Sub-s. (3) added by s. 4 of the Constitution Fifteenth Amendment Act of 2008.]"
+   {
+    "text": "[Sub-s. (3) added by s. 4 of the Constitution Fifteenth Amendment Act of 2008.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -9535,7 +9664,10 @@
   "part": null,
   "heading": "Terms of Municipal Councils",
   "notes": [
-   "[S. 159 substituted by s. 1 of the Constitution Second Amendment Act of 1998.]"
+   {
+    "text": "[S. 159 substituted by s. 1 of the Constitution Second Amendment Act of 1998.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -9793,7 +9925,10 @@
   "part": null,
   "heading": "Organised local government",
   "notes": [
-   "[S. 163(b) substituted by s. 4 of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[S. 163(b) substituted by s. 4 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "b.iii"
+   }
   ],
   "paras": [
    {
@@ -9877,7 +10012,10 @@
   "part": null,
   "heading": "Judicial authority",
   "notes": [
-   "[Sub-s (6) added by s. 1 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[Sub-s (6) added by s. 1 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "6"
+   }
   ],
   "paras": [
    {
@@ -9923,7 +10061,10 @@
   "part": null,
   "heading": "Judicial system",
   "notes": [
-   "[Sub-s (c) and (e) substituted by s. 2 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[Sub-s (c) and (e) substituted by s. 2 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "e"
+   }
   ],
   "paras": [
    {
@@ -9969,9 +10110,18 @@
   "part": null,
   "heading": "Constitutional Court",
   "notes": [
-   "[Sub-s. (1) substituted by s. 11 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s (3) substituted by s. 3 of the Constitution Seventeenth Amendment Act of 2012.]",
-   "[Sub-s (5) substituted by s. 3 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 11 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1"
+   },
+   {
+    "text": "[Sub-s (3) substituted by s. 3 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "3.c"
+   },
+   {
+    "text": "[Sub-s (5) substituted by s. 3 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "5"
+   }
   ],
   "paras": [
    {
@@ -10133,9 +10283,18 @@
   "part": null,
   "heading": "Supreme Court of Appeal",
   "notes": [
-   "[Sub-s. (1) substituted by s. 12 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s. (2) substituted by s. 12 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s (3) substituted by s. 4 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 12 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1"
+   },
+   {
+    "text": "[Sub-s. (2) substituted by s. 12 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   },
+   {
+    "text": "[Sub-s (3) substituted by s. 4 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "3.b.iii"
+   }
   ],
   "paras": [
    {
@@ -10186,7 +10345,10 @@
   "part": null,
   "heading": "High Court of South Africa",
   "notes": [
-   "[S. 169 substituted by s. 5 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[S. 169 substituted by s. 5 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "3.c"
+   }
   ],
   "paras": [
    {
@@ -10272,7 +10434,10 @@
   "part": null,
   "heading": "Other courts",
   "notes": [
-   "[S. 170 substituted by s. 6 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[S. 170 substituted by s. 6 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": ""
+   }
   ],
   "paras": [
    {
@@ -10340,7 +10505,10 @@
   "part": null,
   "heading": "Powers of courts in constitutional matters",
   "notes": [
-   "[Par (a) substituted by s. 7 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[Par (a) substituted by s. 7 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "2.a"
+   }
   ],
   "paras": [
    {
@@ -10401,7 +10569,10 @@
   "part": null,
   "heading": "Inherent power",
   "notes": [
-   "[S. 173 substituted by s. 8 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[S. 173 substituted by s. 8 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": ""
+   }
   ],
   "paras": [
    {
@@ -10422,8 +10593,14 @@
   "part": null,
   "heading": "Appointment of judicial officers",
   "notes": [
-   "[Sub-s. (3) substituted by s. 13 of the Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s. (4) substituted by s. 13 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (3) substituted by s. 13 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "3"
+   },
+   {
+    "text": "[Sub-s. (4) substituted by s. 13 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "4.c"
+   }
   ],
   "paras": [
    {
@@ -10504,7 +10681,10 @@
   "part": null,
   "heading": "Appointment of acting judges",
   "notes": [
-   "[S. 175 substituted by s. 9 of the Constitution Seventeenth Amendment Act of 2012.]"
+   {
+    "text": "[S. 175 substituted by s. 9 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -10540,7 +10720,10 @@
   "part": null,
   "heading": "Terms of office and remuneration",
   "notes": [
-   "[Sub-s. (1) substituted by s. 15 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (1) substituted by s. 15 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1"
+   }
   ],
   "paras": [
    {
@@ -10620,10 +10803,22 @@
   "part": null,
   "heading": "Judicial Service Commission",
   "notes": [
-   "[Para. (b) substituted by s. 16(a) of the Constitution Sixth Amendment Act of 2001.]",
-   "[Para. (k) substituted by s. 2(a) of the Constitution Second Amendment Act of 1998, by s. 16(b) of the Constitution Sixth Amendment Act of 2001 and by s. 10 of the Constitution Seventeenth Amendment Act of 2012.]",
-   "[Sub-s. (7) added by s. 2(b) of the Constitution Second Amendment Act of 1998 and substituted by s. 16 (c) of Constitution Sixth Amendment Act of 2001.]",
-   "[Sub-s. (8) added by s. 2(b) of the Constitution Second Amendment Act of 1998.]"
+   {
+    "text": "[Para. (b) substituted by s. 16(a) of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "1.b"
+   },
+   {
+    "text": "[Para. (k) substituted by s. 2(a) of the Constitution Second Amendment Act of 1998, by s. 16(b) of the Constitution Sixth Amendment Act of 2001 and by s. 10 of the Constitution Seventeenth Amendment Act of 2012.]",
+    "after": "1.k"
+   },
+   {
+    "text": "[Sub-s. (7) added by s. 2(b) of the Constitution Second Amendment Act of 1998 and substituted by s. 16 (c) of Constitution Sixth Amendment Act of 2001.]",
+    "after": "7"
+   },
+   {
+    "text": "[Sub-s. (8) added by s. 2(b) of the Constitution Second Amendment Act of 1998.]",
+    "after": "8"
+   }
   ],
   "paras": [
    {
@@ -11680,7 +11875,10 @@
   "part": null,
   "heading": "Public Service Commission",
   "notes": [
-   "[Para. (g) added by s. 3 of the Constitution Second Amendment Act of 1998.]"
+   {
+    "text": "[Para. (g) added by s. 3 of the Constitution Second Amendment Act of 1998.]",
+    "after": "4.g"
+   }
   ],
   "paras": [
    {
@@ -12671,7 +12869,10 @@
   "part": "General Financial Matters",
   "heading": "National Revenue Fund",
   "notes": [
-   "[Date of commencement of s. 213: 1 January 1998]"
+   {
+    "text": "[Date of commencement of s. 213: 1 January 1998]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -12712,7 +12913,10 @@
   "part": "General Financial Matters",
   "heading": "Equitable shares and allocations of revenue",
   "notes": [
-   "[Date of commencement of s. 214: 1 January 1998]"
+   {
+    "text": "[Date of commencement of s. 214: 1 January 1998]",
+    "after": "2.j"
+   }
   ],
   "paras": [
    {
@@ -12813,7 +13017,10 @@
   "part": "General Financial Matters",
   "heading": "National, provincial and municipal budgets",
   "notes": [
-   "[Date of commencement of s. 215: 1 January 1998.]"
+   {
+    "text": "[Date of commencement of s. 215: 1 January 1998.]",
+    "after": "3.c"
+   }
   ],
   "paras": [
    {
@@ -12874,8 +13081,14 @@
   "part": "General Financial Matters",
   "heading": "Treasury control",
   "notes": [
-   "[Sub-s. (2) substituted by s. 5 (a) of the Constitution Seventh Amendment Act of 2001.]",
-   "[Sub-s. (3) amended by s. 5 (b) of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (2) substituted by s. 5 (a) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "2"
+   },
+   {
+    "text": "[Sub-s. (3) amended by s. 5 (b) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "3.b"
+   }
   ],
   "paras": [
    {
@@ -13002,7 +13215,10 @@
   "part": "General Financial Matters",
   "heading": "Procurement",
   "notes": [
-   "[Sub-s. (3) substituted by s. 6 of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s. (3) substituted by s. 6 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -13053,7 +13269,10 @@
   "part": "General Financial Matters",
   "heading": "Government guarantees",
   "notes": [
-   "[Date of commencement of S. 218: 1 January 1998.]"
+   {
+    "text": "[Date of commencement of S. 218: 1 January 1998.]",
+    "after": "3"
+   }
   ],
   "paras": [
    {
@@ -13237,8 +13456,14 @@
   "part": "Financial and Fiscal Commission",
   "heading": "Appointment and tenure of members",
   "notes": [
-   "[Sub-s (1) substituted by s. 2 of the Constitution Fifth Amendment Act of 1999] and substituted by s. 7(a) of the Constitution Seventh Amendment Act of 2001.]",
-   "[Sub-s. (1A) inserted by s. 7(b) of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[Sub-s (1) substituted by s. 2 of the Constitution Fifth Amendment Act of 1999] and substituted by s. 7(a) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "1.d"
+   },
+   {
+    "text": "[Sub-s. (1A) inserted by s. 7(b) of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "1A.b"
+   }
   ],
   "paras": [
    {
@@ -13413,8 +13638,14 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "Provincial Revenue Funds",
   "notes": [
-   "[Sub-s. (4) added by s. 8 of the Constitution Seventh Amendment Act of 2001.]",
-   "[Date of commencement of s. 226: 1 January 1998]"
+   {
+    "text": "[Sub-s. (4) added by s. 8 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "4.b"
+   },
+   {
+    "text": "[Date of commencement of s. 226: 1 January 1998]",
+    "after": "4.b"
+   }
   ],
   "paras": [
    {
@@ -13498,7 +13729,10 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "National sources of provincial and local government funding",
   "notes": [
-   "[Date of commencement of s. 227: 1 January 1998]"
+   {
+    "text": "[Date of commencement of s. 227: 1 January 1998]",
+    "after": "4"
+   }
   ],
   "paras": [
    {
@@ -13554,8 +13788,14 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "Provincial taxes",
   "notes": [
-   "[Para. (b) substituted by s. 9 of the Constitution Seventh Amendment Act of 2001.]",
-   "[Date of commencement of s. 228: 1 January 1998]"
+   {
+    "text": "[Para. (b) substituted by s. 9 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "1.b"
+   },
+   {
+    "text": "[Date of commencement of s. 228: 1 January 1998]",
+    "after": "2.b"
+   }
   ],
   "paras": [
    {
@@ -13601,7 +13841,10 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "Municipal fiscal powers and functions",
   "notes": [
-   "[Date of commencement of s. 229: 1 January 1998]"
+   {
+    "text": "[Date of commencement of s. 229: 1 January 1998]",
+    "after": "5"
+   }
   ],
   "paras": [
    {
@@ -13715,7 +13958,10 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "Provincial loans",
   "notes": [
-   "[S. 230 substituted by s. 10 of the Constitution Seventh Amendment Act of 2001.]"
+   {
+    "text": "[S. 230 substituted by s. 10 of the Constitution Seventh Amendment Act of 2001.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -13751,7 +13997,10 @@
   "part": "Provincial and Local Financial Matters",
   "heading": "Municipal loans",
   "notes": [
-   "[S. 230A inserted by s. 17 of the Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[S. 230A inserted by s. 17 of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "2"
+   }
   ],
   "paras": [
    {
@@ -14310,13 +14559,34 @@
   "part": null,
   "heading": "Geographical Areas of Provinces",
   "notes": [
-   "[Schedule 1A inserted by s. 4 of the Constitution Twelfth Amendment Act of 2005 and amended by s. 1 of the Constitution Thirteenth Amendment Act of 2007 and by the Constitution Sixteenth Amendment Act of 2009.]",
-   "[Demarcation of the Province of the Eastern Cape substituted by the Constitution Thirteenth Amend- ment Act of 2007.]",
-   "[Demarcation of the Province of Gauteng amended by the Constitution Sixteenth Amendment Act of 2009.]",
-   "[Reference to Map No. 4 substituted by s. 1(a) of the Constitution Sixteenth Amendment Act of 2009.]",
-   "[Demarcation of the Province of KwaZulu-Natal substituted by the Constitution Thirteenth Amend- ment Act of 2007.]",
-   "[Demarcation of the Province of North West amended by the Constitution Sixteenth Amendment Act of 2009.]",
-   "[Reference to Map No. 5 substituted by s. 1(b) of the Constitution Sixteenth Amendment Act of 2009.]"
+   {
+    "text": "[Schedule 1A inserted by s. 4 of the Constitution Twelfth Amendment Act of 2005 and amended by s. 1 of the Constitution Thirteenth Amendment Act of 2007 and by the Constitution Sixteenth Amendment Act of 2009.]",
+    "after": ""
+   },
+   {
+    "text": "[Demarcation of the Province of the Eastern Cape substituted by the Constitution Thirteenth Amend- ment Act of 2007.]",
+    "after": ""
+   },
+   {
+    "text": "[Demarcation of the Province of Gauteng amended by the Constitution Sixteenth Amendment Act of 2009.]",
+    "after": ""
+   },
+   {
+    "text": "[Reference to Map No. 4 substituted by s. 1(a) of the Constitution Sixteenth Amendment Act of 2009.]",
+    "after": ""
+   },
+   {
+    "text": "[Demarcation of the Province of KwaZulu-Natal substituted by the Constitution Thirteenth Amend- ment Act of 2007.]",
+    "after": ""
+   },
+   {
+    "text": "[Demarcation of the Province of North West amended by the Constitution Sixteenth Amendment Act of 2009.]",
+    "after": ""
+   },
+   {
+    "text": "[Reference to Map No. 5 substituted by s. 1(b) of the Constitution Sixteenth Amendment Act of 2009.]",
+    "after": ""
+   }
   ],
   "paras": [
    {
@@ -14356,7 +14626,10 @@
   "part": null,
   "heading": "Oaths and Solemn Affirmations",
   "notes": [
-   "[Schedule 2 amended by s. 2 of Constitution First Amendment Act of 1997 (Eng text only) and substituted by s. 18 of Constitution Sixth Amendment Act of 2001.]"
+   {
+    "text": "[Schedule 2 amended by s. 2 of Constitution First Amendment Act of 1997 (Eng text only) and substituted by s. 18 of Constitution Sixth Amendment Act of 2001.]",
+    "after": ""
+   }
   ],
   "paras": [
    {
@@ -14407,9 +14680,18 @@
   "part": null,
   "heading": "Election Procedures",
   "notes": [
-   "[Schedule 3 amended by s. 2 of the Constitution Fourth Amendment Act of 1999, by s. 19 of the Constitution Sixth Amendment Act of 2001, by s. 3 of the Constitution Ninth Amendment Act of 2002 and by s. 5 of the Constitution Fourteenth Amendment Act of 2008.]",
-   "[Item 3 added by s. 2 of the Constitution Fourth Amendment Act of 1999 and substituted by s. 3 of the Constitution Ninth Amendment Act of 2002 and by s. 5(a) of the Constitution Fourteenth Amendment Act of 2008.]",
-   "[Item 4 added by s. 5(b) of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Schedule 3 amended by s. 2 of the Constitution Fourth Amendment Act of 1999, by s. 19 of the Constitution Sixth Amendment Act of 2001, by s. 3 of the Constitution Ninth Amendment Act of 2002 and by s. 5 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": ""
+   },
+   {
+    "text": "[Item 3 added by s. 2 of the Constitution Fourth Amendment Act of 1999 and substituted by s. 3 of the Constitution Ninth Amendment Act of 2002 and by s. 5(a) of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "item3"
+   },
+   {
+    "text": "[Item 4 added by s. 5(b) of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": "item4"
+   }
   ],
   "paras": [
    {
@@ -14607,15 +14889,42 @@
   "part": null,
   "heading": "Transitional Arrangements",
   "notes": [
-   "[Schedule 6 amended by s. 3 of Constitution First Amendment Act of 1997, by s. 5 of Constitution Second Amendment Act of 1998 and by s. 20 of Constitution Sixth Amendment Act of 2001.]",
-   "[Subitem (b) deleted by s. 20(a) of the Constitution Sixth Amendment Act of 2001.]",
-   "[Subitem (b) deleted by s. 20(a) of the Constitution Sixth Amendment Act of 2001.]",
-   "[Subitem (7) added by s. 20(b) of the Constitution Sixth Amendment Act of 2001.]",
-   "[Para (b) amended by s. 4 of the Constitution Second Amendment Act of 1998.]",
-   "[Subitem (2) added by s. 3 of the Constitution First Amendment Act of 1997.]",
-   "[Subitem (a) substituted by s. 5(a) of the Constitution Second Amendment Act of 1998.]",
-   "[Subitem (b) substituted by s. 5(a) of the Constitution Second Amendment Act of 1998.]",
-   "[Sub item (2) amended by s. 5 (b) of Constitution Second Amendment Act of 1998.]"
+   {
+    "text": "[Schedule 6 amended by s. 3 of Constitution First Amendment Act of 1997, by s. 5 of Constitution Second Amendment Act of 1998 and by s. 20 of Constitution Sixth Amendment Act of 2001.]",
+    "after": ""
+   },
+   {
+    "text": "[Subitem (b) deleted by s. 20(a) of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "item16"
+   },
+   {
+    "text": "[Subitem (b) deleted by s. 20(a) of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "item16"
+   },
+   {
+    "text": "[Subitem (7) added by s. 20(b) of the Constitution Sixth Amendment Act of 2001.]",
+    "after": "item16"
+   },
+   {
+    "text": "[Para (b) amended by s. 4 of the Constitution Second Amendment Act of 1998.]",
+    "after": "item20"
+   },
+   {
+    "text": "[Subitem (2) added by s. 3 of the Constitution First Amendment Act of 1997.]",
+    "after": "item22"
+   },
+   {
+    "text": "[Subitem (a) substituted by s. 5(a) of the Constitution Second Amendment Act of 1998.]",
+    "after": "item26"
+   },
+   {
+    "text": "[Subitem (b) substituted by s. 5(a) of the Constitution Second Amendment Act of 1998.]",
+    "after": "item26"
+   },
+   {
+    "text": "[Sub item (2) amended by s. 5 (b) of Constitution Second Amendment Act of 1998.]",
+    "after": "item26"
+   }
   ],
   "paras": [
    {
@@ -15450,7 +15759,10 @@
   "part": null,
   "heading": "(repealed)",
   "notes": [
-   "[Schedule 6A inserted by s. 6 of Constitution Tenth Amendment Act of 2003 and repealed by s. 6 of the Constitution Fourteenth Amendment Act of 2008.]"
+   {
+    "text": "[Schedule 6A inserted by s. 6 of Constitution Tenth Amendment Act of 2003 and repealed by s. 6 of the Constitution Fourteenth Amendment Act of 2008.]",
+    "after": ""
+   }
   ],
   "paras": [],
   "repealed": true,
@@ -15465,7 +15777,10 @@
   "part": null,
   "heading": "(repealed)",
   "notes": [
-   "[Schedule 6B, previously Schedule 6A, inserted by s. 2 of the Constitution Eighth Amendment Act of 2002, amended by s. 5 of the Constitution Tenth Amendment Act of 2003, renumbered by s. 6 of the Constitution Tenth Amendment Act of 2003 and repealed by s. 5 of the Constitution Fifteenth Amendment Act of 2008.]"
+   {
+    "text": "[Schedule 6B, previously Schedule 6A, inserted by s. 2 of the Constitution Eighth Amendment Act of 2002, amended by s. 5 of the Constitution Tenth Amendment Act of 2003, renumbered by s. 6 of the Constitution Tenth Amendment Act of 2003 and repealed by s. 5 of the Constitution Fifteenth Amendment Act of 2008.]",
+    "after": ""
+   }
   ],
   "paras": [],
   "repealed": true,

@@ -4,17 +4,17 @@ import RsaLean.Constitution
 namespace RsaLean
 open LawLean
 
-/-- The 1 reference in s5 all resolve, and each is quoted from its text. -/
+/-- The reference in s5 resolves, and is quoted from its text. -/
 theorem s5_refs : constitution.provisionOk s5 = true := by decide +kernel
-/-- The 1 reference in s6 all resolve, and each is quoted from its text. -/
+/-- The reference in s6 resolves, and is quoted from its text. -/
 theorem s6_refs : constitution.provisionOk s6 = true := by decide +kernel
-/-- The 1 reference in s7 all resolve, and each is quoted from its text. -/
+/-- The reference in s7 resolves, and is quoted from its text. -/
 theorem s7_refs : constitution.provisionOk s7 = true := by decide +kernel
 /-- The 2 references in s8 all resolve, and each is quoted from its text. -/
 theorem s8_refs : constitution.provisionOk s8 = true := by decide +kernel
 /-- The 2 references in s9 all resolve, and each is quoted from its text. -/
 theorem s9_refs : constitution.provisionOk s9 = true := by decide +kernel
-/-- The 1 reference in s16 all resolve, and each is quoted from its text. -/
+/-- The reference in s16 resolves, and is quoted from its text. -/
 theorem s16_refs : constitution.provisionOk s16 = true := by decide +kernel
 /-- The 2 references in s23 all resolve, and each is quoted from its text. -/
 theorem s23_refs : constitution.provisionOk s23 = true := by decide +kernel
@@ -22,15 +22,15 @@ theorem s23_refs : constitution.provisionOk s23 = true := by decide +kernel
 theorem s25_refs : constitution.provisionOk s25 = true := by decide +kernel
 /-- The 2 references in s28 all resolve, and each is quoted from its text. -/
 theorem s28_refs : constitution.provisionOk s28 = true := by decide +kernel
-/-- The 1 reference in s31 all resolve, and each is quoted from its text. -/
+/-- The reference in s31 resolves, and is quoted from its text. -/
 theorem s31_refs : constitution.provisionOk s31 = true := by decide +kernel
-/-- The 1 reference in s33 all resolve, and each is quoted from its text. -/
+/-- The reference in s33 resolves, and is quoted from its text. -/
 theorem s33_refs : constitution.provisionOk s33 = true := by decide +kernel
-/-- The 1 reference in s36 all resolve, and each is quoted from its text. -/
+/-- The reference in s36 resolves, and is quoted from its text. -/
 theorem s36_refs : constitution.provisionOk s36 = true := by decide +kernel
 /-- The 15 references in s37 all resolve, and each is quoted from its text. -/
 theorem s37_refs : constitution.provisionOk s37 = true := by decide +kernel
-/-- The 1 reference in s41 all resolve, and each is quoted from its text. -/
+/-- The reference in s41 resolves, and is quoted from its text. -/
 theorem s41_refs : constitution.provisionOk s41 = true := by decide +kernel
 /-- The 2 references in s42 all resolve, and each is quoted from its text. -/
 theorem s42_refs : constitution.provisionOk s42 = true := by decide +kernel
@@ -40,29 +40,29 @@ theorem s43_refs : constitution.provisionOk s43 = true := by decide +kernel
 theorem s44_refs : constitution.provisionOk s44 = true := by decide +kernel
 /-- The 2 references in s45 all resolve, and each is quoted from its text. -/
 theorem s45_refs : constitution.provisionOk s45 = true := by decide +kernel
-/-- The 1 reference in s47 all resolve, and each is quoted from its text. -/
+/-- The reference in s47 resolves, and is quoted from its text. -/
 theorem s47_refs : constitution.provisionOk s47 = true := by decide +kernel
-/-- The 1 reference in s48 all resolve, and each is quoted from its text. -/
+/-- The reference in s48 resolves, and is quoted from its text. -/
 theorem s48_refs : constitution.provisionOk s48 = true := by decide +kernel
 /-- The 2 references in s49 all resolve, and each is quoted from its text. -/
 theorem s49_refs : constitution.provisionOk s49 = true := by decide +kernel
-/-- The 1 reference in s52 all resolve, and each is quoted from its text. -/
+/-- The reference in s52 resolves, and is quoted from its text. -/
 theorem s52_refs : constitution.provisionOk s52 = true := by decide +kernel
-/-- The 1 reference in s60 all resolve, and each is quoted from its text. -/
+/-- The reference in s60 resolves, and is quoted from its text. -/
 theorem s60_refs : constitution.provisionOk s60 = true := by decide +kernel
 /-- The 2 references in s61 all resolve, and each is quoted from its text. -/
 theorem s61_refs : constitution.provisionOk s61 = true := by decide +kernel
-/-- The 1 reference in s62 all resolve, and each is quoted from its text. -/
+/-- The reference in s62 resolves, and is quoted from its text. -/
 theorem s62_refs : constitution.provisionOk s62 = true := by decide +kernel
-/-- The 1 reference in s64 all resolve, and each is quoted from its text. -/
+/-- The reference in s64 resolves, and is quoted from its text. -/
 theorem s64_refs : constitution.provisionOk s64 = true := by decide +kernel
 /-- The 2 references in s65 all resolve, and each is quoted from its text. -/
 theorem s65_refs : constitution.provisionOk s65 = true := by decide +kernel
-/-- The 1 reference in s67 all resolve, and each is quoted from its text. -/
+/-- The reference in s67 resolves, and is quoted from its text. -/
 theorem s67_refs : constitution.provisionOk s67 = true := by decide +kernel
 /-- The 2 references in s68 all resolve, and each is quoted from its text. -/
 theorem s68_refs : constitution.provisionOk s68 = true := by decide +kernel
-/-- The 1 reference in s70 all resolve, and each is quoted from its text. -/
+/-- The reference in s70 resolves, and is quoted from its text. -/
 theorem s70_refs : constitution.provisionOk s70 = true := by decide +kernel
 /-- The 4 references in s71 all resolve, and each is quoted from its text. -/
 theorem s71_refs : constitution.provisionOk s71 = true := by decide +kernel
@@ -78,53 +78,53 @@ theorem s76_refs : constitution.provisionOk s76 = true := by decide +kernel
 theorem s77_refs : constitution.provisionOk s77 = true := by decide +kernel
 /-- The 4 references in s79 all resolve, and each is quoted from its text. -/
 theorem s79_refs : constitution.provisionOk s79 = true := by decide +kernel
-/-- The 1 reference in s80 all resolve, and each is quoted from its text. -/
+/-- The reference in s80 resolves, and is quoted from its text. -/
 theorem s80_refs : constitution.provisionOk s80 = true := by decide +kernel
-/-- The 1 reference in s86 all resolve, and each is quoted from its text. -/
+/-- The reference in s86 resolves, and is quoted from its text. -/
 theorem s86_refs : constitution.provisionOk s86 = true := by decide +kernel
-/-- The 1 reference in s87 all resolve, and each is quoted from its text. -/
+/-- The reference in s87 resolves, and is quoted from its text. -/
 theorem s87_refs : constitution.provisionOk s87 = true := by decide +kernel
-/-- The 1 reference in s89 all resolve, and each is quoted from its text. -/
+/-- The reference in s89 resolves, and is quoted from its text. -/
 theorem s89_refs : constitution.provisionOk s89 = true := by decide +kernel
-/-- The 1 reference in s90 all resolve, and each is quoted from its text. -/
+/-- The reference in s90 resolves, and is quoted from its text. -/
 theorem s90_refs : constitution.provisionOk s90 = true := by decide +kernel
-/-- The 1 reference in s93 all resolve, and each is quoted from its text. -/
+/-- The reference in s93 resolves, and is quoted from its text. -/
 theorem s93_refs : constitution.provisionOk s93 = true := by decide +kernel
-/-- The 1 reference in s95 all resolve, and each is quoted from its text. -/
+/-- The reference in s95 resolves, and is quoted from its text. -/
 theorem s95_refs : constitution.provisionOk s95 = true := by decide +kernel
-/-- The 1 reference in s100 all resolve, and each is quoted from its text. -/
+/-- The reference in s100 resolves, and is quoted from its text. -/
 theorem s100_refs : constitution.provisionOk s100 = true := by decide +kernel
-/-- The 1 reference in s101 all resolve, and each is quoted from its text. -/
+/-- The reference in s101 resolves, and is quoted from its text. -/
 theorem s101_refs : constitution.provisionOk s101 = true := by decide +kernel
-/-- The 1 reference in s103 all resolve, and each is quoted from its text. -/
+/-- The reference in s103 resolves, and is quoted from its text. -/
 theorem s103_refs : constitution.provisionOk s103 = true := by decide +kernel
 /-- The 5 references in s104 all resolve, and each is quoted from its text. -/
 theorem s104_refs : constitution.provisionOk s104 = true := by decide +kernel
-/-- The 1 reference in s106 all resolve, and each is quoted from its text. -/
+/-- The reference in s106 resolves, and is quoted from its text. -/
 theorem s106_refs : constitution.provisionOk s106 = true := by decide +kernel
-/-- The 1 reference in s107 all resolve, and each is quoted from its text. -/
+/-- The reference in s107 resolves, and is quoted from its text. -/
 theorem s107_refs : constitution.provisionOk s107 = true := by decide +kernel
 /-- The 2 references in s108 all resolve, and each is quoted from its text. -/
 theorem s108_refs : constitution.provisionOk s108 = true := by decide +kernel
-/-- The 1 reference in s111 all resolve, and each is quoted from its text. -/
+/-- The reference in s111 resolves, and is quoted from its text. -/
 theorem s111_refs : constitution.provisionOk s111 = true := by decide +kernel
-/-- The 1 reference in s122 all resolve, and each is quoted from its text. -/
+/-- The reference in s122 resolves, and is quoted from its text. -/
 theorem s122_refs : constitution.provisionOk s122 = true := by decide +kernel
 /-- The 7 references in s125 all resolve, and each is quoted from its text. -/
 theorem s125_refs : constitution.provisionOk s125 = true := by decide +kernel
-/-- The 1 reference in s128 all resolve, and each is quoted from its text. -/
+/-- The reference in s128 resolves, and is quoted from its text. -/
 theorem s128_refs : constitution.provisionOk s128 = true := by decide +kernel
-/-- The 1 reference in s129 all resolve, and each is quoted from its text. -/
+/-- The reference in s129 resolves, and is quoted from its text. -/
 theorem s129_refs : constitution.provisionOk s129 = true := by decide +kernel
-/-- The 1 reference in s130 all resolve, and each is quoted from its text. -/
+/-- The reference in s130 resolves, and is quoted from its text. -/
 theorem s130_refs : constitution.provisionOk s130 = true := by decide +kernel
-/-- The 1 reference in s131 all resolve, and each is quoted from its text. -/
+/-- The reference in s131 resolves, and is quoted from its text. -/
 theorem s131_refs : constitution.provisionOk s131 = true := by decide +kernel
-/-- The 1 reference in s135 all resolve, and each is quoted from its text. -/
+/-- The reference in s135 resolves, and is quoted from its text. -/
 theorem s135_refs : constitution.provisionOk s135 = true := by decide +kernel
 /-- The 5 references in s139 all resolve, and each is quoted from its text. -/
 theorem s139_refs : constitution.provisionOk s139 = true := by decide +kernel
-/-- The 1 reference in s140 all resolve, and each is quoted from its text. -/
+/-- The reference in s140 resolves, and is quoted from its text. -/
 theorem s140_refs : constitution.provisionOk s140 = true := by decide +kernel
 /-- The 5 references in s143 all resolve, and each is quoted from its text. -/
 theorem s143_refs : constitution.provisionOk s143 = true := by decide +kernel
@@ -134,7 +134,7 @@ theorem s144_refs : constitution.provisionOk s144 = true := by decide +kernel
 theorem s146_refs : constitution.provisionOk s146 = true := by decide +kernel
 /-- The 5 references in s147 all resolve, and each is quoted from its text. -/
 theorem s147_refs : constitution.provisionOk s147 = true := by decide +kernel
-/-- The 1 reference in s152 all resolve, and each is quoted from its text. -/
+/-- The reference in s152 resolves, and is quoted from its text. -/
 theorem s152_refs : constitution.provisionOk s152 = true := by decide +kernel
 /-- The 8 references in s155 all resolve, and each is quoted from its text. -/
 theorem s155_refs : constitution.provisionOk s155 = true := by decide +kernel
@@ -144,71 +144,71 @@ theorem s156_refs : constitution.provisionOk s156 = true := by decide +kernel
 theorem s157_refs : constitution.provisionOk s157 = true := by decide +kernel
 /-- The 4 references in s158 all resolve, and each is quoted from its text. -/
 theorem s158_refs : constitution.provisionOk s158 = true := by decide +kernel
-/-- The 1 reference in s159 all resolve, and each is quoted from its text. -/
+/-- The reference in s159 resolves, and is quoted from its text. -/
 theorem s159_refs : constitution.provisionOk s159 = true := by decide +kernel
-/-- The 1 reference in s160 all resolve, and each is quoted from its text. -/
+/-- The reference in s160 resolves, and is quoted from its text. -/
 theorem s160_refs : constitution.provisionOk s160 = true := by decide +kernel
 /-- The 2 references in s163 all resolve, and each is quoted from its text. -/
 theorem s163_refs : constitution.provisionOk s163 = true := by decide +kernel
 /-- The 5 references in s167 all resolve, and each is quoted from its text. -/
 theorem s167_refs : constitution.provisionOk s167 = true := by decide +kernel
-/-- The 1 reference in s169 all resolve, and each is quoted from its text. -/
+/-- The reference in s169 resolves, and is quoted from its text. -/
 theorem s169_refs : constitution.provisionOk s169 = true := by decide +kernel
 /-- The 3 references in s170 all resolve, and each is quoted from its text. -/
 theorem s170_refs : constitution.provisionOk s170 = true := by decide +kernel
-/-- The 1 reference in s174 all resolve, and each is quoted from its text. -/
+/-- The reference in s174 resolves, and is quoted from its text. -/
 theorem s174_refs : constitution.provisionOk s174 = true := by decide +kernel
-/-- The 1 reference in s175 all resolve, and each is quoted from its text. -/
+/-- The reference in s175 resolves, and is quoted from its text. -/
 theorem s175_refs : constitution.provisionOk s175 = true := by decide +kernel
-/-- The 1 reference in s177 all resolve, and each is quoted from its text. -/
+/-- The reference in s177 resolves, and is quoted from its text. -/
 theorem s177_refs : constitution.provisionOk s177 = true := by decide +kernel
 /-- The 3 references in s178 all resolve, and each is quoted from its text. -/
 theorem s178_refs : constitution.provisionOk s178 = true := by decide +kernel
-/-- The 1 reference in s179 all resolve, and each is quoted from its text. -/
+/-- The reference in s179 resolves, and is quoted from its text. -/
 theorem s179_refs : constitution.provisionOk s179 = true := by decide +kernel
-/-- The 1 reference in s188 all resolve, and each is quoted from its text. -/
+/-- The reference in s188 resolves, and is quoted from its text. -/
 theorem s188_refs : constitution.provisionOk s188 = true := by decide +kernel
-/-- The 1 reference in s193 all resolve, and each is quoted from its text. -/
+/-- The reference in s193 resolves, and is quoted from its text. -/
 theorem s193_refs : constitution.provisionOk s193 = true := by decide +kernel
-/-- The 1 reference in s195 all resolve, and each is quoted from its text. -/
+/-- The reference in s195 resolves, and is quoted from its text. -/
 theorem s195_refs : constitution.provisionOk s195 = true := by decide +kernel
 /-- The 8 references in s196 all resolve, and each is quoted from its text. -/
 theorem s196_refs : constitution.provisionOk s196 = true := by decide +kernel
 /-- The 3 references in s201 all resolve, and each is quoted from its text. -/
 theorem s201_refs : constitution.provisionOk s201 = true := by decide +kernel
-/-- The 1 reference in s206 all resolve, and each is quoted from its text. -/
+/-- The reference in s206 resolves, and is quoted from its text. -/
 theorem s206_refs : constitution.provisionOk s206 = true := by decide +kernel
-/-- The 1 reference in s207 all resolve, and each is quoted from its text. -/
+/-- The reference in s207 resolves, and is quoted from its text. -/
 theorem s207_refs : constitution.provisionOk s207 = true := by decide +kernel
-/-- The 1 reference in s209 all resolve, and each is quoted from its text. -/
+/-- The reference in s209 resolves, and is quoted from its text. -/
 theorem s209_refs : constitution.provisionOk s209 = true := by decide +kernel
-/-- The 1 reference in s214 all resolve, and each is quoted from its text. -/
+/-- The reference in s214 resolves, and is quoted from its text. -/
 theorem s214_refs : constitution.provisionOk s214 = true := by decide +kernel
 /-- The 5 references in s216 all resolve, and each is quoted from its text. -/
 theorem s216_refs : constitution.provisionOk s216 = true := by decide +kernel
-/-- The 1 reference in s217 all resolve, and each is quoted from its text. -/
+/-- The reference in s217 resolves, and is quoted from its text. -/
 theorem s217_refs : constitution.provisionOk s217 = true := by decide +kernel
-/-- The 1 reference in s218 all resolve, and each is quoted from its text. -/
+/-- The reference in s218 resolves, and is quoted from its text. -/
 theorem s218_refs : constitution.provisionOk s218 = true := by decide +kernel
 /-- The 6 references in s219 all resolve, and each is quoted from its text. -/
 theorem s219_refs : constitution.provisionOk s219 = true := by decide +kernel
-/-- The 1 reference in s220 all resolve, and each is quoted from its text. -/
+/-- The reference in s220 resolves, and is quoted from its text. -/
 theorem s220_refs : constitution.provisionOk s220 = true := by decide +kernel
 /-- The 3 references in s221 all resolve, and each is quoted from its text. -/
 theorem s221_refs : constitution.provisionOk s221 = true := by decide +kernel
 /-- The 3 references in s226 all resolve, and each is quoted from its text. -/
 theorem s226_refs : constitution.provisionOk s226 = true := by decide +kernel
-/-- The 1 reference in s227 all resolve, and each is quoted from its text. -/
+/-- The reference in s227 resolves, and is quoted from its text. -/
 theorem s227_refs : constitution.provisionOk s227 = true := by decide +kernel
 /-- The 3 references in s229 all resolve, and each is quoted from its text. -/
 theorem s229_refs : constitution.provisionOk s229 = true := by decide +kernel
-/-- The 1 reference in s230 all resolve, and each is quoted from its text. -/
+/-- The reference in s230 resolves, and is quoted from its text. -/
 theorem s230_refs : constitution.provisionOk s230 = true := by decide +kernel
-/-- The 1 reference in s230A all resolve, and each is quoted from its text. -/
+/-- The reference in s230A resolves, and is quoted from its text. -/
 theorem s230A_refs : constitution.provisionOk s230A = true := by decide +kernel
-/-- The 1 reference in s231 all resolve, and each is quoted from its text. -/
+/-- The reference in s231 resolves, and is quoted from its text. -/
 theorem s231_refs : constitution.provisionOk s231 = true := by decide +kernel
-/-- The 1 reference in s241 all resolve, and each is quoted from its text. -/
+/-- The reference in s241 resolves, and is quoted from its text. -/
 theorem s241_refs : constitution.provisionOk s241 = true := by decide +kernel
 /-- The 3 references in s242 all resolve, and each is quoted from its text. -/
 theorem s242_refs : constitution.provisionOk s242 = true := by decide +kernel
