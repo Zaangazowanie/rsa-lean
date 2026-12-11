@@ -154,7 +154,7 @@ def era(n):
 LT = {a["n"]: a for a in threads["amendments"]}
 
 # ---------------------------------------------------------------------------------------------- layout
-CSS_V = "10"
+CSS_V = "11"
 NAV = [("/", "Explore"), ("/constitution/", "Read"), ("/amendments/", "Amendments"), ("/checks/", "Checks"),
        ("/findings/", "Findings"), ("/verify/", "Verify")]
 
@@ -323,11 +323,24 @@ def build():
         texts = {x["path"]: x["text"] for x in (src["paras"] if src else [])}
         for q in p["paras"]:
             if not q.get("gone"):
-                q["t"] = texts.get(q["path"], "")[:400] if q["path"] else ""
+                q["t"] = texts.get(q["path"], "")
         if src and p["paras"] and not p["paras"][0].get("t"):
-            p["paras"][0]["t"] = src["paras"][0]["text"][:400] if src["paras"] else ""
+            p["paras"][0]["t"] = src["paras"][0]["text"] if src["paras"] else ""
         p["u"] = url(p["id"])
         p["checks"] = len(by_prov.get(p["id"], []))
+        p["st"] = [s["name"] for s in by_prov.get(p["id"], [])][:12]
+        if src:
+            p["out"] = sorted({r["to"] for r in src.get("refs", []) if r["ok"] and r["to"] != p["id"]})
+        p["in"] = sorted(inbound.get(p["id"], []))
+        p["hist"] = [{"n": h["n"], "op": h["op"]} for h in touching.get(p["id"], [])]
+    fl = findings_list()
+    th["findings"] = [{"t": t, "x": txt, "u": link, "proofs": pr, "provs": FIND_AT[i]}
+                      for i, (t, txt, link, pr) in enumerate(fl)]
+    for i, f in enumerate(th["findings"]):
+        for pid in f["provs"]:
+            tp = next((p for p in th["provisions"] if p["id"] == pid), None)
+            if tp is not None:
+                tp.setdefault("f", []).append(i)
     (OUT / "data" / "threads.json").write_text(json.dumps(th, ensure_ascii=False, separators=(",", ":")))
 
     chapters = {}
@@ -587,6 +600,13 @@ def findings_list():
     ]
 
 
+def _targets(*ns):
+    return sorted({c["target"] for a in amends if a["n"] in ns for c in a["changes"]})
+
+# which provisions each finding is about, in the order of findings_list()
+FIND_AT = [["s6"], ["s6"], ["sch6", "s199"], _targets(14, 15, 16), _targets(1), ["s74", "s1"],
+           ["s37", "s10", "s11", "s35"], ["s1", "s37"]]
+
 def findings_html():
     names = {s["name"] for s in stmts}
     out = ['<div class="narrow"><h1>Findings</h1><p class="lede">These turned up while building the model. Where Lean '
@@ -649,6 +669,7 @@ def home_html():
   <div class="stage">
     <div class="cloth-wrap">
       <canvas id="cloth" aria-label="Every word of the Constitution as a line, coloured by the amendment that wrote it"></canvas>
+      <div id="tip" class="tip" hidden></div>
       <div class="timeline">
         <canvas id="ticks" aria-hidden="true"></canvas>
         <input id="when" type="range" aria-label="Date">
@@ -658,12 +679,15 @@ def home_html():
         <div><p class="date" id="date">11 December 2026</p><p class="count" id="count"></p></div>
         <p class="caption" id="caption"></p>
       </div>
-      <ul class="legend">{legend}<li class="part"><i></i>amended in part</li></ul>
+      <ul class="legend">{legend}<li class="part"><i></i>amended in part</li><li class="fd"><i></i>a finding is about it</li></ul>
+      <h3 class="fh">What building the model turned up</h3>
+      <ol class="flist" id="flist">{"".join(f'<li data-f="{i}"><a href="/findings/"><span class="fn">{i + 1}</span>{e(t)}</a></li>' for i, (t, _, _, _) in enumerate(findings_list()))}</ol>
     </div>
     <aside class="pane" id="pane">
       <div id="pane-body">
-        <p class="hint">Hover over the lines to read the words. Each line is a subsection, and its length is the
-        number of words. Press play to watch the text change from 1997 to today.</p>
+        <p class="hint">Hover over a line to read it, and click to open the whole section. Each line is a subsection,
+        its length is its number of words, and its colour says which Act wrote it. Press play to watch the text change
+        from 1997 to today.</p>
       </div>
     </aside>
   </div>
@@ -675,8 +699,6 @@ def home_html():
   Each of the eighteen amending Acts is a dated list of changes. Statements such as “every reference resolves”
   or “only dignity and life are beyond derogation in an emergency” are theorems, and Lean’s kernel checks every proof
   on every build. Lean checks structure and consistency. It does not judge what is just, or how a court will read the words.</p>
-  <h2>What it found</h2>
-  <ol class="findings short">{"".join(f'<li><a href="/findings/">{e(t)}</a></li>' for t, _, _, _ in findings_list()[:5])}</ol>
   <p class="meta">After Kuber’s <a href="https://leanvidhan.kuber.studio">Leanvidhan</a>, which did this for India.
   The shared library, <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, also powers
   <a href="https://bwlean.michaelponcana.com">BW Lean</a> for Botswana.</p>
