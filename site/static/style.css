@@ -120,3 +120,9 @@ footer p{margin:.4em 0}
   .group h2{top:0;position:static}
   .amend details{margin-left:0}
 }
+.tabletitle{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--gold);margin:1.2em 0 .4em!important;padding-left:1.6em}
+table.ndr{border-collapse:collapse;width:calc(100% - 1.6em);margin:0 0 1em 1.6em;font-size:15px;font-family:var(--serif)}
+table.ndr th{font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;border-bottom:1px solid var(--hair);padding:6px 8px}
+table.ndr td{border-bottom:1px solid var(--hair);padding:8px;vertical-align:top}
+table.ndr td:first-child{font-family:var(--sans);font-weight:600;width:4.5em}
+@media(max-width:800px){table.ndr{margin-left:0;width:100%;font-size:14px}.tabletitle{padding-left:0}}

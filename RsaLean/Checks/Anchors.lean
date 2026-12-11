@@ -73,12 +73,16 @@ theorem anchor_s37_2b_later : s37.text.has 852 law!"Any subsequent extension mus
 theorem anchor_s37_4a : s37.text.has 1515 law!"the derogation is strictly required by the emergency; and" = true := by decide +kernel
 /-- s37: “any derogation from this section; or” -/
 theorem anchor_s37_5b : s37.text.has 2118 law!"any derogation from this section; or" = true := by decide +kernel
-/-- s37: “10 Human Dignity Entirely” -/
-theorem anchor_s37_table_10 : s37.text.has 2566 law!"10 Human Dignity Entirely" = true := by decide +kernel
-/-- s37: “11 Life Entirely” -/
-theorem anchor_s37_table_11 : s37.text.has 2592 law!"11 Life Entirely" = true := by decide +kernel
+/-- s37: “Section 10 | Human Dignity | Entirely” -/
+theorem anchor_s37_table_10 : s37.text.has 2503 law!"Section 10 | Human Dignity | Entirely" = true := by decide +kernel
+/-- s37: “Section 11 | Life | Entirely” -/
+theorem anchor_s37_table_11 : s37.text.has 2541 law!"Section 11 | Life | Entirely" = true := by decide +kernel
+/-- s37: “Section 9 | Equality | With respect to unfair discrimination solely on the grounds of race, colour, ethnic or social origin, sex, religion or language.” -/
+theorem anchor_s37_table_9 : s37.text.has 2351 law!"Section 9 | Equality | With respect to unfair discrimination solely on the grounds of race, colour, ethnic or social origin, sex, religion or language." = true := by decide +kernel
+/-- s37: “the rights in paragraphs (a) to (o) of subsection (3), excluding paragraph (d)” -/
+theorem anchor_s37_table_35_3 : s37.text.has 3099 law!"the rights in paragraphs (a) to (o) of subsection (3), excluding paragraph (d)" = true := by decide +kernel
 /-- s37: “no later than 10 days after the date the person was detained” -/
-theorem anchor_s37_6e : s37.text.has 4204 law!"no later than 10 days after the date the person was detained" = true := by decide +kernel
+theorem anchor_s37_6e : s37.text.has 4211 law!"no later than 10 days after the date the person was detained" = true := by decide +kernel
 /-- s43: “of the national sphere of government is vested in Parliament, as set out in section 44;” -/
 theorem anchor_s43 : s43.text.has 50 law!"of the national sphere of government is vested in Parliament, as set out in section 44;" = true := by decide +kernel
 /-- s43: “of the provincial sphere of government is vested in the provincial legislatures, as set out in section 104; and” -/

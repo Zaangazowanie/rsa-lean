@@ -32,7 +32,15 @@ def is_roman_ctx(lab, prev_letter):
 
 def norm(s):
     s = s.replace("—", "—").replace("ﬁ", "fi").replace("ﬂ", "fl").replace("’", "’")
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    # a word broken over two lines: keep a real hyphen ("co-ordination", "Non-Derogable"), drop a soft one
+    # ("Constitu- tion")
+    def join(m):
+        a, b = m.group(1), m.group(2)
+        if b[:1].isupper() or a.lower().split()[-1] in ("co", "non", "waste", "self", "re", "pre", "sub", "ex"):
+            return f"{a}-{b}"
+        return a + b
+    return re.sub(r"(\w+)- (\w+)", join, s)
 
 def main():
     lines = SRC.read_text(encoding="utf-8").split("\n")
@@ -106,6 +114,25 @@ def main():
                 cur["notes"][-1] += " " + s
             in_note = not s.endswith("]") and not s.endswith("].")
             continue
+        if l.strip() == "Table of Non-Derogable Rights" and cur["id"] == "s37":
+            # the Table in s 37(5)(c) is printed in three columns; read it by column, one row per section
+            rows, row = [], None
+            while i < len(body) and not re.match(r"^\s*\(6\)", body[i]):
+                r = body[i].rstrip(); i += 1
+                if not r.strip() or PAGENO.match(r) or RUNNING.match(r) or "Section" in r[:22] and "title" in r \
+                        or r.strip() in ("number",) or re.fullmatch(r"\s*1\s+2\s+3\s*", r):
+                    continue
+                num, title, ext = r[:12].strip(), r[12:38].strip(), r[38:].strip()
+                if num.isdigit():
+                    row = [num, title, ext]; rows.append(row)
+                elif row:
+                    if title:
+                        row[1] = (row[1][:-1] if row[1].endswith("-") else row[1] + " ") + title
+                    if ext:
+                        row[2] += " " + ext
+            cur["raw"].append("TABLE OF NON-DEROGABLE RIGHTS")
+            cur["table"] = [{"section": n, "title": norm(t), "extent": norm(x)} for n, t, x in rows]
+            continue
         m = SECTION.match(l)
         if m and chapter <= 14 and chapter >= 1:
             num = m.group(1)
@@ -146,6 +173,13 @@ def main():
         for l in lines_:
             s = l.strip()
             if not s:
+                continue
+            if s == "TABLE OF NON-DEROGABLE RIGHTS":
+                paras.append({"label": "", "path": "", "text": "Table of Non-Derogable Rights"})
+                for row in p["table"]:
+                    paras.append({"label": "", "path": "", "table": True,
+                                  "text": f"Section {row['section']} | {row['title']} | {row['extent']}"})
+                buf = None
                 continue
             ma = re.fullmatch(r"ANNEXURE ([A-Z])", s)
             if ma and p["kind"] == "schedule":

@@ -28,7 +28,7 @@ theorem s31_refs : constitution.provisionOk s31 = true := by decide +kernel
 theorem s33_refs : constitution.provisionOk s33 = true := by decide +kernel
 /-- The 1 reference in s36 all resolve, and each is quoted from its text. -/
 theorem s36_refs : constitution.provisionOk s36 = true := by decide +kernel
-/-- The 1 reference in s37 all resolve, and each is quoted from its text. -/
+/-- The 15 references in s37 all resolve, and each is quoted from its text. -/
 theorem s37_refs : constitution.provisionOk s37 = true := by decide +kernel
 /-- The 1 reference in s41 all resolve, and each is quoted from its text. -/
 theorem s41_refs : constitution.provisionOk s41 = true := by decide +kernel
@@ -226,8 +226,8 @@ theorem sch6_refs : constitution.provisionOk sch6 = true := by decide +kernel
 /-- No two provisions share a name. -/
 theorem keys_unique : constitution.keysUnique = true := by decide +kernel
 
-/-- The text makes 315 internal references. -/
-theorem ref_count : constitution.refCount = 315 := by decide +kernel
+/-- The text makes 329 internal references. -/
+theorem ref_count : constitution.refCount = 329 := by decide +kernel
 
 /-- Every reference in the whole Constitution resolves (all provisions at once). -/
 theorem all_refs_resolve : constitution.allOk = true := by decide +kernel

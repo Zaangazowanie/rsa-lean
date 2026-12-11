@@ -43,7 +43,7 @@ def main():
             def add(to, path, raw, pos, rng=None):
                 tail = t[pos:pos + 300]
                 kind = None
-                if to == p["id"] and raw.lower().startswith("subsection"):
+                if raw.lower().startswith("subsection"):
                     pass   # "subsection (2)" always means this section
                 elif re.match(r"^[^.;]{0,250}?\bof the previous Constitution", tail) or \
                         (EXTERNAL.match(tail) and not re.match(r"^[^.;]{0,40}?of the new Constitution", tail)):
@@ -88,10 +88,14 @@ def main():
                             add("s" + first, ".".join(base[:-1] + new) if len(base) > 1 else ".".join(base + new),
                                 m.group(0), m.end())
             # internal "subsection (3)", "subsections (1) and (2)"
-            if p["kind"] == "section" and not (p["id"] == "s37" and para["path"].startswith("5.c")):
+            # a row of the s 37 Table ("Section 28 | Children | With respect to subsection (1)(d) ...") cites
+            # subsections of the section named in its first column
+            row = re.match(r"^Section (\d+) \|", t) if para.get("table") else None
+            home = ("s" + row.group(1)) if row else p["id"]
+            if p["kind"] == "section":
                 for m in re.finditer(r"\bsubsections? ((?:\(\d+[A-Z]?\)(?:\([a-z]+\))*)(?:\s*(?:,|and|or|to)\s*\(\d+[A-Z]?\)(?:\([a-z]+\))*)*)(?! of)", t):
                     for mm in re.finditer(r"(\(\d+[A-Z]?\)(?:\([a-z]+\))*)", m.group(1)):
-                        add(p["id"], path_of(mm.group(1)), m.group(0), m.end())
+                        add(home, path_of(mm.group(1)), m.group(0), m.end())
             for m in re.finditer(r"\bSchedules? (\d+[AB]?)((?:\s*(?:,|and|or)\s*\d+[AB]?)*)", t):
                 add("sch" + m.group(1), "", m.group(0), m.end())
                 for mm in re.finditer(r"(\d+[AB]?)", m.group(2) or ""):

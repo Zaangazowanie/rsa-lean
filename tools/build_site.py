@@ -147,7 +147,7 @@ for p in provs:
             inbound.setdefault(r["to"], set()).add(p["id"])
 
 # ---------------------------------------------------------------------------------------------- layout
-CSS_V = "4"
+CSS_V = "5"
 def page(title, body, desc="", path="/", wide=False):
     canon = SITE + path
     return f"""<!doctype html>
@@ -229,7 +229,18 @@ def render_text(p, text_override=None):
         for line in text_override.split("\n"):
             m = re.match(r"^((?:\([^)]+\))+)\s(.*)$", line)
             paras.append({"label": m.group(1) if m else "", "text": m.group(2) if m else line, "path": ""})
+    rows = [x for x in paras if x.get("table")]
     for x in paras:
+        if x.get("table"):
+            if x is rows[0]:
+                out.append('<table class="ndr"><thead><tr><th>Section</th><th>Title</th><th>Extent to which the right '
+                           'is protected</th></tr></thead><tbody>' + "".join(
+                    "<tr>" + "".join(f"<td>{linkify(c, p['id']) if i != 0 else '<a href="/s/' + c.split()[-1] + '/">' + e(c.split()[-1]) + '</a>'}</td>"
+                                     for i, c in enumerate(r["text"].split(" | "))) + "</tr>" for r in rows) + "</tbody></table>")
+            continue
+        if x["text"] == "Table of Non-Derogable Rights" and not x["label"]:
+            out.append('<p class="tabletitle">Table of Non-Derogable Rights</p>')
+            continue
         lab = x["label"]
         depth = 0
         if lab:
@@ -483,7 +494,7 @@ def findings_list():
         ("A reference to a paragraph that has never existed",
          "Schedule 6, item 21 says “Section 199(3)(a) of the new Constitution may not be enforced …”. Section "
          "199(3) has no paragraph (a), either today or in the text as adopted in 1996. Lean proves that this "
-         "reference does not resolve. Every other one of the 313 internal references does.",
+         "reference does not resolve. Every other one of the " + str(nrefs) + " internal references does.",
          "/schedule/6/", ["dangling_1", "all_refs_resolve"]),
         ("The Sixteenth Amendment took effect before the Fourteenth and Fifteenth",
          "Amendments are numbered by assent. The Sixteenth (Matatiele and Gauteng boundaries) commenced on 3 April "
@@ -573,7 +584,11 @@ def home_html():
     ]
     fc = "".join(f'<a class="feature" href="{u}"><span class="kicker">{e(k)}</span><p>{e(t)}</p></a>' for u, k, t in feats)
     top = findings_list()[:3]
-    ff = "".join(f'<li><a href="/findings/"><strong>{e(t)}.</strong></a> {e(x.split(". ")[0])}.</li>' for t, x, _, _ in top)
+    short = ["In force since 26 June 2026, yet the DoJ's 2026 print and website still list eleven languages in s 6(1).",
+             "Schedule 6 item 21 cites s 199(3)(a). Section 199(3) has no paragraph (a), and never had one.",
+             "The Sixteenth Amendment took effect two weeks before the Fourteenth and Fifteenth."]
+    top = [findings_list()[0], findings_list()[2], findings_list()[3]]
+    ff = "".join(f'<li><a href="/findings/"><strong>{e(t)}.</strong></a> {e(sh)}</li>' for (t, _, _, _), sh in zip(top, short))
     return f"""
 <section class="hero">
   <p class="kicker">The Constitution of the Republic of South Africa, 1996</p>
