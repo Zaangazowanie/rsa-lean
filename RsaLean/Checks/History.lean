@@ -84,7 +84,10 @@ theorem untouched_reads_today (p : Provision) (h : untouched amendments p.key = 
   unfold textAsAt untouched at *
   have hl : historyOf amendments p.key = [] := List.isEmpty_iff.mp h
   have : Nat.blt d commencement = false := by
-    simp only [Nat.blt_eq, Bool.eq_false_iff, ne_eq, decide_eq_true_eq]; omega
+    cases h' : Nat.blt d commencement
+    · rfl
+    · have h2 : d < commencement := by simpa using h'
+      omega
   simp [this, hl]
 
 /-- Sections never amended since 1997. -/
