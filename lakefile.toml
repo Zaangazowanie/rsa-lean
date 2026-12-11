@@ -1,0 +1,10 @@
+name = "RsaLean"
+defaultTargets = ["RsaLean"]
+
+[[require]]
+name = "LawLean"
+git = "https://github.com/Zaangazowanie/law-lean-core"
+rev = "main"
+
+[[lean_lib]]
+name = "RsaLean"

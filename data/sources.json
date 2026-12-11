@@ -1,0 +1,171 @@
+{
+ "note": "Every date in data/commencement.json carries its own source URL and whether it is primary.",
+ "sources": [
+  {
+   "what": "Constitution of the Republic of South Africa, 1996: DoJ 30th-anniversary edition (English), as amended to the Seventeenth Amendment",
+   "url": "https://www.justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnniversary-Eng-2026.pdf",
+   "file": "sources/text/constitution-2026-edition.txt",
+   "role": "text of record",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Constitution of the Republic of South Africa Act 108 of 1996 (Statutes of the RSA print, scanned)",
+   "url": "https://www.gov.za/sites/default/files/images/a108-96.pdf",
+   "file": "sources/text/a108-96.txt",
+   "role": "1996 text (OCR; not yet used for replay)",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "DoJ Constitution web chapters (text as at 7 May 2026)",
+   "url": "https://www.justice.gov.za/constitution/chp01.html",
+   "role": "comparison",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "DoJ list of amendments and bills",
+   "url": "https://www.justice.gov.za/constitution/amendments.html",
+   "role": "index",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 1 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/1997-035.pdf",
+   "file": "sources/text/1997-035.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 2 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/1998-065.pdf",
+   "file": "sources/text/1998-065.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 3 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/1998-087.pdf",
+   "file": "sources/text/1998-087.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 4 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const4th-1999.pdf",
+   "file": "sources/text/const4th-1999.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 5 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const5th-1999.pdf",
+   "file": "sources/text/const5th-1999.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 6 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const6th-2001gg.pdf",
+   "file": "sources/text/const6th-2001gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 7 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const7th-2001gg.pdf",
+   "file": "sources/text/const7th-2001gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 8 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const8th-2002gg.pdf",
+   "file": "sources/text/const8th-2002gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 9 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const9th-2002gg.pdf",
+   "file": "sources/text/const9th-2002gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 10 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const10th-2003gg.pdf",
+   "file": "sources/text/const10th-2003gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 11 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const11th-2003gg.pdf",
+   "file": "sources/text/const11th-2003gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 12 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const12th-2005gg.pdf",
+   "file": "sources/text/const12th-2005gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 13 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const13th-2007gg.pdf",
+   "file": "sources/text/const13th-2007gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 14 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const14th_2008gg.pdf",
+   "file": "sources/text/const14th_2008gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 15 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const15th_2008gg.pdf",
+   "file": "sources/text/const15th_2008gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 16 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const16th_2009gg.pdf",
+   "file": "sources/text/const16th_2009gg.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Amendment Act 17 as gazetted (DoJ copy)",
+   "url": "https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf",
+   "file": "sources/text/const17th_2013gg36128no72.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Constitution Eighteenth Amendment Act, 2023 (Act 3 of 2023), GG 49041, 27 July 2023",
+   "url": "https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
+   "file": "sources/text/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.txt",
+   "role": "amendment",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Proclamation Notice 321 of 2026: commencement of the Eighteenth Amendment Act, GG 54901, 26 June 2026",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf",
+   "file": "sources/text/gg54901-gon321.txt",
+   "role": "commencement",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Proclamation R35 of 2013: commencement of the Seventeenth Amendment Act, GG 36774",
+   "url": "https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf",
+   "file": "sources/text/20130822-gg36774-nor35-const17th-commence.txt",
+   "role": "commencement",
+   "retrieved": "2026-12-11"
+  }
+ ]
+}
