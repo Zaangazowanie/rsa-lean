@@ -123,18 +123,20 @@
                "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth"];
   let data, byId = {}, colors, rects = [], marks = [], chapRows = [], u = 1, g;
   let hover = null, open = null, ffocus = null, afocus = null, playing = false, raf = 0;
+  // the amendment the picture is about: its words are drawn bright, everything else quiet
+  let sel = null;
   const start = Date.parse("1997-02-04T00:00:00Z"), end = Date.parse(iso(Date.now()) + "T00:00:00Z");
   when.min = 0; when.max = Math.round((end - start) / DAY); when.value = when.max;
   const today = () => iso(start + when.value * DAY);
 
   const geom = () => {
     const m = cloth.clientWidth < 600;
-    return { G: m ? 18 : 30, R: m ? 20 : 70, lh: m ? 10 : 15, bar: m ? 7 : 11, gp: m ? 1.5 : 2.5, gs: m ? 4 : 8, rad: m ? 6 : 7 };
+    return { G: 0, R: m ? 22 : 64, lh: m ? 10 : 14, bar: m ? 7 : 10, gp: m ? 1.5 : 2.5, gs: m ? 4 : 8, rad: m ? 6 : 7, hh: m ? 18 : 22 };
   };
   const readColors = () => {
     const cs = getComputedStyle(document.documentElement);
     colors = [0, 1, 2, 3, 4, 5].map(i => cs.getPropertyValue("--e" + i).trim());
-    for (const k of ["bg", "hair", "muted", "fg", "find"]) colors[k] = cs.getPropertyValue("--" + k).trim();
+    for (const k of ["bg", "hair", "muted", "fg", "find", "bar", "hi"]) colors[k] = cs.getPropertyValue("--" + k).trim();
   };
   // who wrote a run of words, as at day d (null: the words were not in the text that day)
   function state(r, d) {
@@ -209,9 +211,12 @@
       if (!runs.length) continue;
       nprov++;
       if (p.chapter !== chap) {
-        if (chap !== -1) { if (x > G) nl(); y += lh; }
+        // each chapter starts on a new line, under its name
+        if (chap !== -1) { if (x > G) nl(); y += 8; }
         chap = p.chapter;
-        chaps.push({ y, label: p.kind === "schedule" ? "Sch" : p.chapter === 0 ? "Pre" : String(p.chapter), title: p.chapterTitle });
+        chaps.push({ y, label: p.kind === "schedule" ? "SCHEDULES" : p.chapter === 0 ? "PREAMBLE" : "CHAPTER " + p.chapter,
+                     title: p.kind === "schedule" || p.chapter === 0 ? "" : p.chapterTitle });
+        y += g.hh;
       } else if (x > G) x += gs;
       let lastQ = null;
       for (const [q, r, st] of runs) {
@@ -237,7 +242,7 @@
     const W = cloth.clientWidth, TW = W - g.G - g.R, H = W < 600 ? 560 : Math.max(640, Math.min(980, innerHeight - 200));
     let total = 0, paras = 0, provs = 0;
     for (const p of data.provisions) { provs++; for (const q of p.paras) { paras++; for (const r of q.runs) total += r.w; } }
-    const lines = H / g.lh - 16;
+    const lines = H / g.lh - 16 * (g.hh + 8) / g.lh;
     u = Math.max(0.25, (lines * TW - paras * g.gp - provs * g.gs) / total);
     // the canvas is as tall as the longest version of the text (2003 to 2009 had the floor-crossing schedules)
     const h = Math.max(layout(iso(end)).height, layout("2005-01-01").height);
@@ -264,19 +269,15 @@
     rects = L.rects;
     const fs = focusSets();
     const findProv = new Set(data.findings.flatMap(f => f.provs));
+    const lit = sel ?? 0;
     for (const k of rects) {
-      const c = colors[ERA(k.s.by)];
-      ctx.globalAlpha = !fs ? 1 : fs.lit.has(k.p.id) ? 1 : fs.rel.has(k.p.id) ? 0.62 : 0.16;
-      if (k.s.by && !k.s.exact) {
-        for (let i = 0; i < k.w; i += 4) {
-          ctx.fillStyle = (Math.floor((k.x + i) / 4) % 2) ? c : colors[0];
-          ctx.fillRect(k.x + i, k.y, Math.min(4, k.w - i), bar);
-        }
-      } else {
-        ctx.fillStyle = c;
-        ctx.fillRect(k.x, k.y, k.w, bar);
-      }
-      if (findProv.has(k.p.id)) { ctx.fillStyle = colors.find; ctx.fillRect(k.x, k.y + bar + 1, k.w, 1.5); }
+      // the highlighted amendment's words bright; the 1996 words grey; other amendments' words faintly in their colour
+      const by = k.s.by;
+      const c = by && by === lit ? colors.hi : by ? colors[ERA(by)] : colors.bar;
+      const base = by && by === lit ? 1 : by ? 0.55 : 1;
+      ctx.globalAlpha = base * (!fs ? 1 : fs.lit.has(k.p.id) ? 1 : fs.rel.has(k.p.id) ? 0.6 : 0.2);
+      ctx.fillStyle = c;
+      ctx.fillRect(k.x, k.y, k.w, bar);
     }
     ctx.globalAlpha = 1;
     // the paragraph under the pointer, or the one open in the pane
@@ -285,11 +286,14 @@
       ctx.strokeStyle = colors.fg; ctx.lineWidth = 1.5;
       for (const k of rects) if (k.q === fq) ctx.strokeRect(k.x + .75, k.y - 1.25, k.w - 1.5, bar + 2.5);
     }
-    // chapters in the left margin
-    ctx.font = `${W < 600 ? 9 : 11}px Inter, sans-serif`; ctx.textBaseline = "top"; ctx.textAlign = "left";
-    ctx.fillStyle = colors.muted;
+    // chapter names above their lines
+    ctx.textBaseline = "top"; ctx.textAlign = "left";
     chapRows = L.chaps;
-    for (const c of L.chaps) ctx.fillText(c.label, 0, c.y);
+    for (const c of L.chaps) {
+      ctx.font = `500 ${W < 600 ? 9 : 10}px Inter, sans-serif`; ctx.fillStyle = colors.muted;
+      ctx.fillText(c.label, 0, c.y + 4);
+      if (c.title) { const w = ctx.measureText(c.label).width; ctx.font = `${W < 600 ? 11 : 12}px Inter, sans-serif`; ctx.fillStyle = colors.fg; ctx.fillText(c.title, w + 8, c.y + 3); }
+    }
     // findings in the right margin, level with the first line of each provision they are about
     marks = [];
     const used = {};
@@ -315,11 +319,14 @@
     dateEl.textContent = fmt(d);
     countEl.textContent = `${L.nprov} provisions, about ${(Math.round(L.words / 100) * 100).toLocaleString("en-ZA")} words`;
     const last = lastBy(d);
-    capEl.textContent = last ? `${ORD[last.n]} Amendment, in force ${fmt(last.date)}. ${last.caption}`
-                             : "The Constitution takes effect. Adopted by the Constitutional Assembly on 8 May 1996, and amended by it on 11 October 1996.";
-    if (!open && !hover && ffocus === null && afocus === null && !pane.dataset.keep) idlePane(last, d);
+    if (!pinnedSel) sel = last ? last.n : null;
+    const sa = sel ? amend(sel) : null;
+    capEl.textContent = sa ? `${ORD[sa.n]} Amendment, in force ${fmt(sa.date)}. ${sa.caption}`
+                           : "The Constitution takes effect. Adopted by the Constitutional Assembly on 8 May 1996, and amended by it on 11 October 1996.";
+    if (!open && !hover && ffocus === null && afocus === null && !pane.dataset.keep) idlePane(sa, d);
     for (const li of flist.children) li.classList.toggle("on", +li.dataset.f === ffocus);
   }
+  let pinnedSel = false;
   const lastBy = d => data.amendments.filter(a => a.date && a.date <= d).sort((a, b) => a.date < b.date ? -1 : 1).pop();
 
   let tickX = [];
@@ -343,24 +350,40 @@
       if (!a.date) continue;
       const x = Math.round(xOf(Date.parse(a.date + "T00:00:00Z")));
       const h = 8 + 26 * Math.sqrt((a.words || 1) / maxw);
-      ctx.fillStyle = colors[ERA(a.n)];
-      ctx.globalAlpha = afocus === null || afocus === a.n ? 1 : 0.35;
-      ctx.fillRect(x - 1, H - 16 - h, afocus === a.n ? 4 : 3, h);
+      const on = a.n === sel || a.n === afocus;
+      ctx.fillStyle = on ? colors.hi : colors[ERA(a.n)];
+      ctx.globalAlpha = on ? 1 : 0.55;
+      ctx.fillRect(x - 1, H - 16 - h, on ? 4 : 3, h);
       tickX.push({ x, n: a.n, top: H - 16 - h });
     }
     ctx.globalAlpha = 1;
   }
 
   // ---- the pane
-  function idlePane(last, d) {
-    if (!last) { pane.innerHTML = hint; return; }
-    pane.innerHTML = `<p class="where">Latest change in force on ${fmt(d)}</p>
-      <h2>${esc(last.title)}</h2>
-      <p class="where">In force ${fmt(last.date)}</p>
-      <p class="quote e${ERA(last.n)}">${esc(last.longTitle)}</p>
-      <p class="act">That is the Act's own long title. <a href="/amendments/#a${last.n}">All eighteen amendments</a></p>
-      <p class="hint">${touch ? "Tap a line to open its section" : "Hover over a line to read it; click to open the whole section"}.
-      The numbered circles on the right are the findings.</p>`;
+  function idlePane(a, d) {
+    if (!a) {
+      pane.innerHTML = `<p class="where">4 February 1997</p><h2>The Constitution as adopted</h2>
+        <p class="fx">Every grey line is a paragraph, in the order of the Constitution. Press play, or pick an amendment on the
+        timeline, to see the words each one wrote light up.</p>`;
+      return;
+    }
+    const i = data.amendments.findIndex(x => x.n === a.n);
+    const prev = data.amendments[i - 1], next = data.amendments[i + 1];
+    const tg = (a.targets || []).map(provBtn).join("");
+    pane.innerHTML = `<p class="where"><i class="sw e${ERA(a.n)}"></i>In force ${a.date ? fmt(a.date) : "date unknown"}</p>
+      <h2>${esc(a.title)}</h2>
+      <p class="fx">${esc(a.caption)}</p>
+      <p class="act">${esc(a.longTitle)}</p>
+      <p class="act">Its words are the bright lines in the picture${a.words ? `: about ${a.words.toLocaleString("en-ZA")} words` : ""}.</p>
+      ${tg ? `<section><h3>What it changed</h3><p class="pls">${tg}</p></section>` : ""}
+      <p class="pnav">${prev ? `<button type="button" class="nav" data-a="${prev.n}">← ${esc(actShort(prev.n))}</button>` : "<span></span>"}
+      ${next ? `<button type="button" class="nav" data-a="${next.n}">${esc(actShort(next.n))} →</button>` : "<span></span>"}</p>`;
+  }
+  function selectAmendment(n) {
+    const a = amend(n); if (!a || !a.date) return;
+    stop(); sel = n; pinnedSel = true; open = null; ffocus = null; afocus = null; delete pane.dataset.keep;
+    when.value = Math.round((Date.parse(a.date + "T00:00:00Z") - start) / DAY);
+    draw(); drawTicks();
   }
 
   function hoverPane(k) {
@@ -470,7 +493,7 @@
   function hit(ev) {
     const b = cloth.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
     for (const m of marks) if ((x - m.cx) ** 2 + (y - m.cy) ** 2 <= (g.rad + 3) ** 2) return { mark: m };
-    for (const c of chapRows) if (x < g.G && y >= c.y - 2 && y < c.y + g.lh) return { chap: c };
+    for (const c of chapRows) if (y >= c.y && y < c.y + g.hh) return null;
     // the nearest words on the line under the pointer, within a few pixels (the gaps between sections are narrow)
     const half = (g.lh - g.bar) / 2;
     let best = null, bd = 7;
@@ -528,6 +551,7 @@
   pane.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b.classList.contains("x")) return closeOpen();
+    if (b.dataset.a) return selectAmendment(+b.dataset.a);
     if (b.dataset.pid) { const p = byId[b.dataset.pid]; ffocus = null; afocus = null; open = { p, q: p.paras.find(q => q.t) || p.paras[0] }; delete pane.dataset.keep; openPane(open.p, open.q); draw(); drawTicks(); }
     if (b.dataset.f) { open = null; ffocus = +b.dataset.f; pane.dataset.keep = "1"; findingPane(ffocus); draw(); }
   });
@@ -566,35 +590,27 @@
     if (afocus !== t.n) { afocus = t.n; draw(); drawTicks(); }
   });
   tl.addEventListener("mouseleave", () => { hideTip(); if (afocus !== null && !pane.dataset.keep) { afocus = null; draw(); drawTicks(); } });
-  ticks.addEventListener("click", ev => {
-    const t = tickAt(ev); if (!t) return;
-    const a = amend(t.n); stop();
-    when.value = Math.round((Date.parse(a.date + "T00:00:00Z") - start) / DAY);
-    open = null; afocus = t.n; pane.dataset.keep = "1"; amendPane(t.n); draw(); drawTicks();
-  });
-
-  when.addEventListener("input", () => { stop(); if (open) openPane(open.p, open.q); draw(); });
-  const stop = () => { playing = false; playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); cancelAnimationFrame(raf); };
+  ticks.addEventListener("click", ev => { const t = tickAt(ev); if (t) selectAmendment(t.n); });
+  when.addEventListener("input", () => { stop(); pinnedSel = false; if (open) openPane(open.p, open.q); draw(); drawTicks(); });
+  // play: from 1997, one amendment at a time, a moment on each
+  let timer = 0;
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); }
   playBtn.addEventListener("click", () => {
     if (playing) return stop();
-    if (+when.value >= +when.max) when.value = 0;
+    const order = data.amendments.filter(a => a.date).sort((a, b) => a.date < b.date ? -1 : 1);
+    let i = sel && pinnedSel ? order.findIndex(a => a.n === sel) + 1 : 0;
+    if (i >= order.length) i = 0;
     playing = true; playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", "Pause");
-    let lastT = 0;
-    const step = t => {
+    const step = () => {
       if (!playing) return;
-      if (t - lastT > 33) {
-        lastT = t;
-        // slow down for a moment as each amendment comes into force
-        const d = today();
-        const near = data.amendments.some(a => a.date && a.date > d && Date.parse(a.date) - Date.parse(d) < 40 * DAY);
-        when.value = Math.min(+when.max, +when.value + (near ? 4 : 22));
-        if (open) openPane(open.p, open.q);
-        draw();
-        if (+when.value >= +when.max) return stop();
-      }
-      raf = requestAnimationFrame(step);
+      const a = order[i++];
+      sel = a.n; pinnedSel = true; open = null; ffocus = null; delete pane.dataset.keep;
+      when.value = Math.round((Date.parse(a.date + "T00:00:00Z") - start) / DAY);
+      draw(); drawTicks();
+      if (i >= order.length) { playing = false; playBtn.textContent = "▶"; return; }
+      timer = setTimeout(step, 2600);
     };
-    raf = requestAnimationFrame(step);
+    step();
   });
 
   const all = () => { readColors(); fit(); draw(); drawTicks(); };

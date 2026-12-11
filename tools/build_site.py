@@ -817,15 +817,55 @@ or what a court would decide. That weighing is an input to the s 36 model, not s
 <a href="/data/statements.json">statements.json</a> · <a href="/data/stats.json">stats.json</a></p></div>
 """
 
+# one plain sentence per finding, for the home page (same order as findings_list())
+FIND_SHORT = [
+    "South African Sign Language became the twelfth official language on 26 June 2026, but the official print and website still list eleven.",
+    "The proclamation that brought the Eighteenth Amendment into force was published with its date left blank.",
+    "Schedule 6 refers to section 199(3)(a). That paragraph does not exist and never has.",
+    "The Sixteenth Amendment took effect two weeks before the Fourteenth and Fifteenth.",
+    "The First Amendment was made to apply backwards, from the day the Constitution started.",
+    "The rule protecting the Bill of Rights from change is easier to change than the rule protecting section 1.",
+    "In a state of emergency, only the rights to dignity and to life can never be limited at all.",
+    "The official 2026 print gets the wording wrong in six places, such as “A a provincial legislature” in section 105.",
+    "Five provisions were changed by a 1998 renaming that the print never mentions, so 189 sections, not 193, are unamended.",
+    "Floor-crossing was written into sections 46 and 105 in 2003 and taken out in 2009; both now read exactly as in 1996.",
+]
+
 def home_html():
-    legend = "".join(f'<li class="{c}"><i></i>{e(x["label"])}</li>' for x, (_, _, c) in zip(threads["eras"], ERA))
+    s = stats_all()
+    fl = findings_list()
+    finds = "".join(f'<li><span class="fn">{i + 1}</span><div><a href="{e(link)}">{e(t)}</a><p>{e(FIND_SHORT[i])}</p></div></li>'
+                    for i, (t, _, link, _) in enumerate(fl))
+    starts = [("/s/74/", "Section 74", "What it takes to change the Constitution."),
+              ("/s/37/", "Section 37", "Which rights survive a state of emergency."),
+              ("/s/36/", "Section 36", "When a right may be limited."),
+              ("/s/6/", "Section 6", "The official languages, now twelve."),
+              ("/s/47/", "Section 47", "Membership of Parliament: floor-crossing came and went.")]
+    legend = "".join(f'<li class="{c}"><i></i>{e(x["label"])}</li>' for x, (_, _, c) in zip(threads["eras"], ERA) if c != "e0")
     return f"""
-<section class="explore">
+<section class="intro narrow wide">
   <h1>The South African Constitution, in Lean</h1>
-  <p class="sub">Every word of the 1996 Constitution, and who wrote it.</p>
+  <p class="lede">Every word of the Constitution, and of each of the eighteen amendments since 1996, written as code that a
+  computer checks. Lean, a proof checker, confirms that every cross-reference points somewhere real, that every amendment
+  leads exactly to today’s text, and that the rules modelled here say what the Constitution says.</p>
+  <p class="facts">{nsec} sections and {nsch} schedules · {s['theorems']} statements checked · {s['sorry']} left unproved ·
+  18 amendments, each one word for word</p>
+</section>
+
+<section class="narrow wide">
+  <h2>What checking it turned up</h2>
+  <ol class="finds">{finds}</ol>
+  <p class="meta"><a href="/findings/">The findings in full, with the Lean proofs</a></p>
+</section>
+
+<section class="explore">
+  <h2>How the text changed, amendment by amendment</h2>
+  <p class="how">Each line below is one paragraph of the Constitution, in order, chapter by chapter. Grey words date from
+  1996. Press play, or pick an amendment on the timeline, and the words it wrote light up; the panel says what it did.
+  Hover over a line to read it, and click to open the whole section. The numbered circles mark the findings above.</p>
   <div class="stage">
     <div class="cloth-wrap">
-      <canvas id="cloth" aria-label="Every word of the Constitution as a line, coloured by the amendment that wrote it"></canvas>
+      <canvas id="cloth" aria-label="Every paragraph of the Constitution as a line; the selected amendment's words are bright"></canvas>
       <div id="tip" class="tip" hidden></div>
       <div class="timeline">
         <canvas id="ticks" aria-hidden="true"></canvas>
@@ -836,29 +876,30 @@ def home_html():
         <div><p class="date" id="date">11 December 2026</p><p class="count" id="count"></p></div>
         <p class="caption" id="caption"></p>
       </div>
-      <ul class="legend">{legend}<li class="part"><i></i>amended in part</li><li class="fd"><i></i>a finding is about it</li></ul>
-      <h3 class="fh">What building the model turned up</h3>
-      <ol class="flist" id="flist">{"".join(f'<li data-f="{i}"><a href="/findings/"><span class="fn">{i + 1}</span>{e(t)}</a></li>' for i, (t, _, _, _) in enumerate(findings_list()))}</ol>
+      <ul class="legend"><li class="base"><i></i>1996 text</li><li class="hi"><i></i>words of the amendment shown</li>{legend}</ul>
+      <ol class="flist" id="flist" hidden>{"".join(f'<li data-f="{i}"></li>' for i in range(len(fl)))}</ol>
     </div>
-    <aside class="pane" id="pane">
-      <div id="pane-body">
-        <p class="hint">Hover over a line to read it, and click to open the whole section. Each line is a subsection,
-        its length is its number of words, and its colour says which Act wrote it. Press play to watch the text change
-        from 1997 to today.</p>
-      </div>
-    </aside>
+    <aside class="pane" id="pane"><div id="pane-body"><p class="hint">Loading…</p></div></aside>
   </div>
-  {numbers_line()}
 </section>
-<section class="below narrow">
-  <h2>What this is</h2>
-  <p>Each section of the Constitution is a Lean definition holding its exact words, its subsections and the references it makes.
-  Each of the eighteen amending Acts is a dated list of changes. Statements such as “every reference resolves”
-  or “only dignity and life are beyond derogation in an emergency” are theorems, and Lean’s kernel checks every proof
-  on every build. Lean checks structure and consistency. It does not judge what is just, or how a court will read the words.</p>
-  <p class="meta">After Kuber’s <a href="https://leanvidhan.kuber.studio">Leanvidhan</a>, which did this for India.
-  The shared library, <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, also powers
-  <a href="https://bwlean.michaelponcana.com">BW Lean</a> for Botswana.</p>
+
+<section class="narrow wide twocol">
+  <div>
+    <h2>Good places to start</h2>
+    <ul class="starts">{"".join(f'<li><a href="{u}">{e(k)}</a> {e(t)}</li>' for u, k, t in starts)}</ul>
+    <p class="meta"><a href="/constitution/">The whole Constitution</a> · <a href="/amendments/">The eighteen amendments</a> ·
+    <a href="/checks/">Every checked statement</a></p>
+  </div>
+  <div>
+    <h2>What “checked” means</h2>
+    <p>Each section is a Lean definition holding its exact words and the references it makes. Each amending Act is a list of
+    edits; Lean replays them from the 1996 text and gets today’s text exactly. Statements such as “only dignity and life are
+    beyond derogation” are theorems, and Lean’s kernel checks every proof on every build. Lean checks structure and
+    consistency, not what is just or how a court will read the words.</p>
+    <p class="meta">After Kuber’s <a href="https://leanvidhan.kuber.studio">Leanvidhan</a> for India. The shared library,
+    <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a>, also powers
+    <a href="https://bwlean.michaelponcana.com">BW Lean</a> for Botswana. <a href="/verify/">Verify it yourself</a>.</p>
+  </div>
 </section>
 """
 
