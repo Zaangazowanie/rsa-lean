@@ -19,6 +19,53 @@ e18 = json.loads((D / "eighteenth.json").read_text())
 sources = json.loads((D / "sources.json").read_text())["sources"]
 ext_refs = json.loads((D / "external_refs.json").read_text())
 byid = {p["id"]: p for p in provs}
+sys.path.insert(0, str(ROOT / "tools"))
+from rebuild import authorship  # noqa: E402
+VERS = json.loads((D / "versions.json").read_text())["provisions"] if (D / "versions.json").exists() else {}
+LABEL_RE = re.compile(r"^((?:\([^)\s]+\))+)\s(.*)$")
+
+def version_paras(text, kind):
+    """A version's text (one line per paragraph) as [{label, text}]."""
+    out = []
+    for line in text.split("\n"):
+        m = LABEL_RE.match(line) if kind == "section" else None
+        out.append({"label": m.group(1), "text": m.group(2)} if m else {"label": "", "text": line})
+    return out
+
+def version_runs(pid):
+    """For each version of an amended provision: its paragraphs, and who wrote each word as at that version."""
+    v = VERS[pid]
+    kind = byid[pid]["kind"]
+    res = []
+    for k, ver in enumerate(v["versions"]):
+        paras = version_paras(ver["text"], kind)
+        runs = authorship(v["versions"][:k + 1], paras)
+        res.append({"n": ver["n"], "d": ver["date"], "paras": paras,
+                    "runs": [[[r["w"], r["by"]] for r in runs.get(str(i), [])] for i in range(len(paras))]})
+    return res
+
+def words_html(text, runs):
+    """Paragraph text with each run of words an Act wrote marked in that Act's colour (runs count words with a
+    letter or digit in them, as tools/rebuild.py does)."""
+    toks = text.split()
+    flat = [by for w, by in runs for _ in range(w)]
+    out, cur, seg, i = [], None, [], 0
+    for t in toks:
+        if re.search(r"\w", t) and i < len(flat):
+            by = flat[i]; i += 1
+        else:
+            by = cur if cur is not None else 0
+        if by != cur and seg:
+            out.append((cur, seg)); seg = []
+        cur = by
+        seg.append(t)
+    if seg:
+        out.append((cur, seg))
+    html_ = []
+    for by, ws in out:
+        body = linkify(" ".join(ws))
+        html_.append(f'<mark class="w {era(by)}" title="{e(LT[by]["title"])}">{body}</mark>' if by else body)
+    return " ".join(html_)
 
 def url(pid):
     if pid == "pre":
@@ -293,6 +340,54 @@ def render_text(p, text_override=None):
                    + body + "</p>")
     return "\n".join(out)
 
+def paths_from_labels(paras):
+    stack, prev_letter = [], None
+    for x in paras:
+        for lab in re.findall(r"\(([^)]+)\)", x["label"]):
+            if re.match(r"^\d", lab):
+                stack, prev_letter = [lab], None
+            elif re.fullmatch(r"[ivxl]+", lab) and not (lab in "iv" and prev_letter and ord(lab[0]) == ord(prev_letter) + 1):
+                stack = [y for y in stack if re.match(r"^\d", y)] + ([prev_letter] if prev_letter else []) + [lab]
+            else:
+                stack, prev_letter = [y for y in stack if re.match(r"^\d", y)] + [lab], lab
+        x["path"] = ".".join(stack) if x["label"] else ""
+
+def render_version(ver):
+    """One version of an amended provision, each Act's words marked."""
+    paras = [dict(x) for x in ver["paras"]]
+    paths_from_labels(paras)
+    out = []
+    for x, runs in zip(paras, ver["runs"]):
+        bys = [by for w, by in runs if by]
+        cls = [f"d{min(depth_of(x), 3)}"] + ([era(max(bys, key=lambda n: (LT[n]["date"] or ""))), "by"] if bys else [])
+        anchor = f' id="p-{x["path"].replace(".", "-")}"' if x.get("path") and ver is not None else ""
+        out.append(f'<p class="{" ".join(cls)}"{anchor}>' + (f'<span class="lab">{e(x["label"])}</span> ' if x["label"] else "")
+                   + words_html(x["text"], runs) + "</p>")
+    return "\n".join(out)
+
+def clip(t, n=260):
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
+
+def changes_html(pid):
+    v = VERS[pid]
+    items = []
+    for st in v["steps"]:
+        a = LT[st["n"]]
+        eds = "".join(
+            '<li>' + (f'<del>{e(clip(ed["old"]))}</del>' if ed["old"].strip() else "")
+            + (" " if ed["old"].strip() and ed["new"].strip() else "")
+            + (f'<ins>{e(clip(ed["new"]))}</ins>' if ed["new"].strip() else "") + "</li>"
+            for ed in st["edits"] if (ed["old"] + ed["new"]).strip())
+        items.append(f'<li class="{era(st["n"])}"><i></i><a href="/amendments/#a{st["n"]}">{e(a["title"])}</a>'
+                     f'<span>in force {e(day_str(a["date"]))}. {e(a["caption"])}</span><ul class="edits">{eds}</ul></li>')
+    slip = ""
+    if v.get("slip"):
+        slip = ('<p class="note">' + " ".join(e(n) for n in v["slip"]["notes"])
+                + f' The model holds the law; Lean proves the print differs (<a href="/checks/#{pid}_print_differs">the check</a>).</p>')
+    return (f'<section><h3>Changes, Act by Act</h3><ul class="who changes">{"".join(items)}</ul>'
+            f'<p class="note">Lean checks that these edits, applied in turn to the text as it took effect in 1997, give '
+            f'today’s text exactly (<a href="/checks/#{pid}_history">the check</a>).</p>{slip}</section>') if items or slip else ""
+
 def stmt_row(st, show_about=False):
     gh = f'{GH}/blob/main/{st["file"]}#L{st["line"]}'
     ab = ""
@@ -333,6 +428,18 @@ def build():
             p["out"] = sorted({r["to"] for r in src.get("refs", []) if r["ok"] and r["to"] != p["id"]})
         p["in"] = sorted(inbound.get(p["id"], []))
         p["hist"] = [{"n": h["n"], "op": h["op"]} for h in touching.get(p["id"], [])]
+    # amended provisions: every version, for the cloth (who wrote each word then) and the pane (the words then)
+    hist = {}
+    for p in th["provisions"]:
+        if p["id"] not in VERS:
+            continue
+        vr = version_runs(p["id"])
+        p["vs"] = [{"n": x["n"], "d": x["d"], "q": [[pa["label"], rn] for pa, rn in zip(x["paras"], x["runs"])]} for x in vr]
+        v = VERS[p["id"]]
+        hist[p["id"]] = {"t": [x["text"] for x in v["versions"]],
+                         "steps": [{"n": st["n"], "e": [[ed["old"], ed["new"]] for ed in st["edits"]]} for st in v["steps"]],
+                         "slip": ({"notes": v["slip"]["notes"], "print": v["slip"]["print"]} if v.get("slip") else None)}
+    (OUT / "data" / "history.json").write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")))
     fl = findings_list()
     th["findings"] = [{"t": t, "x": txt, "u": link, "proofs": pr, "provs": FIND_AT[i]}
                       for i, (t, txt, link, pr) in enumerate(fl)]
@@ -462,7 +569,21 @@ def build_provision(p):
         status = (f"Amended by {len(hist)} Act{'s' if len(hist) > 1 else ''}. In this form since "
                   f"{day_str(max(h['date'] for h in hist if h['date']))}.")
     prev_text = ""
-    if pid == "s6":
+    versions_html, changes = "", ""
+    if pid in VERS:
+        vr = version_runs(pid)
+        asat["versions"] = [{"d": x["d"], "n": x["n"]} for x in vr]
+        asat.pop("exactBefore", None)
+        versions_html = "".join(
+            f'<div class="text version" data-from="{x["d"]}" data-n="{x["n"]}"{"" if k == len(vr) - 1 else " hidden"}>\n'
+            + render_version(x) + "\n</div>" for k, x in enumerate(vr))
+        changes = changes_html(pid)
+        nsteps = len(VERS[pid]["steps"])
+        if nsteps:
+            last = VERS[pid]["steps"][-1]["n"]
+            status = (f"Amended by {nsteps} Act{'s' if nsteps > 1 else ''}. In this form since "
+                      f"{day_str(LT[last]['date'])}. Each Act’s words are marked in its colour.")
+    elif pid == "s6":
         prev_text = (f'<div class="version" data-version="before" hidden><p class="vnote">Section 6 as it stood from '
                      f'4 February 1997 to 25 June 2026, as printed in the DoJ 2026 edition. Lean replays the Eighteenth '
                      f'Amendment on these words and gets today’s text (<a href="/checks/#eighteenth_replays">the check</a>).</p>'
@@ -533,15 +654,13 @@ def build_provision(p):
     <p class="crumbs">{crumbs}</p>
     <h1><span class="num">{name}</span>{e(p['heading'])}</h1>
     <p class="status">{e(status)}</p>
-    <div class="text version" data-version="current">
-{render_text(p, cur_text)}
-    </div>
+    {versions_html or f'<div class="text version" data-version="current">{render_text(p, cur_text)}</div>'}
     {prev_text}
     <nav class="pn">{prev_l}{next_l}</nav>
   </article>
   <aside class="pane">
     <div class="asat" hidden><label>As at <input type="date" min="1997-02-04" max="2030-12-31"></label><output></output></div>
-    {whohtml}{stb}{lean}{ro}{ri}{notes}
+    {changes or whohtml}{stb}{lean}{ro}{ri}{notes}
   </aside>
 </div>
 """
@@ -593,10 +712,28 @@ def findings_list():
          "s 37(4). The fair-trial rights in s 35(3) are protected except paragraph (d), the right to a trial "
          "without unreasonable delay.", "/s/37/", ["entirely_protected", "twenty_rights_derogable", "fair_trial_gap",
                                                    "table_sound"]),
-        ("Printing slips in the official texts",
-         "The DoJ website prints s 1(b) as “Non-racalism and non-sexism” (the 2026 print has “Non-racialism”). "
-         "The Table of Non-Derogable Rights prints “subsection 1(i)” for s 28(1)(i). Neither changes the law, but "
-         "both show that the official texts are not checked against each other.", "/s/1/", []),
+        ("The 2026 print differs from the law in six places",
+         "Rebuilding every amendment word for word from the Acts shows where the Department of Justice’s 2026 edition "
+         "does not print what Parliament enacted. Section 47(3)(a) still ends “; or”, a word the Tenth Amendment took "
+         "out. Section 105(1) begins “A a provincial legislature”. Section 76(1)(f) drops “the Council”, so it reads "
+         "“and if passes the Bill”. Schedule 3, Part B item 4 says “the party” where the Fourteenth Amendment enacted "
+         "“the party or parties”. Section 62(3)(a) ends with two full stops, and s 175(1) has a stray space before a "
+         "comma. The model holds the law as enacted; Lean proves the print differs in each place. The DoJ website "
+         "also prints s 1(b) as “Non-racalism”, and the Table of Non-Derogable Rights prints “subsection 1(i)” for "
+         "s 28(1)(i).", "/s/47/", ["s47_print_differs", "s105_print_differs", "s76_print_differs",
+                                   "sch3_print_differs", "s62_print_differs", "s175_print_differs"]),
+        ("Five provisions were amended with no note to say so",
+         "Section 4 of the Constitution Second Amendment Act, 1998 (Act 65 of 1998) substituted “South African Human "
+         "Rights Commission” for “Human Rights Commission” wherever it occurs. That changed ss 181, 184, 185 and 193 "
+         "and item 20 of Schedule 6. The 2026 print carries no note on any of them and does not mention the "
+         "substitution at all, so a reader of the print would count them as never amended. "
+         f"{untouched} of the {nsec} sections have never been amended, not 193 as counting the print’s notes gives.",
+         "/s/184/", ["s184_by2_replays", "s193_by2_replays", "untouched_count"]),
+        ("Floor-crossing came and went without a trace in ss 46 and 105",
+         "The Tenth Amendment (2003) put “Subject to Schedule 6A” at the head of ss 46(1) and 105(1), so that members "
+         "could cross the floor. The Fourteenth and Fifteenth Amendments (2009) took the words out again. Lean proves "
+         "both sections read today exactly as they did in 1997, word for word.", "/s/46/",
+         ["s46_back_to_1996", "s105_back_to_1996", "s46_history", "s105_history"]),
     ]
 
 
@@ -605,7 +742,8 @@ def _targets(*ns):
 
 # which provisions each finding is about, in the order of findings_list()
 FIND_AT = [["s6"], ["s6"], ["sch6", "s199"], _targets(14, 15, 16), _targets(1), ["s74", "s1"],
-           ["s37", "s10", "s11", "s35"], ["s1", "s37"]]
+           ["s37", "s10", "s11", "s35"], ["s47", "s105", "s76", "sch3", "s62", "s175"],
+           ["s181", "s184", "s185", "s193", "sch6"], ["s46", "s105"]]
 
 def findings_html():
     names = {s["name"] for s in stmts}
@@ -645,10 +783,14 @@ quotes sit at the recorded place in the text.</p>
 The Eighteenth is replayed word for word.</p>
 <p><b>Models</b> of s 74, s 36, s 37 and the separation of powers. Each is pinned to the exact words it encodes by an
 <a href="/checks/#anchors">anchor</a>. If the words changed, the build would fail.</p>
-<p><b>Who wrote each word</b> (the Explore view). This comes from the official notes printed under every changed
-subsection, and from the Acts themselves. Of {threads["total"]:,} words, those in a subsection an Act substituted or inserted
-are coloured exactly. Where an Act only “amended” a subsection, the whole subsection is marked as amended in part,
-because the changed words are not yet separated out. The words as they stood before each change are being rebuilt.</p>
+<p><b>Every word, on every day.</b> Each amended provision is rebuilt from its words as it took effect in 1997 (the
+Government’s own web copy, archived in 1999), one Act at a time, in the order the Acts took effect. Where one
+subsection was changed by two Acts, the words in between are taken from the Acts themselves
+(<a href="{GH}/blob/main/data/act_steps.json">act_steps.json</a>, each step with its source). Lean checks that each
+Act’s edits turn one version into the next, and that the last is today’s text. That is how the Explore view and every
+section page know who wrote each word, and what the text said on any day since 4 February 1997. Every provision no Act
+touched is checked against the 1996 text word for word; the only differences are layout and a handful of spellings.
+Schedules 6A and 6B (floor-crossing, 2003 to 2009) and Schedule 1A are counted but their words are not yet rebuilt.</p>
 <h2>What Lean cannot do</h2>
 <p>Lean checks structure and consistency. It cannot say whether a limitation of a right is reasonable and justifiable,
 or what a court would decide. That weighing is an input to the s 36 model, not something it computes.</p>

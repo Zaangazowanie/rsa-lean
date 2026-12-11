@@ -133,6 +133,11 @@ p.by,p.part{position:relative}
 p.by::before,p.part::before{content:"";position:absolute;left:-16px;top:.4em;bottom:.4em;width:2px;background:var(--c)}
 p.part::before{background:repeating-linear-gradient(var(--c) 0 3px,transparent 3px 6px)}
 mark{background:none;color:inherit;border-bottom:2px solid var(--c)}
+mark.w{border-bottom:2px solid var(--c);padding-bottom:1px}
+.changes .edits{list-style:none;padding:0;margin:6px 0 0;font:13px/1.5 var(--sans)}
+.changes .edits li{margin:0 0 6px;color:var(--soft)}
+del{color:var(--muted);text-decoration-color:var(--e2)}
+ins{text-decoration:none;border-bottom:2px solid var(--c);color:var(--fg)}
 .vnote{font:14px var(--sans);color:var(--muted)}
 .pn{display:flex;justify-content:space-between;margin-top:48px;padding-top:16px;border-top:1px solid var(--hair);font:14px var(--sans)}
 .pn a{color:var(--muted);text-decoration:none}.pn a:hover{color:var(--fg)}

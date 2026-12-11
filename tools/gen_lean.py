@@ -116,6 +116,9 @@ def gen_versions(provs, versions, amends, groups):
             if names:
                 lines.append(f"/-- The whole history of {name}: every Act in turn, from 1997 to today. -/")
                 lines.append(f"theorem {nm}_history : replaysTo ({' ++ '.join(names)}) {nm}_1996 {nm}.text = true := by decide +kernel")
+                if vs[0]["text"] == vs[-1]["text"]:
+                    lines.append(f"/-- Amended {len(names)} times, {name} reads today exactly as it did in 1997. -/")
+                    lines.append(f"theorem {nm}_back_to_1996 : {nm}_1996.same {nm}.text = true := by decide +kernel")
             else:
                 lines.append(f"/-- No Act has changed the words of {name}: the law today is the 1996 text. -/")
                 lines.append(f"theorem {nm}_unchanged : {nm}_1996.same {nm}.text = true := by decide +kernel")

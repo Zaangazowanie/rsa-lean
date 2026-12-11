@@ -26,6 +26,23 @@
     box.hidden = false;
     const today = iso(Date.now());
     input.value = today;
+    const ORDA = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh",
+                  "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth"];
+    const blocks = [...prov.querySelectorAll(".version[data-from]")];
+    const showV = () => {
+      // every version is rebuilt word for word: show the one in force on the day
+      const d = input.value || today;
+      let k = -1;
+      info.versions.forEach((v, i) => { if (v.d <= d) k = i; });
+      blocks.forEach((b, i) => { b.hidden = i !== Math.max(0, k); b.classList.toggle("dim", k < 0); });
+      if (k < 0) out.textContent = "The Constitution took effect on 4 February 1997. Before that, the interim Constitution (Act 200 of 1993) applied.";
+      else {
+        const v = info.versions[k], nxt = info.versions[k + 1];
+        out.textContent = (v.n ? `The words in force on that day, as amended by the ${ORDA[v.n]} Amendment` : "The words in force on that day, as the section took effect in 1997")
+          + (nxt ? `, until the ${ORDA[nxt.n]} Amendment on ${fmt(nxt.d)}.` : ". This is today’s text.");
+      }
+    };
+    if (info.versions) { input.addEventListener("input", showV); showV(); }
     const show = () => {
       const d = input.value || today;
       const pending = info.history.filter(h => !h.date || h.date > d);
@@ -46,7 +63,7 @@
           ". The earlier words are not rebuilt yet, so today's text is shown faded.";
       }
     };
-    input.addEventListener("input", show); show();
+    if (!info.versions) { input.addEventListener("input", show); show(); }
   }
 
   // ---- search
@@ -120,6 +137,48 @@
     const last = evs[evs.length - 1];
     return { by: last.n, exact: last.op !== "amended", now: last.n === r.by };
   }
+  // an amended provision: the version in force on day d, and who wrote each of its words as at then
+  const verAt = (p, d) => { let k = 0; p.vs.forEach((v, i) => { if (v.d <= d) k = i; }); return k; };
+  function versionRuns(p, d) {
+    if (d < "1997-02-04") return [];
+    const k = verAt(p, d), last = k === p.vs.length - 1;
+    p._vq = p._vq || [];
+    if (!p._vq[k]) {
+      // paths from the labels, as the parser works them out: (2)(a)(i) is 2.a.i
+      let stack = [], prevL = null;
+      p._vq[k] = p.vs[k].q.map(([label, rr], i) => {
+        for (const lab of (label.match(/\(([^)]+)\)/g) || []).map(x => x.slice(1, -1))) {
+          const num = s => s.filter(y => /^\d/.test(y));
+          if (/^\d/.test(lab)) { stack = [lab]; prevL = null; }
+          else if (/^[ivxl]+$/.test(lab) && !("iv".includes(lab) && prevL && lab.charCodeAt(0) === prevL.charCodeAt(0) + 1)) stack = [...num(stack), ...(prevL ? [prevL] : []), lab];
+          else { stack = [...num(stack), lab]; prevL = lab; }
+        }
+        return { label, i, k, vp: p, runs: rr.map(([w, by]) => ({ w, by })), path: label ? stack.join(".") : (last && p.paras[i] ? p.paras[i].path : "") };
+      });
+    }
+    return p._vq[k].flatMap(q => (q.runs.length ? q.runs : [{ w: 1, by: 0 }]).map(r => [q, r, { by: r.by, exact: true, now: last }]));
+  }
+  // the words of a paragraph of a version (from history.json, loaded after the picture)
+  function paraText(p, q) {
+    if (!q.vp) return q.t || "";
+    if (q.k === p.vs.length - 1 && p.paras[q.i] && p.paras[q.i].t && !(hist && hist[p.id] && hist[p.id].slip)) return p.paras[q.i].t;
+    if (!hist || !hist[p.id]) return null;
+    const line = hist[p.id].t[q.k].split("\n")[q.i] || "";
+    return q.label && line.startsWith(q.label + " ") ? line.slice(q.label.length + 1) : line;
+  }
+  // the same words, each run an Act wrote marked in its colour
+  function wordsHtml(text, runs) {
+    const flat = runs.flatMap(r => Array(r.w).fill(r.by));
+    let i = 0, cur = null, seg = [], out = [];
+    for (const t of text.split(/\s+/).filter(Boolean)) {
+      const by = /[\p{L}\p{N}_]/u.test(t) && i < flat.length ? flat[i++] : (cur ?? 0);
+      if (by !== cur && seg.length) { out.push([cur, seg]); seg = []; }
+      cur = by; seg.push(t);
+    }
+    if (seg.length) out.push([cur, seg]);
+    return out.map(([by, ws]) => by ? `<mark class="w e${ERA(by)}" title="${esc(amend(by).title)}">${esc(ws.join(" "))}</mark>` : esc(ws.join(" "))).join(" ");
+  }
+  let hist = null;
   const provName = p => p.kind === "section" ? `Section ${p.num}` : p.kind === "schedule" ? `Schedule ${p.num}` : "Preamble";
   const short = p => p.kind === "section" ? `s ${p.num}` : p.kind === "schedule" ? `Sch ${p.num}` : "Preamble";
   const cite = (p, q) => {
@@ -138,7 +197,7 @@
     const out = [], chaps = [], first = {};
     const nl = () => { x = G; y += lh; };
     for (const p of data.provisions) {
-      const runs = p.paras.flatMap(q => q.runs.map(r => [q, r, state(r, d)]).filter(x => x[2]));
+      const runs = p.vs ? versionRuns(p, d) : p.paras.flatMap(q => q.runs.map(r => [q, r, state(r, d)]).filter(x => x[2]));
       if (!runs.length) continue;
       nprov++;
       if (p.chapter !== chap) {
@@ -300,10 +359,13 @@
     const p = k.p, q = k.q, a = k.s.by ? amend(k.s.by) : null;
     const by = a ? `${k.s.exact ? "Written" : "Amended"} by the <a href="/amendments/#a${a.n}">${esc(a.title)}</a>, in force ${fmt(a.date)}.${k.s.exact ? "" : " Which words it changed is not yet separated out."}`
                  : "Written by the Constitutional Assembly, 1996.";
+    const txt = paraText(p, q);
+    const shown = txt == null ? "" : q.vp ? wordsHtml(txt.length > 700 ? txt.slice(0, 700) + " …" : txt, q.runs) : esc(txt.length > 600 ? txt.slice(0, 600) + "…" : txt);
     pane.innerHTML = `<p class="where">${esc(where(p))}</p>
       <h2>${esc(provName(p))}. ${esc(p.heading)}</h2>
-      ${q.t ? `<p class="words e${ERA(k.s.by)}">${q.label ? `<span class="lab">${esc(q.label)}</span> ` : ""}${esc(q.t.length > 600 ? q.t.slice(0, 600) + "…" : q.t)}</p>` : ""}
-      ${!k.s.now ? `<p class="by">These are today's words. On ${fmt(k.d)} this part read differently, and that earlier wording is not rebuilt yet.</p>` : ""}
+      ${txt ? `<p class="words e${ERA(k.s.by)}">${q.label ? `<span class="lab">${esc(q.label)}</span> ` : ""}${shown}</p>` : txt == null ? `<p class="hint">Loading the words…</p>` : ""}
+      ${q.vp && !k.s.now ? `<p class="by">The words in force on ${fmt(k.d)}, rebuilt from the 1996 text and the Acts.</p>` : ""}
+      ${!q.vp && !k.s.now ? `<p class="by">These are today's words. On ${fmt(k.d)} this part read differently.</p>` : ""}
       ${q.gone ? `<p class="by">No longer in the text: ${esc(q.gone)}${k.r.to ? `, on ${fmt(k.r.to)}` : ""}.</p>` : ""}
       <p class="by">${by}</p>
       ${a ? `<p class="act">${esc(a.caption)}</p>` : ""}
@@ -315,7 +377,16 @@
 
   function openPane(p, q) {
     const d = today();
-    const paras = p.paras.map(qq => {
+    const vk = p.vs ? verAt(p, d) : -1;
+    if (p.vs) versionRuns(p, d);
+    const vparas = p.vs ? (p._vq[vk] || []).map(qq => {
+      const txt = paraText(p, qq);
+      const bys = qq.runs.map(r => r.by).filter(Boolean);
+      const top = bys.length ? bys.reduce((a, b) => ((amend(b).date || "") > (amend(a).date || "") ? b : a)) : 0;
+      const depth = Math.min(3, (qq.label.match(/\(/g) || []).length - 1 + (/^\(\d/.test(qq.label) ? 0 : 1));
+      return `<p class="pp d${Math.max(0, depth)} e${ERA(top)}${top ? " by" : ""}${q && qq.i === q.i && q.vp ? " sel" : ""}">${qq.label ? `<span class="lab">${esc(qq.label)}</span>` : ""}${txt == null ? "…" : wordsHtml(txt, qq.runs)}</p>`;
+    }).join("") : null;
+    const paras = vparas !== null ? vparas : p.paras.map(qq => {
       const st = qq.runs.map(r => state(r, d)).find(Boolean);
       if (!st) return "";
       const depth = qq.path ? Math.min(3, qq.path.split(".").length - 1) : 0;
@@ -324,19 +395,28 @@
       const who = st.by ? `<span class="pw">${st.exact ? "" : "amended by the "}${actShort(st.by)}, ${year(amend(st.by).date)}</span>` : "";
       return `<p class="${cls}" data-path="${esc(qq.path)}">${qq.label ? `<span class="lab">${esc(qq.label)}</span>` : ""}${body}${who}</p>`;
     }).join("");
-    const words = p.paras.reduce((s, qq) => s + qq.runs.reduce((t, r) => t + (state(r, d) ? r.w : 0), 0), 0);
-    const anyOld = p.paras.some(qq => qq.runs.some(r => { const s = state(r, d); return s && !s.now; }));
+    const words = p.vs ? (p._vq[vk] || []).reduce((s, qq) => s + qq.runs.reduce((t, r) => t + r.w, 0), 0)
+                       : p.paras.reduce((s, qq) => s + qq.runs.reduce((t, r) => t + (state(r, d) ? r.w : 0), 0), 0);
+    const anyOld = !p.vs && p.paras.some(qq => qq.runs.some(r => { const s = state(r, d); return s && !s.now; }));
+    const H = hist && hist[p.id];
+    const clip = (t, n = 220) => t.length <= n ? t : t.slice(0, n).replace(/\s\S*$/, "") + " …";
+    const stepsHtml = H ? H.steps.map((st, i) => { const a = amend(st.n), live = a.date && a.date <= d;
+      return `<li class="e${ERA(st.n)}${live ? "" : " later"}"><i></i><a href="/amendments/#a${st.n}">${actShort(st.n)}</a>, ${a.date ? fmt(a.date) : ""}<span>${esc(a.caption)}</span>
+        <ul class="edits">${st.e.filter(([o, n]) => (o + n).trim()).slice(0, 6).map(([o, n]) => `<li>${o.trim() ? `<del>${esc(clip(o))}</del> ` : ""}${n.trim() ? `<ins>${esc(clip(n))}</ins>` : ""}</li>`).join("")}${st.e.length > 6 ? `<li>and ${st.e.length - 6} more</li>` : ""}</ul></li>`; }).join("") : "";
+    const slipHtml = H && H.slip ? `<p class="by">${esc(H.slip.notes.join(" "))}</p>` : "";
     const fnd = (p.f || []).map(i => { const f = data.findings[i];
       return `<li><button type="button" class="fl" data-f="${i}"><span class="fn">${i + 1}</span>${esc(f.t)}</button></li>`; }).join("");
-    const hist = (p.hist || []).map(h => { const a = amend(h.n);
+    const hist_ = (p.hist || []).map(h => { const a = amend(h.n);
       return `<li class="e${ERA(h.n)}"><i></i><a href="/amendments/#a${h.n}">${actShort(h.n)}</a>, ${a.date ? fmt(a.date) : "date unknown"}<span>${esc(a.caption)}</span></li>`; }).join("");
     pane.innerHTML = `<div class="phead"><p class="where">${esc(where(p))}</p><button type="button" class="x" aria-label="Close">×</button></div>
       <h2>${esc(provName(p))}. ${esc(p.heading)}</h2>
       <p class="where">As at ${fmt(d)} · ${words.toLocaleString("en-ZA")} words · <a href="${p.u}">Full page, with the Lean</a></p>
-      ${anyOld ? `<p class="by">Faded paragraphs show today's words. On this date they read differently, and that earlier wording is not rebuilt yet.</p>` : ""}
+      ${anyOld ? `<p class="by">Faded paragraphs show today's words. On this date they read differently.</p>` : ""}
+      ${p.vs ? `<p class="by">${vk === p.vs.length - 1 ? "Today’s words" : `The words in force on ${fmt(d)}`}, each Act’s words marked in its colour. Rebuilt from the 1996 text and the Acts, and checked in Lean.</p>` : ""}
       <div class="ptext">${paras}</div>
+      ${slipHtml}
       ${fnd ? `<section><h3>Findings</h3><ul class="plain">${fnd}</ul></section>` : ""}
-      <section><h3>Amendments</h3>${hist ? `<ul class="who">${hist}</ul>` : "<p>Never amended since 4 February 1997.</p>"}</section>
+      <section><h3>${stepsHtml ? "Changes, Act by Act" : "Amendments"}</h3>${stepsHtml ? `<ul class="who changes">${stepsHtml}</ul>` : hist_ ? `<ul class="who">${hist_}</ul>` : "<p>Never amended since 4 February 1997.</p>"}</section>
       ${p.checks ? `<section><h3>Checked in Lean · ${p.checks}</h3><p class="sts">${p.st.map(n => `<a href="/checks/#${n}"><code>${esc(n)}</code></a>`).join(" ")}${p.checks > p.st.length ? " …" : ""}</p></section>` : ""}
       ${(p.out || []).length ? `<section><h3>Refers to</h3><p class="pls">${p.out.map(provBtn).join("")}</p></section>` : ""}
       ${(p.in || []).length ? `<section><h3>Referred to by</h3><p class="pls">${p.in.map(provBtn).join("")}</p></section>` : ""}`;
@@ -396,10 +476,12 @@
   function tipFor(k) {
     const a = k.s.by ? amend(k.s.by) : null;
     const words = k.q.runs.reduce((s, r) => s + r.w, 0);
+    const hereBy = k.q.vp ? [...new Set(k.q.runs.map(r => r.by).filter(Boolean))] : [];
     const who = a ? `${k.s.exact ? "" : "Amended in part by the "}${k.s.exact ? actShort(a.n) : actShort(a.n).toLowerCase()}, ${year(a.date)}` : "Constitutional Assembly, 1996";
+    const mix = hereBy.length ? `<br><span>Words in it by: 1996${hereBy.map(n => `, <i class="sw e${ERA(n)}"></i>${actShort(n)}`).join("")}</span>` : "";
     const extra = [k.p.f && k.p.f.length ? `${k.p.f.length} finding${k.p.f.length > 1 ? "s" : ""}` : "",
                    k.p.checks ? `${k.p.checks} checked` : "", (k.p.in || []).length ? `cited by ${k.p.in.length}` : ""].filter(Boolean).join(" · ");
-    return `<b>${esc(cite(k.p, k.q))}</b> <span>${esc(k.p.heading)}</span><br><i class="sw e${ERA(k.s.by)}"></i>${esc(who)} · ${words} words${extra ? `<br><span>${extra}</span>` : ""}`;
+    return `<b>${esc(cite(k.p, k.q))}</b> <span>${esc(k.p.heading)}</span><br><i class="sw e${ERA(k.s.by)}"></i>${esc(who)} · ${words} words${mix}${extra ? `<br><span>${extra}</span>` : ""}`;
   }
   cloth.addEventListener("mousemove", ev => {
     const h = hit(ev);
@@ -514,6 +596,7 @@
   fetch("/data/threads.json").then(r => r.json()).then(j => {
     data = j; for (const p of data.provisions) byId[p.id] = p;
     lastW = cloth.clientWidth; all();
+    fetch("/data/history.json").then(r => r.json()).then(h => { hist = h; if (open) openPane(open.p, open.q); });
     // a link such as /#s37 opens that section
     const h = location.hash.slice(1); if (byId[h]) { const p = byId[h]; open = { p, q: p.paras[0] }; openPane(p, p.paras[0]); draw(); }
   });

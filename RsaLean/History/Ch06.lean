@@ -50,6 +50,8 @@ theorem s105_by14_replays : replaysTo s105_by14 s105_after10 s105.text = true :=
 
 /-- The whole history of section 105: every Act in turn, from 1997 to today. -/
 theorem s105_history : replaysTo (s105_by10 ++ s105_by14) s105_1996 s105.text = true := by decide +kernel
+/-- Amended 2 times, section 105 reads today exactly as it did in 1997. -/
+theorem s105_back_to_1996 : s105_1996.same s105.text = true := by decide +kernel
 
 /-- Section 105 as printed in the DoJ 2026 edition. The 2026 print reads “A a provincial legislature” in s 105(1). -/
 def s105_print2026 : Text := law!"(1) A a provincial legislature consists of women and men elected as members in terms of an electoral system that—\n(a) is prescribed by national legislation;\n(b) is based on that province’s segment of the national common voters roll;\n(c) provides for a minimum voting age of 18 years; and\n(d) results, in general, in proportional representation.\n(2) A provincial legislature consists of between 30 and 80 members. The number of members, which may differ among the provinces, must be determined in terms of a formula prescribed by national legislation."
