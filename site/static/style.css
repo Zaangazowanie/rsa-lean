@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--hair);padding:24px 28px 40px;font-family:var(-
 footer p{margin:.4em 0}
 @media(max-width:800px){
   body{font-size:17px}
-  .top{padding:12px 16px;gap:12px}.search{margin-left:0;width:100%}.search input{width:100%}
+  .top{padding:12px 16px;gap:12px;position:static}.search{margin-left:0;width:100%}.search input{width:100%}
   main{padding:24px 16px 48px}
   h1{font-size:32px}.hero h1{font-size:40px}.prov{padding:20px 18px}.prov-head h1{font-size:28px}
   .grid2,.two{grid-template-columns:1fr;gap:10px}

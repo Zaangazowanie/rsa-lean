@@ -21,7 +21,7 @@
         cur.classList.add("dim");
       } else if (!pending.length) {
         out.textContent = info.history.length
-          ? `On ${fmt(d)} this section read as below. All ${info.history.length} amendment${info.history.length > 1 ? "s" : ""} touching it had taken effect.`
+          ? `On ${fmt(d)} this section read as below. ${info.history.length > 1 ? "All " + info.history.length + " amendments" : "The one amendment"} touching it had taken effect.`
           : `On ${fmt(d)} this section read as below. It has never been amended.`;
       } else if (info.exactBefore && d < info.exactBefore.date &&
                  info.history.every(h => h.n === info.exactBefore.n || (h.date && h.date <= d))) {

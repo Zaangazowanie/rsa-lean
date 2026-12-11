@@ -147,7 +147,7 @@ for p in provs:
             inbound.setdefault(r["to"], set()).add(p["id"])
 
 # ---------------------------------------------------------------------------------------------- layout
-CSS_V = "5"
+CSS_V = "6"
 def page(title, body, desc="", path="/", wide=False):
     canon = SITE + path
     return f"""<!doctype html>
