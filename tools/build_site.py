@@ -372,8 +372,8 @@ def build():
                     f'<p class="meta">{e(a["act"])}. Assented to {e(day_str(a["assent"]))}. Changes '
                     + ", ".join(f'<a href="{url(t)}">{e(label(t))}</a>' for t in tg) + ".</p>"
                     + f'<details><summary>Where the dates come from</summary><ul>{srcs}</ul>'
-                    + (f'<p class="meta">{e(a["notes"])}</p>' if a.get("notes") else "") + f'
-                    f'<p class="meta">Text of the Act as used here: <a href="{GH}/blob/main/{a["source"]}">{e(a["source"])}</a></p></details></div></article>')
+                    + (f'<p class="meta">{e(a["notes"])}</p>' if a.get("notes") else "")
+                    + f'<p class="meta">Text of the Act as used here: <a href="{GH}/blob/main/{a["source"]}">{e(a["source"])}</a></p></details></div></article>')
     write("/amendments/", page("The eighteen amendments · RSA Lean",
           '<div class="narrow"><h1>Eighteen amendments</h1>'
           f'<p class="lede">Each Act is in the model as a dated list of the changes it makes, taken from the Act itself. '
