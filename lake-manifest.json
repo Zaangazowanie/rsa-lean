@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/Zaangazowanie/law-lean-core",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "4a9a9354547445b092eba0440f03e849f309c927",
+   "name": "LawLean",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "RsaLean",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
