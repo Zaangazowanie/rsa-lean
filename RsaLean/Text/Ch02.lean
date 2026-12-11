@@ -339,6 +339,6 @@ def s39 : Provision where
   repealed := false
   text := law!"(1) When interpreting the Bill of Rights, a court, tribunal or forum—\n(a) must promote the values that underlie an open and democratic society based on human dignity, equality and freedom;\n(b) must consider international law; and\n(c) may consider foreign law.\n(2) When interpreting any legislation, and when developing the common law or customary law, every court, tribunal or forum must promote the spirit, purport and objects of the Bill of Rights.\n(3) The Bill of Rights does not deny the existence of any other rights or freedoms that are recognised or conferred by common law, customary law or legislation, to the extent that they are consistent with the Bill."
 
-def ch02 : List Provision := [s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39]
+def part_ch02 : List Provision := [s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39]
 
 end RsaLean

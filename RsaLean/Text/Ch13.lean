@@ -209,6 +209,6 @@ def s230A : Provision where
   repealed := false
   text := law!"(1) A Municipal Council may, in accordance with national legislation—\n(a) raise loans for capital or current expenditure for the municipality, but loans for current expenditure may be raised only when necessary for bridging purposes during a fiscal year; and\n(b) bind itself and a future Council in the exercise of its legislative and executive authority to secure loans or investments for the municipality.\n(2) National legislation referred to in subsection (1) may be enacted only after any recommendations of the Financial and Fiscal Commission have been considered."
 
-def ch13 : List Provision := [s213, s214, s215, s216, s217, s218, s219, s220, s221, s222, s223, s224, s225, s226, s227, s228, s229, s230, s230A]
+def part_ch13 : List Provision := [s213, s214, s215, s216, s217, s218, s219, s220, s221, s222, s223, s224, s225, s226, s227, s228, s229, s230, s230A]
 
 end RsaLean

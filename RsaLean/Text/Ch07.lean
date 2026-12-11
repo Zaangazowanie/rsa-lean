@@ -164,6 +164,6 @@ def s164 : Provision where
   repealed := false
   text := law!"Any matter concerning local government not dealt with in the Constitution may be prescribed by national legislation or by provincial legislation within the framework of national legislation."
 
-def ch07 : List Provision := [s151, s152, s153, s154, s155, s156, s157, s158, s159, s160, s161, s162, s163, s164]
+def part_ch07 : List Provision := [s151, s152, s153, s154, s155, s156, s157, s158, s159, s160, s161, s162, s163, s164]
 
 end RsaLean

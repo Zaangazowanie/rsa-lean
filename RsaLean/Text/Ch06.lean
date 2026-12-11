@@ -512,6 +512,6 @@ def s150 : Provision where
   repealed := false
   text := law!"When considering an apparent conflict between national and provincial legislation, or between national legislation and a provincial constitution, every court must prefer any reasonable interpretation of the legislation or constitution that avoids a conflict, over any alternative interpretation that results in a conflict."
 
-def ch06 : List Provision := [s103, s104, s105, s106, s107, s108, s109, s110, s111, s112, s113, s114, s115, s116, s117, s118, s119, s120, s121, s122, s123, s124, s125, s126, s127, s128, s129, s130, s131, s132, s133, s134, s135, s136, s137, s138, s139, s140, s141, s142, s143, s144, s145, s146, s147, s148, s149, s150]
+def part_ch06 : List Provision := [s103, s104, s105, s106, s107, s108, s109, s110, s111, s112, s113, s114, s115, s116, s117, s118, s119, s120, s121, s122, s123, s124, s125, s126, s127, s128, s129, s130, s131, s132, s133, s134, s135, s136, s137, s138, s139, s140, s141, s142, s143, s144, s145, s146, s147, s148, s149, s150]
 
 end RsaLean

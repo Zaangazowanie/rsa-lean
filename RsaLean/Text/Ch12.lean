@@ -24,6 +24,6 @@ def s212 : Provision where
   repealed := false
   text := law!"(1) National legislation may provide for a role for traditional leadership as an institution at local level on matters affecting local communities.\n(2) To deal with matters relating to traditional leadership, the role of traditional leaders, customary law and the customs of communities observing a system of customary law—\n(a) national or provincial legislation may provide for the establishment of houses of traditional leaders; and\n(b) national legislation may establish a council of traditional leaders."
 
-def ch12 : List Provision := [s211, s212]
+def part_ch12 : List Provision := [s211, s212]
 
 end RsaLean

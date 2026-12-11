@@ -123,7 +123,7 @@ def main():
             lines.append(f"  text := {law(text)}")
             lines.append("")
             order.append(name)
-        lines.append(f"def {g.lower()} : List Provision := [{', '.join(ident(p['id']) for p in ps)}]")
+        lines.append(f"def part_{g.lower()} : List Provision := [{', '.join(ident(p['id']) for p in ps)}]")
         lines += ["", "end RsaLean", ""]
         (OUT / "Text" / f"{g}.lean").write_text("\n".join(lines))
 
@@ -146,7 +146,7 @@ def main():
            "/-! The Constitution of the Republic of South Africa, 1996, as one `Code`. Generated. -/", "",
            "namespace RsaLean", "open LawLean", "",
            "/-- Every provision in order, then the chapter headings. -/",
-           "def constitution : Code := ⟨" + " ++ ".join(g.lower() for g in gnames) + " ++ chapters⟩", "",
+           "def constitution : Code := ⟨" + " ++ ".join("part_" + g.lower() for g in gnames) + " ++ chapters⟩", "",
            "end RsaLean", ""]
     (OUT / "Constitution.lean").write_text("\n".join(con))
 

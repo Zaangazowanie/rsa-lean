@@ -470,6 +470,6 @@ def s82 : Provision where
   repealed := false
   text := law!"The signed copy of an Act of Parliament is conclusive evidence of the provisions of that Act and, after publication, must be entrusted to the Constitutional Court for safekeeping."
 
-def ch04 : List Provision := [s42, s43, s44, s45, s46, s47, s48, s49, s50, s51, s52, s53, s54, s55, s56, s57, s58, s59, s60, s61, s62, s63, s64, s65, s66, s67, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, s79, s80, s81, s82]
+def part_ch04 : List Provision := [s42, s43, s44, s45, s46, s47, s48, s49, s50, s51, s52, s53, s54, s55, s56, s57, s58, s59, s60, s61, s62, s63, s64, s65, s66, s67, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, s79, s80, s81, s82]
 
 end RsaLean

@@ -24,6 +24,6 @@ namespace RsaLean
 open LawLean
 
 /-- Every provision in order, then the chapter headings. -/
-def constitution : Code := ⟨preamble ++ ch01 ++ ch02 ++ ch03 ++ ch04 ++ ch05 ++ ch06 ++ ch07 ++ ch08 ++ ch09 ++ ch10 ++ ch11 ++ ch12 ++ ch13 ++ ch14 ++ schedules ++ sch6 ++ chapters⟩
+def constitution : Code := ⟨part_preamble ++ part_ch01 ++ part_ch02 ++ part_ch03 ++ part_ch04 ++ part_ch05 ++ part_ch06 ++ part_ch07 ++ part_ch08 ++ part_ch09 ++ part_ch10 ++ part_ch11 ++ part_ch12 ++ part_ch13 ++ part_ch14 ++ part_schedules ++ part_sch6 ++ chapters⟩
 
 end RsaLean

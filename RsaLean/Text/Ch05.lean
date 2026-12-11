@@ -204,6 +204,6 @@ def s102 : Provision where
   repealed := false
   text := law!"(1) If the National Assembly, by a vote supported by a majority of its members, passes a motion of no confidence in the Cabinet excluding the President, the President must reconstitute the Cabinet.\n(2) If the National Assembly, by a vote supported by a majority of its members, passes a motion of no confidence in the President, the President and the other members of the Cabinet and any Deputy Ministers must resign."
 
-def ch05 : List Provision := [s83, s84, s85, s86, s87, s88, s89, s90, s91, s92, s93, s94, s95, s96, s97, s98, s99, s100, s101, s102]
+def part_ch05 : List Provision := [s83, s84, s85, s86, s87, s88, s89, s90, s91, s92, s93, s94, s95, s96, s97, s98, s99, s100, s101, s102]
 
 end RsaLean

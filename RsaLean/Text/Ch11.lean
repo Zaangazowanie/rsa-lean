@@ -136,6 +136,6 @@ def s210 : Provision where
   repealed := false
   text := law!"National legislation must regulate the objects, powers and functions of the intelligence services, including any intelligence division of the defence force or police service, and must provide for—\n(a) the co-ordination of all intelligence services; and\n(b) civilian monitoring of the activities of those services by an inspector appointed by the President, as head of the national executive, and approved by a resolution adopted by the National Assembly with a supporting vote of at least two thirds of its members."
 
-def ch11 : List Provision := [s198, s199, s200, s201, s202, s203, s204, s205, s206, s207, s208, s209, s210]
+def part_ch11 : List Provision := [s198, s199, s200, s201, s202, s203, s204, s205, s206, s207, s208, s209, s210]
 
 end RsaLean

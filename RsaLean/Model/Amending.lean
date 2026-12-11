@@ -69,7 +69,7 @@ theorem s74_2_ordinary : (requirement (classify s74 key!"2" false)).assembly = t
 
 /-- Every section of Chapter 2 needs two thirds and six provinces. -/
 theorem bill_of_rights_needs_ncop :
-    ch02.all (fun p => p.kind != .section ||
+    part_ch02.all (fun p => p.kind != .section ||
       requirement (classify p 0 false) == ⟨twoThirds, some 6⟩) = true := by decide +kernel
 
 /-- No other section is at the founding level: only s 1 (and s 74(1)). -/

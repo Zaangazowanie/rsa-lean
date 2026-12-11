@@ -172,6 +172,6 @@ def s180 : Provision where
   repealed := false
   text := law!"National legislation may provide for any matter concerning the administration of justice that is not dealt with in the Constitution, including—\n(a) training programmes for judicial officers;\n(b) procedures for dealing with complaints about judicial officers; and\n(c) the participation of people other than judicial officers in court decisions."
 
-def ch08 : List Provision := [s165, s166, s167, s168, s169, s170, s171, s172, s173, s174, s175, s176, s177, s178, s179, s180]
+def part_ch08 : List Provision := [s165, s166, s167, s168, s169, s170, s171, s172, s173, s174, s175, s176, s177, s178, s179, s180]
 
 end RsaLean
