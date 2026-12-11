@@ -8,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Regenerate the Lean from the data, and fail if it differs from what is committed
+      - name: Regenerate the 1996 text, the version history and the Lean, and fail if any differs from what is committed
         run: |
+          python3 tools/base1996.py
+          python3 tools/rebuild.py
           python3 tools/gen_lean.py
-          git diff --exit-code -- RsaLean
+          git diff --exit-code -- RsaLean data
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false

@@ -1,0 +1,492 @@
+{
+ "_about": "Hand-checked wording for the few subsections that more than one Act changed, so that the words in between cannot be read off the 1996 text and today's text alone. Each step is the change one Act made, as old and new words, read from the Act's own text (the source is given). tools/rebuild.py applies these steps in the order the Acts took effect; Lean then checks that the chain runs from the 1996 text to today's text. 'slips' are places where the DoJ 2026 print differs from the law as the Acts enacted it: [the law's words, the print's words].",
+ "provisions": {
+  "s46": {
+   "paths": [
+    "1"
+   ],
+   "steps": [
+    {
+     "n": 10,
+     "src": "Act 2 of 2003 (Tenth Amendment), s 1",
+     "edits": [
+      [
+       "(1) The National Assembly consists of",
+       "(1) Subject to Schedule 6A, the National Assembly consists of"
+      ]
+     ]
+    },
+    {
+     "n": 15,
+     "src": "Constitution Fifteenth Amendment Act of 2008, s 1",
+     "edits": [
+      [
+       "(1) Subject to Schedule 6A, the National Assembly consists of",
+       "(1) The National Assembly consists of"
+      ]
+     ]
+    }
+   ]
+  },
+  "s105": {
+   "paths": [
+    "1"
+   ],
+   "steps": [
+    {
+     "n": 10,
+     "src": "Act 2 of 2003 (Tenth Amendment), s 3",
+     "edits": [
+      [
+       "(1) A provincial legislature consists of",
+       "(1) Subject to Schedule 6A, a provincial legislature consists of"
+      ]
+     ]
+    },
+    {
+     "n": 14,
+     "src": "Constitution Fourteenth Amendment Act of 2008, s 3",
+     "edits": [
+      [
+       "(1) Subject to Schedule 6A, a provincial legislature consists of",
+       "(1) A provincial legislature consists of"
+      ]
+     ]
+    }
+   ]
+  },
+  "s47": {
+   "paths": [
+    "3"
+   ],
+   "steps": [
+    {
+     "n": 10,
+     "src": "Act 2 of 2003 (Tenth Amendment), s 2",
+     "edits": [
+      [
+       "(a) ceases to be eligible; or\n(b) is absent from the Assembly without permission in circumstances for which the rules and orders of the Assembly prescribe loss of membership.",
+       "(a) ceases to be eligible;\n(b) is absent from the Assembly without permission in circumstances for which the rules and orders of the Assembly prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the Assembly, unless that member has become a member of another party in accordance with Schedule 6A."
+      ]
+     ]
+    },
+    {
+     "n": 15,
+     "src": "Constitution Fifteenth Amendment Act of 2008, s 2",
+     "edits": [
+      [
+       "as a member of the Assembly, unless that member has become a member of another party in accordance with Schedule 6A.",
+       "as a member of the Assembly."
+      ]
+     ]
+    }
+   ]
+  },
+  "s106": {
+   "paths": [
+    "3"
+   ],
+   "steps": [
+    {
+     "n": 10,
+     "src": "Act 2 of 2003 (Tenth Amendment), s 4",
+     "edits": [
+      [
+       "(a) ceases to be eligible; or\n(b) is absent from the legislature without permission in circumstances for which the rules and orders of the legislature prescribe loss of membership.",
+       "(a) ceases to be eligible;\n(b) is absent from the legislature without permission in circumstances for which the rules and orders of the legislature prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the legislature, unless that member has become a member of another party in accordance with Schedule 6A."
+      ]
+     ]
+    },
+    {
+     "n": 14,
+     "src": "Constitution Fourteenth Amendment Act of 2008, s 4",
+     "edits": [
+      [
+       "as a member of the legislature, unless that member has become a member of another party in accordance with Schedule 6A.",
+       "as a member of the legislature."
+      ]
+     ]
+    }
+   ]
+  },
+  "s61": {
+   "paths": [
+    "2"
+   ],
+   "steps": [
+    {
+     "n": 9,
+     "src": "Act 21 of 2002 (Ninth Amendment), s 1; the words as they then stood are quoted in the Fourteenth Amendment Act, s 1",
+     "edits": [
+      [
+       "(2) Within 30 days after the result of an election of a provincial legislature is declared, the legislature must—\n(a) determine, in accordance with national legislation, how many of each party’s delegates are to be permanent delegates and how many are to be special delegates; and\n(b) appoint the permanent delegates in accordance with the nominations of the parties.",
+       "(2)(a) A provincial legislature must, within 30 days after the result of an election of that legislature is declared—\n(i) determine, in accordance with national legislation, how many of each party’s delegates are to be permanent delegates and how many are to be special delegates; and\n(ii) appoint the permanent delegates in accordance with the nominations of the parties.\n(b) If the composition of a provincial legislature is changed on account of changes of party membership, mergers between parties, subdivision of parties or subdivision and merger of parties within that legislature, it must within 30 days after such change— (i) determine, in accordance with the national legislation referred to in paragraph (a), how many of each party’s delegates are to be permanent delegates and how many are to be special delegates; and (ii) appoint the permanent delegates in accordance with the nominations of the parties."
+      ]
+     ]
+    },
+    {
+     "n": 14,
+     "src": "Constitution Fourteenth Amendment Act of 2008, s 1",
+     "edits": [
+      [
+       "(b) If the composition of a provincial legislature is changed on account of changes of party membership, mergers between parties, subdivision of parties or subdivision and merger of parties within that legislature, it must within 30 days after such change— (i) determine, in accordance with the national legislation referred to in paragraph (a), how many of each party’s delegates are to be permanent delegates and how many are to be special delegates; and (ii) appoint the permanent delegates in accordance with the nominations of the parties.",
+       "(b) ……."
+      ]
+     ]
+    }
+   ]
+  },
+  "s62": {
+   "paths": [
+    "3"
+   ],
+   "steps": [
+    {
+     "n": 9,
+     "src": "Act 21 of 2002 (Ninth Amendment), s 2; the words as they then stood are quoted in the Fourteenth Amendment Act, s 2",
+     "edits": [
+      [
+       "(3) Permanent delegates are appointed for a term that expires immediately before the first sitting of the provincial legislature after its next election.",
+       "(3) Permanent delegates are appointed for a term that expires—\n(a) immediately before the first sitting of the provincial legislature after its next election; or\n(b) on the day before the appointment of permanent delegates in accordance with section 61(2)(b)(ii) takes effect."
+      ]
+     ]
+    },
+    {
+     "n": 14,
+     "src": "Constitution Fourteenth Amendment Act of 2008, s 2",
+     "edits": [
+      [
+       "after its next election; or\n(b) on the day before the appointment of permanent delegates in accordance with section 61(2)(b)(ii) takes effect.",
+       "after its next election.\n(b) ……"
+      ]
+     ]
+    }
+   ]
+  },
+  "s155": {
+   "paths": [
+    "6A"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "src": "Act 87 of 1998 (Third Amendment), s 1; checked against the 2003 consolidation (gov.za a108-96)",
+     "edits": [
+      [
+       "(b) promote the development of local government capacity to enable municipalities to perform their functions and manage their own affairs.\n",
+       "(b) promote the development of local government capacity to enable municipalities to perform their functions and manage their own affairs.\n(6A) If the criteria envisaged in subsection (3)(b) cannot be fulfilled without a municipal boundary extending across a provincial boundary— (a) that municipal boundary may be determined across the provincial boundary, but only— (i) with the concurrence of the provinces concerned; and (ii) after the respective provincial executives have been authorised by national legislation to establish a municipality within that municipal area; and (b) national legislation may— (i) subject to subsection (5), provide for the establishment in that municipal area of a municipality of a type agreed to between the provinces concerned; (ii) provide a framework for the exercise of provincial executive authority in that municipal area and with regard to that municipality; and (iii) provide for the re-determination of municipal boundaries where one of the provinces concerned withdraws its support of a municipal boundary determined in terms of paragraph (a).\n"
+      ]
+     ]
+    },
+    {
+     "n": 12,
+     "src": "Constitution Twelfth Amendment Act of 2005, s 2",
+     "to_today": true
+    }
+   ]
+  },
+  "s157": {
+   "paths": [
+    "1",
+    "4"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "src": "Act 87 of 1998 (Third Amendment), s 2",
+     "edits": [
+      [
+       "(4) If the electoral system includes ward representation, the delimitation of wards must be done by an independent authority appointed in terms of, and operating according to, procedures and criteria prescribed by national legislation.",
+       "(4)(a) If the electoral system includes ward representation, the delimitation of wards must be done by an independent authority appointed in terms of, and operating according to, procedures and criteria prescribed by national legislation.\n(b) Where a municipal boundary has been determined in terms of section 155(6A), a ward delimited within that municipal boundary may not extend across the provincial boundary concerned."
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "src": "Act 18 of 2002 (Eighth Amendment), s 1(a)",
+     "edits": [
+      [
+       "(1) A Municipal Council consists of—\n(a) members elected in accordance with subsections (2), (3), (4) and (5); or",
+       "(1) Subject to Schedule 6A, a Municipal Council consists of—\n(a) members elected in accordance with subsections (2) and (3); or"
+      ]
+     ]
+    },
+    {
+     "n": 12,
+     "src": "Constitution Twelfth Amendment Act of 2005, s 3",
+     "edits": [
+      [
+       "(b) Where a municipal boundary has been determined in terms of section 155(6A), a ward delimited within that municipal boundary may not extend across the provincial boundary concerned.",
+       "(b) ……"
+      ]
+     ]
+    },
+    {
+     "n": 15,
+     "src": "Constitution Fifteenth Amendment Act of 2008, s 3",
+     "edits": [
+      [
+       "(1) Subject to Schedule 6A, a Municipal Council consists of—",
+       "(1) A Municipal Council consists of—"
+      ]
+     ]
+    }
+   ]
+  },
+  "s175": {
+   "paths": [
+    "1"
+   ],
+   "steps": [
+    {
+     "n": 6,
+     "src": "Act 34 of 2001 (Sixth Amendment), s 14",
+     "edits": [
+      [
+       "acting with the concurrence of the President of the Constitutional Court and the Chief Justice.",
+       "acting with the concurrence of the Chief Justice."
+      ]
+     ]
+    },
+    {
+     "n": 17,
+     "src": "Constitution Seventeenth Amendment Act of 2012, s 9",
+     "edits": [
+      [
+       "(1) The President may appoint a woman or a man to be an acting judge of the Constitutional Court if there is a vacancy or if a judge is absent. The appointment must be made on the recommendation of the Cabinet member responsible for the administration of justice acting with the concurrence of the Chief Justice.",
+       "(1) The President may appoint a woman or a man to serve as an acting Deputy Chief Justice or judge of the Constitutional Court if there is a vacancy in any of those offices, or if the person holding such an office is absent. The appointment must be made on the recommendation of the Cabinet member responsible for the administration of justice acting with the concurrence of the Chief Justice, and an appointment as acting Deputy Chief Justice must be made from the ranks of the judges who had been appointed to the Constitutional Court in terms of section 174(4)."
+      ]
+     ]
+    }
+   ]
+  },
+  "s178": {
+   "paths": [
+    "1.k",
+    "7",
+    "8"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "src": "Act 65 of 1998 (Second Amendment), s 2",
+     "edits": [
+      [
+       "the Judge President of that division and the Premier, or an alternate designated by the Premier, of the province concerned.",
+       "the Judge President of that division and the Premier of the province concerned, or an alternate designated by each of them."
+      ],
+      [
+       "(6) The Judicial Service Commission may determine its own procedure, but decisions of the Commission must be supported by a majority of its members.",
+       "(6) The Judicial Service Commission may determine its own procedure, but decisions of the Commission must be supported by a majority of its members.\n(7) If the Chief Justice or the President of the Constitutional Court is temporarily unable to serve on the Commission, the Deputy Chief Justice or the Deputy President of the Constitutional Court, as the case may be, acts as his or her alternate on the Commission.\n(8) The President and the persons who appoint, nominate or designate the members of the Commission in terms of subsection (1)(c), (e), (f) and (g), may, in the same manner appoint, nominate or designate an alternate for each of those members, to serve on the Commission whenever the member concerned is temporarily unable to do so by reason of his or her incapacity or absence from the Republic or for any other sufficient reason."
+      ]
+     ]
+    },
+    {
+     "n": 6,
+     "src": "Act 34 of 2001 (Sixth Amendment), s 16(b) and (c); the words of (1)(k) as they then stood are quoted in the Seventeenth Amendment Act, s 10",
+     "edits": [
+      [
+       "(k) when considering matters specifically relating to a provincial or local division of the High Court, the Judge President of that division and",
+       "(k) when considering matters relating to a specific High Court, the Judge President of that Court and"
+      ],
+      [
+       "(7) If the Chief Justice or the President of the Constitutional Court is temporarily unable to serve on the Commission, the Deputy Chief Justice or the Deputy President of the Constitutional Court, as the case may be,",
+       "(7) If the Chief Justice or the President of the Supreme Court of Appeal is temporarily unable to serve on the Commission, the Deputy Chief Justice or the Deputy President of the Supreme Court of Appeal, as the case may be,"
+      ]
+     ]
+    },
+    {
+     "n": 17,
+     "src": "Constitution Seventeenth Amendment Act of 2012, s 10",
+     "edits": [
+      [
+       "relating to a specific High Court, the Judge President of that Court and",
+       "relating to a specific Division of the High Court of South Africa, the Judge President of that Division and"
+      ]
+     ]
+    }
+   ]
+  },
+  "s221": {
+   "paths": [
+    "1",
+    "1A"
+   ],
+   "steps": [
+    {
+     "n": 5,
+     "src": "Act 2 of 1999 (Fifth Amendment), s 2 (Government Gazette 19861)",
+     "edits": [
+      [
+       "(a) a chairperson and a deputy chairperson who are full-time members;",
+       "(a) A chairperson and a deputy chairperson;"
+      ]
+     ]
+    },
+    {
+     "n": 7,
+     "src": "Act 61 of 2001 (Seventh Amendment), s 7(a) and (b)",
+     "edits": [
+      [
+       "as head of the national executive -\n",
+       "as head of the national executive:\n"
+      ],
+      [
+       "(b) nine persons, each of whom is nominated by the Executive Council of a province, with each province nominating only one person;\n(c) two persons nominated by organised local government in terms of section 163; and\n(d) nine other persons.",
+       "(b) three persons selected, after consulting the Premiers, from a list compiled in accordance with a process prescribed by national legislation;\n(c) two persons selected, after consulting organised local government, from a list compiled in accordance with a process prescribed by national legislation; and\n(d) two other persons."
+      ],
+      [
+       "(d) two other persons.\n",
+       "(d) two other persons.\n(1A) National legislation referred to in subsection (1) must provide for the participation of—\n(a) the Premiers in the compilation of a list envisaged in subsection (1) (b); and\n(b) organised local government in the compilation of a list envisaged in subsection (1)(c).\n"
+      ]
+     ]
+    }
+   ]
+  },
+  "s103": {
+   "paths": [
+    "*"
+   ],
+   "steps": [
+    {
+     "n": 11,
+     "src": "Act 3 of 2003 (Eleventh Amendment), s 3",
+     "edits": [
+      [
+       "(g) Northern Province\n",
+       "(g) Limpopo\n"
+      ]
+     ]
+    },
+    {
+     "n": 12,
+     "src": "Constitution Twelfth Amendment Act of 2005, s 1 (substitutes the whole section)",
+     "to_today": true
+    }
+   ]
+  },
+  "sch2": {
+   "paths": [
+    "*"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "src": "Act 35 of 1997 (First Amendment), s 2",
+     "edits": [
+      [
+       "1. The President or Acting President, before the President of the Constitutional Court, must swear/affirm as follows:",
+       "1. The President or Acting President, before the President of the Constitutional Court, or another judge designated by the President of the Constitutional Court, must swear/affirm as follows:"
+      ]
+     ]
+    },
+    {
+     "n": 6,
+     "src": "Act 34 of 2001 (Sixth Amendment), s 18 (substitutes the whole Schedule)",
+     "to_today": true
+    }
+   ]
+  },
+  "sch3": {
+   "paths": [
+    "item3#2",
+    "item4#2"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "src": "Act 3 of 1999 (Fourth Amendment), s 2 (Government Gazette 19862)",
+     "edits": [
+      [
+       "any undistributed delegates in the delegation must be allocated to the party or parties in the sequence of the highest surplus.",
+       "any undistributed delegates in the delegation must be allocated to the party or parties in the sequence of the highest surplus.\n3. If the competing surpluses envisaged in item 2 are equal, the undistributed delegates in the delegation must be allocated to the party or parties with the same surplus in sequence of votes recorded, starting with the party which recorded the highest number of votes during the last election for the provincial legislature concerned."
+      ]
+     ]
+    },
+    {
+     "n": 9,
+     "src": "Act 21 of 2002 (Ninth Amendment), s 3; the words as they then stood are quoted in the Fourteenth Amendment Act, s 5(a)",
+     "edits": [
+      [
+       "3. If the competing surpluses envisaged in item 2 are equal, the undistributed delegates in the delegation must be allocated to the party or parties with the same surplus in sequence of votes recorded, starting with the party which recorded the highest number of votes during the last election for the provincial legislature concerned.",
+       "3. If the competing surpluses envisaged in item 2 are equal, the undistributed delegates in the delegation must be allocated to the party or parties, including any merged party as contemplated in section 61(2)(b), with the same surplus in sequence of votes recorded, starting with the party or merged party which recorded the highest number of votes, including combined votes in the case of a merged party, during the last election for the provincial legislature concerned, but if any of the parties with the same surplus— (a) came into existence on account of changes of party membership or subdivision of parties within that legislature as contemplated in section 61(2)(b); and (b) did not participate in the last election for the provincial legislature concerned, the legislature must allocate the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy."
+      ]
+     ]
+    },
+    {
+     "n": 14,
+     "src": "Constitution Fourteenth Amendment Act of 2008, s 5",
+     "to_today": true
+    }
+   ]
+  }
+ },
+ "slips": {
+  "s47": [
+   {
+    "note": "The Tenth Amendment took the word “or” out of s 47(3)(a) when it added paragraph (c), and the Fifteenth Amendment quotes (a) without it. The 2026 print still has it.",
+    "edits": [
+     [
+      "(a) ceases to be eligible;\n(b) is absent from the Assembly",
+      "(a) ceases to be eligible; or\n(b) is absent from the Assembly"
+     ]
+    ]
+   }
+  ],
+  "s62": [
+   {
+    "note": "The 2026 print ends s 62(3)(a) with two full stops.",
+    "edits": [
+     [
+      "after its next election.\n(b) ……",
+      "after its next election..\n(b) ……"
+     ]
+    ]
+   }
+  ],
+  "s76": [
+   {
+    "note": "The 2026 print leaves the words “the Council” out of s 76(1)(f): “and if passes the Bill”. No Act changed s 76(1)(f).",
+    "edits": [
+     [
+      "referred to the Council, and if the Council passes the Bill",
+      "referred to the Council, and if passes the Bill"
+     ]
+    ]
+   }
+  ],
+  "s105": [
+   {
+    "note": "The 2026 print reads “A a provincial legislature” in s 105(1).",
+    "edits": [
+     [
+      "(1) A provincial legislature consists of",
+      "(1) A a provincial legislature consists of"
+     ]
+    ]
+   }
+  ],
+  "s175": [
+   {
+    "note": "The 2026 print has a stray space before a comma in s 175(1).",
+    "edits": [
+     [
+      "any of those offices, or if",
+      "any of those offices , or if"
+     ]
+    ]
+   }
+  ],
+  "sch3": [
+   {
+    "note": "Part B item 4, added by the Fourteenth Amendment, allocates delegates “to the party or parties with the same surplus”. The 2026 print has “to the party with the same surplus”.",
+    "edits": [
+     [
+      "the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy.",
+      "the undistributed delegates in the delegation to the party with the same surplus in a manner which is consistent with democracy."
+     ]
+    ]
+   }
+  ]
+ }
+}

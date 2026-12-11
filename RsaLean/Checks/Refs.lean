@@ -234,6 +234,6 @@ theorem all_refs_resolve : constitution.allOk = true := by decide +kernel
 
 /-! ## References that do not resolve (findings) -/
 /-- sch6 item item21 cites "Section 199(3)(a)", but s199 has no (3)(a). -/
-theorem dangling_1 : constitution.resolves ⟨key!"item21", key!"s199", key!"3.a", 21594, law!"Section 199(3)(a)"⟩ = false := by decide +kernel
+theorem dangling_1 : constitution.resolves ⟨key!"item21", key!"s199", key!"3.a", 22027, law!"Section 199(3)(a)"⟩ = false := by decide +kernel
 
 end RsaLean

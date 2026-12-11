@@ -32,7 +32,7 @@ def s183 : Provision where
   paths := []
   refs := []
   repealed := false
-  text := law!"The Public Protector is appointed for a non-renewable period of seven years. South African Human Rights Commission"
+  text := law!"The Public Protector is appointed for a non-renewable period of seven years."
 
 /-- Section 184. Functions of South African Human Rights Commission -/
 def s184 : Provision where
@@ -112,7 +112,7 @@ def s191 : Provision where
   paths := []
   refs := []
   repealed := false
-  text := law!"The Electoral Commission must be composed of at least three persons. The number of members and their terms of office must be prescribed by national legislation. Independent Authority to Regulate Broadcasting"
+  text := law!"The Electoral Commission must be composed of at least three persons. The number of members and their terms of office must be prescribed by national legislation."
 
 /-- Section 192. Broadcasting Authority -/
 def s192 : Provision where

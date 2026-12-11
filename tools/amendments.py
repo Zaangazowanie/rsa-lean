@@ -13,7 +13,7 @@ TXT = ROOT / "sources/text"
 
 ACTS = [  # n, file, Act no, year, short title as cited since the Citation of Constitutional Laws Act 5 of 2005
     (1, "1997-035", 35, 1997), (2, "1998-065", 65, 1998), (3, "1998-087", 87, 1998),
-    (4, "const4th-1999", 3, 1999), (5, "const5th-1999", 2, 1999), (6, "const6th-2001gg", 34, 2001),
+    (4, "a3-99", 3, 1999), (5, "a2-99", 2, 1999), (6, "const6th-2001gg", 34, 2001),
     (7, "const7th-2001gg", 61, 2001), (8, "const8th-2002gg", 18, 2002), (9, "const9th-2002gg", 21, 2002),
     (10, "const10th-2003gg", 2, 2003), (11, "const11th-2003gg", 3, 2003), (12, "const12th-2005gg", None, 2005),
     (13, "const13th-2007gg", 23, 2007), (14, "const14th_2008gg", None, 2008), (15, "const15th_2008gg", None, 2008),
@@ -22,6 +22,10 @@ ACTS = [  # n, file, Act no, year, short title as cited since the Citation of Co
 ]
 ORD = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh",
        "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth"]
+
+# s 4 of Act 65 of 1998: "the substitution for the expression 'Human Rights Commission', wherever it occurs, of the
+# expression 'South African Human Rights Commission'". The 2026 print records this once, in a note at the front.
+GLOBAL = [("Human Rights Commission", "South African Human Rights Commission", 2, 4)]
 
 HEAD = re.compile(r"^\s*(Amendment|Substitution|Insertion|Repeal|Addition|Deletion|Renumbering)\s+of\s+"
                   r"(sections?|Schedules?|items?|Part|heading|Chapter)\s*([0-9]+[A-Z]?(?:\s*(?:,|and)\s*[0-9]+[A-Z]?)*)"
@@ -52,6 +56,12 @@ def main():
                 changes.append({"target": tgt, "op": "Amendment", "heading": norm_ws(l), "actSection": k,
                                 "summaryOnly": True})
                 continue
+            mp = re.match(r"^\s*(Amendment|Substitution|Insertion)\s+of\s+Part\s+[A-Z]\s+of\s+Schedule\s+(\d+[AB]?)\s+to\s+Act\s+108", l)
+            if mp:   # "Amendment of Part B of Schedule 3 to Act 108 of 1996"
+                k += 1
+                changes.append({"target": "sch" + mp.group(2), "op": mp.group(1).capitalize(), "heading": norm_ws(l),
+                                "actSection": k})
+                continue
             if not m:
                 continue
             rest = m.group(4)
@@ -72,6 +82,14 @@ def main():
                     sch = re.search(r"Schedule\s*(\d+[AB]?)", rest)
                     tgt = f"sch{sch.group(1)}" if sch else tgt
                 changes.append({"target": tgt, "op": kind, "heading": norm_ws(l), "actSection": k})
+        # an expression substituted "wherever it occurs": a change to every provision that uses it
+        for old_e, new_e, act_n, sec in GLOBAL:
+            if act_n == n:
+                k += 1
+                for p in json.loads((ROOT / "data/provisions.json").read_text()):
+                    if any(new_e in x["text"] for x in p["paras"]):
+                        changes.append({"target": p["id"], "op": "Amendment", "actSection": sec, "global": True,
+                                        "heading": f"Substitution of expression “{old_e}”, wherever it occurs"})
         assent = re.search(r"[Aa]ssented\s+to\s+(\d{1,2}\s+\w+\s+\d{4})", t, re.I)
         c = com.get(n, {})
         out.append({

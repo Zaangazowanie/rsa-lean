@@ -36,7 +36,7 @@ def s105 : Provision where
   paths := [key!"1", key!"1.a", key!"1.b", key!"1.c", key!"1.d", key!"2"]
   refs := []
   repealed := false
-  text := law!"(1) A a provincial legislature consists of women and men elected as members in terms of an electoral system that—\n(a) is prescribed by national legislation;\n(b) is based on that province’s segment of the national common voters roll;\n(c) provides for a minimum voting age of 18 years; and\n(d) results, in general, in proportional representation.\n(2) A provincial legislature consists of between 30 and 80 members. The number of members, which may differ among the provinces, must be determined in terms of a formula prescribed by national legislation."
+  text := law!"(1) A provincial legislature consists of women and men elected as members in terms of an electoral system that—\n(a) is prescribed by national legislation;\n(b) is based on that province’s segment of the national common voters roll;\n(c) provides for a minimum voting age of 18 years; and\n(d) results, in general, in proportional representation.\n(2) A provincial legislature consists of between 30 and 80 members. The number of members, which may differ among the provinces, must be determined in terms of a formula prescribed by national legislation."
 
 /-- Section 106. Membership -/
 def s106 : Provision where

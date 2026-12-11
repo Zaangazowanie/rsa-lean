@@ -82,6 +82,41 @@
     "op": "Amendment",
     "heading": "Amendment of item 26 of Schedule 6 to Act 108 of 1996 25",
     "actSection": 4
+   },
+   {
+    "target": "s181",
+    "op": "Amendment",
+    "actSection": 4,
+    "global": true,
+    "heading": "Substitution of expression “Human Rights Commission”, wherever it occurs"
+   },
+   {
+    "target": "s184",
+    "op": "Amendment",
+    "actSection": 4,
+    "global": true,
+    "heading": "Substitution of expression “Human Rights Commission”, wherever it occurs"
+   },
+   {
+    "target": "s185",
+    "op": "Amendment",
+    "actSection": 4,
+    "global": true,
+    "heading": "Substitution of expression “Human Rights Commission”, wherever it occurs"
+   },
+   {
+    "target": "s193",
+    "op": "Amendment",
+    "actSection": 4,
+    "global": true,
+    "heading": "Substitution of expression “Human Rights Commission”, wherever it occurs"
+   },
+   {
+    "target": "sch6",
+    "op": "Amendment",
+    "actSection": 4,
+    "global": true,
+    "heading": "Substitution of expression “Human Rights Commission”, wherever it occurs"
    }
   ]
  },
@@ -121,7 +156,7 @@
   "title": "Constitution Fourth Amendment Act, 1999",
   "act": "Act 3 of 1999",
   "year": 1999,
-  "source": "sources/text/const4th-1999.txt",
+  "source": "sources/text/a3-99.txt",
   "assent": "1999-03-17",
   "commencement": [
    {
@@ -142,16 +177,14 @@
    {
     "target": "s108",
     "op": "Amendment",
-    "heading": "1 Amends section 108 of the Constitution of the Republic of South Africa, Act 108 of 1996 by",
-    "actSection": 1,
-    "summaryOnly": true
+    "heading": "Amendment of section 108 of Act 108 of 1996",
+    "actSection": 1
    },
    {
     "target": "sch3",
     "op": "Amendment",
-    "heading": "2 Amends Schedule 3, Part B of the Constitution of the Republic of South Africa, Act 108 of 1996 by",
-    "actSection": 2,
-    "summaryOnly": true
+    "heading": "Amendment of Part B of Schedule 3 to Act 108 of 1996",
+    "actSection": 2
    }
   ]
  },
@@ -160,7 +193,7 @@
   "title": "Constitution Fifth Amendment Act, 1999",
   "act": "Act 2 of 1999",
   "year": 1999,
-  "source": "sources/text/const5th-1999.txt",
+  "source": "sources/text/a2-99.txt",
   "assent": "1999-03-17",
   "commencement": [
    {
@@ -181,16 +214,14 @@
    {
     "target": "s49",
     "op": "Amendment",
-    "heading": "1 Amends section 49 of the Constitution of the Republic of South Africa Act, 108 of",
-    "actSection": 1,
-    "summaryOnly": true
+    "heading": "Amendment of section 49 of Act 108 of 1996",
+    "actSection": 1
    },
    {
     "target": "s221",
     "op": "Amendment",
-    "heading": "2 Amends section 221 (1) of the Constitution of the Republic of South Africa, Act 108",
-    "actSection": 2,
-    "summaryOnly": true
+    "heading": "Amendment of section 221 of Act 108 of 1996",
+    "actSection": 2
    }
   ]
  },

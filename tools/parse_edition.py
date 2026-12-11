@@ -37,7 +37,7 @@ def norm(s):
     # ("Constitu- tion")
     def join(m):
         a, b = m.group(1), m.group(2)
-        if b[:1].isupper() or a.lower().split()[-1] in ("co", "non", "waste", "self", "re", "pre", "sub", "ex"):
+        if b[:1].isupper() or a.lower().split()[-1] in ("co", "non", "waste", "self", "re", "pre", "sub", "ex", "well", "by"):
             return f"{a}-{b}"
         return a + b
     return re.sub(r"(\w+)- (\w+)", join, s)
@@ -75,6 +75,11 @@ def main():
         if not l.strip() or PAGENO.match(l) or RUNNING.match(l):
             if not l.strip() and cur is not None:
                 cur["raw"].append("")
+            # a running head that wraps: "Schedule 4: Functional Areas of Concurrent National and" /
+            # "Provincial Legislative Competence", both centred
+            if l.strip() and RUNNING.match(l) and ":" in l and i < len(body) and body[i].strip() \
+                    and len(body[i]) - len(body[i].lstrip()) >= 15 and not re.match(r"^\s*(SCHEDULE|CHAPTER)\b", body[i]):
+                i += 1
             continue
         m = CHAPTER.match(l)
         if m and l.strip().startswith("CHAPTER") and len(l) - len(l.lstrip()) > 10:
@@ -154,8 +159,11 @@ def main():
                 # a centred part heading just before (e.g. "General Financial Matters")
                 while raw and not raw[-1].strip():
                     raw.pop()
-                if raw and len(raw[-1]) - len(raw[-1].lstrip()) >= 20 and len(raw[-1].split()) <= 7 \
-                        and not re.search(r"[.;:,—]$", raw[-1].strip()):
+                def titled(x):
+                    ws = x.split()
+                    return all(w[:1].isupper() for w in ws if len(w) > 3) and x[:1].isupper()
+                if raw and len(raw[-1]) - len(raw[-1].lstrip()) >= 12 and len(raw[-1].split()) <= 8 \
+                        and not re.search(r"[.;:,—]$", raw[-1].strip()) and titled(raw[-1].strip()):
                     part = norm(raw.pop())
                 raw.extend(markers)
                 new("section", num, heading)
@@ -188,7 +196,7 @@ def main():
                 continue
             mn = re.fullmatch(r"\x00NOTE(\d+)", s)
             if mn:
-                p.setdefault("noteAt", {})[mn.group(1)] = buf["path"] if buf else ""
+                p.setdefault("noteAt", {})[mn.group(1)] = (buf["path"] if buf else "", len(paras) - 1)
                 continue
             ma = re.fullmatch(r"ANNEXURE ([A-Z])", s)
             if ma and p["kind"] == "schedule":
@@ -209,6 +217,10 @@ def main():
                     and p["kind"] == "section":
                 buf["text"] += " " + "".join(f"({x})" for x in labs) + s
                 continue
+            if labs and p["kind"] != "section":
+                # Schedules keep their labels in the running text: "20. (1) ... (2) ..."
+                s = "".join(f"({x})" for x in labs) + " " + s
+                labs = []
             if labs and p["kind"] == "section":
                 for lab in labs:
                     if re.match(r"^\d", lab):
@@ -235,7 +247,9 @@ def main():
             x["text"] = norm(x["text"])
         p["paras"] = paras
         at = p.pop("noteAt", {})
-        p["notes"] = [{"text": n, "after": at.get(str(k), "")} for k, n in enumerate(p["notes"])]
+        p["notes"] = [{"text": n, "after": at.get(str(k), ("", -1))[0],
+                       **({"at": at[str(k)][1]} if str(k) in at and at[str(k)][1] >= 0 else {})}
+                      for k, n in enumerate(p["notes"])]
         p["repealed"] = bool(paras) and all(re.fullmatch(r"\.{3,}|…+|\.\s?\.\s?\.+", x["text"]) for x in paras) \
             or (not paras and p["kind"] == "section") or bool(p.pop("repealedSchedule", False))
         del p["raw"]

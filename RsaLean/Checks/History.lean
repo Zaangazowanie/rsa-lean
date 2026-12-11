@@ -94,6 +94,6 @@ theorem untouched_reads_today (p : Provision) (h : untouched amendments p.key = 
 def untouchedSections : List Provision :=
   constitution.provisions.filter (fun p => p.kind == .section && untouched amendments p.key)
 
-theorem untouched_count : untouchedSections.length = 193 := by decide +kernel
+theorem untouched_count : untouchedSections.length = 189 := by decide +kernel
 
 end RsaLean

@@ -44,31 +44,44 @@ def words(s):
 
 def parse_note(text, after):
     """'[Sub-s. (3) substituted by s. 2 of the Constitution Tenth Amendment Act of 2003 and by ...]'
-    -> (path or '' for the whole provision or None if not a text change, [(op, n), ...])"""
+    -> (paths: list of paths, '' for the whole provision, or None if not a text change; [(op, n), ...])"""
     t = re.sub(r"\s+", " ", text.strip("[]. "))
-    m = re.match(r"^(S\.|Sub-s\.?|Para\.|Subpara\.|Item|Sub-item|Schedule \w+|Heading|Words?)\s*((?:\(\w+\))*)", t)
+    m = re.match(r"^(S\.|Sub-s\.?|Sub-ss\.?|Paras?\.?|Pars?\.?|Subparas?\.?|Sub ?items?|Items?|Schedule \w+|Heading|Words?|"
+                 r"Demarcation|Reference)\s*((?:\(\w+\)|\s*(?:and|,)\s*)*)", t)
     if not m:
         return None, []
     kind, labs = m.group(1), re.findall(r"\(([^)]+)\)", m.group(2))
-    if kind.startswith("S.") or kind.startswith("Schedule"):
-        path = ""
-    elif kind.startswith("Sub-s"):
-        path = ".".join(labs)
-    elif kind.startswith("Para"):
-        sub = after.split(".")[0] if after and re.match(r"^\d", after) else ""
-        path = ".".join(([sub] if sub else []) + labs)
-    elif kind.startswith("Heading"):
+    if kind.startswith("Heading"):
         return None, []
+    sub = after.split(".")[0] if after and re.match(r"^\d", after) else ""
+    item = re.match(r"^(.*item\d+[A-Z]?)", after or "")
+    if kind.startswith("S.") or kind.startswith("Schedule") or kind in ("Demarcation", "Reference"):
+        paths = [""]
+    elif item:
+        # in a Schedule the print lays out each item as one paragraph
+        paths = [item.group(1)]
+    elif kind.startswith("Sub-s"):
+        # "Sub-s (c) and (e)" in a section without subsections names paragraphs
+        paths = labs or [""]
+    elif kind.startswith("Par") or kind.startswith("Subpar"):
+        paths = [".".join(([sub] if sub else []) + [l]) for l in labs] or [""]
+        if kind.startswith("Subpar") and after and labs:
+            stem = ".".join(after.split(".")[:-1]) if len(after.split(".")) > 2 else after
+            paths = [stem + "." + l for l in labs]
     else:
-        path = ""
+        paths = [""]
     events, op = [], None
-    for seg in re.finditer(r"(?:(amended|substituted|inserted|added|deleted|repealed|renumbered|omitted)\s+)?by s\.\s*[\w()]+\s+"
+    for seg in re.finditer(r"(?:(amended|substituted|inserted|added|deleted|repealed|renumbered|omitted)\s+)?by s\.\s*[\w()]+(?:\s*\(\w+\))*\s+"
                            r"(?:of\s+)?(?:the\s+)?Constitution\s+(\w+)\s+Amendment\s+Act", t):
         op = seg.group(1) or op
         n = ORD.get(seg.group(2))
         if n and op:
             events.append((OPS[op], n))
-    return path, events
+    if not events:
+        mm = re.search(r"(amended|substituted|inserted|added|deleted|repealed|omitted)\s+by the Constitution\s+(\w+)\s+Amendment", t)
+        if mm and ORD.get(mm.group(2)):
+            events.append((OPS[mm.group(1)], ORD[mm.group(2)]))
+    return paths, events
 
 def quoted_after(fname, anchor):
     """Words of the text an Act inserts: the quotation that follows `anchor`."""
@@ -85,6 +98,21 @@ def quoted_after(fname, anchor):
     # count only real words: scan noise such as ".. r..:." is not text
     return len([w for w in re.findall(r"\S+", block) if re.search(r"[A-Za-z]{2}|^\(\w+\)$", w)])
 
+def block(paras, path, at):
+    """The paragraphs a note covers: those on `path` (and below it). When a path occurs twice (Schedule 3 numbers
+    its items afresh in Part B), take the run that ends at the paragraph the note follows."""
+    hits = [i for i, q in enumerate(paras) if path == "" or q["path"] == path or q["path"].startswith(path + ".")]
+    if path == "" or at is None or len([i for i in hits if paras[i]["path"] == path]) < 2:
+        return [paras[i] for i in hits]
+    run, out = [], []
+    for i in hits:
+        if run and i != run[-1] + 1:
+            out.append(run); run = []
+        run.append(i)
+    out.append(run)
+    best = min(out, key=lambda r: (0 if r[0] <= at <= r[-1] + 1 else 1, abs(r[-1] - at)))
+    return [paras[i] for i in best]
+
 def build():
     out_provs = []
     known = {}  # (pid, n) -> covered by a note
@@ -96,43 +124,46 @@ def build():
         def is_del(note):
             return bool(re.search(r"\b(omitted|deleted|repealed)\b", note["text"])) and not note["text"].startswith("[S")
         for note in sorted(p["notes"], key=is_del):
-            path, events = parse_note(note["text"], note.get("after", ""))
-            if path is None or not events:
+            paths, events = parse_note(note["text"], note.get("after", ""))
+            if paths is None or not events:
                 continue
             for op, n in events:
                 known[(p["id"], n)] = True
-            last = [ev for ev in events if ev[0] not in ("deleted", "repealed")]
-            dels = [ev for ev in events if ev[0] in ("deleted", "repealed")]
-            if dels and path:
-                # a subsection or paragraph that was taken out; the print keeps a "......" placeholder
-                for q in paras:
-                    if q["path"] == path:
-                        hist = q["runs"][0].get("history", []) + [{"op": o, "n": k} for o, k in events]
-                        dn = dels[-1][1]
-                        before = [h for h in hist if h["op"] not in ("deleted", "repealed") and h["n"] < dn]
-                        prior = before[-1]["n"] if before else 0
-                        ins = [h for h in hist if h["op"] in ("inserted", "added")]
-                        q["runs"] = [{"w": max(1, q["runs"][0]["w"]), "by": prior, "exact": True,
-                                      "from": DATE[ins[0]["n"]] if ins else None, "to": DATE[dn],
-                                      "history": [h for h in hist if h["n"] < dn or h["op"] in ("deleted", "repealed")]}]
-                        q["gone"] = f"taken out by the {ORDS[dels[-1][1]]} Amendment"
-                continue
-            if not last:
-                continue
-            op, n = last[-1]
-            if path == "" and op == "amended":
-                # "S. 47 amended by ...": somewhere in the provision, words not identified; mark the provision, not
-                # every paragraph in it
-                p.setdefault("_touched", []).append({"n": n, "op": "amended"})
-                continue
-            targets = [q for q in paras if path == "" or q["path"] == path or q["path"].startswith(path + ".")]
-            for q in targets:
-                exact = op in ("substituted", "inserted", "added")
-                frm = DATE[n] if op in ("inserted", "added") and n == events[0][1] else None
-                if op in ("inserted", "added"):
-                    frm = DATE[events[0][1]]
-                q["runs"] = [{"w": sum(r["w"] for r in q["runs"]), "by": n, "exact": exact, "from": frm,
-                              "history": [{"op": o, "n": k} for o, k in events]}]
+            for path in paths:
+                last = [ev for ev in events if ev[0] not in ("deleted", "repealed")]
+                dels = [ev for ev in events if ev[0] in ("deleted", "repealed")]
+                if dels and path:
+                    # a subsection or paragraph that was taken out; the print keeps a "......" placeholder
+                    for q in block(paras, path, note.get("at")):
+                        if q["path"] == path:
+                            hist = q["runs"][0].get("history", []) + [{"op": o, "n": k} for o, k in events]
+                            dn = dels[-1][1]
+                            before = [h for h in hist if h["op"] not in ("deleted", "repealed") and h["n"] < dn]
+                            prior = before[-1]["n"] if before else 0
+                            ins = [h for h in hist if h["op"] in ("inserted", "added")]
+                            q["runs"] = [{"w": max(1, q["runs"][0]["w"]), "by": prior, "exact": True,
+                                          "from": DATE[ins[0]["n"]] if ins else None, "to": DATE[dn],
+                                          "history": [h for h in hist if h["n"] < dn or h["op"] in ("deleted", "repealed")]}]
+                            q["gone"] = f"taken out by the {ORDS[dels[-1][1]]} Amendment"
+                    continue
+                if not last:
+                    continue
+                op, n = last[-1]
+                if path == "" and op == "amended":
+                    # "S. 47 amended by ...": somewhere in the provision, words not identified; mark the provision, not
+                    # every paragraph in it
+                    for _, k in events:
+                        if not any(x["n"] == k for x in p.get("_touched", [])):
+                            p.setdefault("_touched", []).append({"n": k, "op": "amended"})
+                    continue
+                targets = block(paras, path, note.get("at"))
+                for q in targets:
+                    exact = op in ("substituted", "inserted", "added")
+                    frm = DATE[n] if op in ("inserted", "added") and n == events[0][1] else None
+                    if op in ("inserted", "added"):
+                        frm = DATE[events[0][1]]
+                    q["runs"] = [{"w": sum(r["w"] for r in q["runs"]), "by": n, "exact": exact, "from": frm,
+                                  "history": [{"op": o, "n": k} for o, k in events]}]
         out_provs.append({"id": p["id"], "kind": p["kind"], "num": p["num"], "heading": p["heading"],
                           "chapter": p["chapter"], "chapterTitle": p["chapterTitle"], "repealed": p["repealed"],
                           "paras": paras, **({"touched": p.pop("_touched")} if p.get("_touched") else {})})

@@ -25,6 +25,11 @@ def amendment2 : Amendment where
   changes := [{ target := key!"s159", op := .amend, actSection := 1 },
     { target := key!"s178", op := .amend, actSection := 2 },
     { target := key!"s196", op := .amend, actSection := 3 },
+    { target := key!"sch6", op := .amend, actSection := 4 },
+    { target := key!"s181", op := .amend, actSection := 4 },
+    { target := key!"s184", op := .amend, actSection := 4 },
+    { target := key!"s185", op := .amend, actSection := 4 },
+    { target := key!"s193", op := .amend, actSection := 4 },
     { target := key!"sch6", op := .amend, actSection := 4 }]
 
 /-- Constitution Third Amendment Act, 1998 (Act 87 of 1998). -/

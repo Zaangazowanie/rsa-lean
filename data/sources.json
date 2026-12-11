@@ -9,10 +9,17 @@
    "retrieved": "2026-12-11"
   },
   {
-   "what": "Constitution of the Republic of South Africa Act 108 of 1996 (Statutes of the RSA print, scanned)",
+   "what": "The Constitution as it took effect, from the Government's own website (www.gov.za/constitution/1996/96cons*.htm), as archived by the Internet Archive between October 1999 and August 2000. It carries none of the amendments: Schedule 6 item 22 has no subitem (2), which the First Amendment added with effect from 4 February 1997.",
+   "url": "http://web.archive.org/web/19991013161422/http://www.gov.za:80/constitution/1996/96cons.htm",
+   "file": "sources/raw-1996/",
+   "role": "1996 text (base of the version history)",
+   "retrieved": "2026-12-11"
+  },
+  {
+   "what": "Constitution of the Republic of South Africa Act 108 of 1996, Statutes of the RSA print (scanned), consolidated to Act 3 of 2003",
    "url": "https://www.gov.za/sites/default/files/images/a108-96.pdf",
    "file": "sources/text/a108-96.txt",
-   "role": "1996 text (OCR; not yet used for replay)",
+   "role": "cross-check of s 155(6A) and of print spellings (OCR)",
    "retrieved": "2026-12-11"
   },
   {
@@ -49,16 +56,16 @@
    "retrieved": "2026-12-11"
   },
   {
-   "what": "Amendment Act 4 as gazetted (DoJ copy)",
-   "url": "https://www.justice.gov.za/legislation/acts/const4th-1999.pdf",
-   "file": "sources/text/const4th-1999.txt",
+   "what": "Amendment Act 4 as gazetted: Act 3 of 1999 (Fourth Amendment), Government Gazette 19862, 19 March 1999",
+   "url": "https://www.gov.za/sites/default/files/a3-99.pdf",
+   "file": "sources/text/a3-99.txt",
    "role": "amendment",
    "retrieved": "2026-12-11"
   },
   {
-   "what": "Amendment Act 5 as gazetted (DoJ copy)",
-   "url": "https://www.justice.gov.za/legislation/acts/const5th-1999.pdf",
-   "file": "sources/text/const5th-1999.txt",
+   "what": "Amendment Act 5 as gazetted: Act 2 of 1999 (Fifth Amendment), Government Gazette 19861, 19 March 1999",
+   "url": "https://www.gov.za/sites/default/files/a2-99.pdf",
+   "file": "sources/text/a2-99.txt",
    "role": "amendment",
    "retrieved": "2026-12-11"
   },

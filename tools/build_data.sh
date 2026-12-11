@@ -5,5 +5,7 @@ cd "$(dirname "$0")/.."
 python3 tools/parse_edition.py
 python3 tools/refs.py
 python3 tools/amendments.py
-python3 tools/gen_lean.py
 python3 tools/threads.py
+python3 tools/base1996.py
+python3 tools/rebuild.py
+python3 tools/gen_lean.py
