@@ -1,0 +1,16 @@
+{
+ "files": 29,
+ "lines": 4097,
+ "theorems": 212,
+ "sorry": 0,
+ "native_decide": 0,
+ "sections": 244,
+ "schedules": 10,
+ "references": 315,
+ "danglingReferences": 1,
+ "externalReferences": 67,
+ "amendments": 18,
+ "untouchedSections": 193,
+ "commit": "137b937",
+ "built": "2026-12-11T03:56Z"
+}

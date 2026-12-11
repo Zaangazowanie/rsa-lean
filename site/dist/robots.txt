@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rsalean.michaelponcana.com/sitemap.xml

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 25. Property · RSA Lean</title>
+<meta name="description" content="Section 25, Property: the Constitution of South Africa, formalised in Lean.">
+<link rel="canonical" href="https://rsalean.michaelponcana.com/s/25/">
+<meta property="og:title" content="Section 25. Property · RSA Lean">
+<meta property="og:description" content="Section 25, Property: the Constitution of South Africa, formalised in Lean.">
+<meta property="og:url" content="https://rsalean.michaelponcana.com/s/25/">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
+<script defer src="/site.js?v=4"></script>
+</head>
+<body>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="/"><span class="mark">RSA</span><span class="lean">Lean</span></a>
+  <nav>
+    <a href="/constitution/">Constitution</a>
+    <a href="/amendments/">Amendments</a>
+    <a href="/checks/">Checks</a>
+    <a href="/findings/">Findings</a>
+    <a href="/verify/">Verify</a>
+  </nav>
+  <form class="search" action="/search/" role="search">
+    <input name="q" type="search" placeholder="Search the Constitution" aria-label="Search the Constitution" autocomplete="off">
+  </form>
+</header>
+<main class="">
+
+<nav class="crumbs"><a href="/chapter/2/">Chapter 2 · Bill of Rights</a></nav>
+<article class="prov" data-asat='{&quot;id&quot;: &quot;s25&quot;, &quot;commenced&quot;: &quot;1997-02-04&quot;, &quot;history&quot;: []}'>
+  <header class="prov-head">
+    <p class="kicker">Section 25</p>
+    <h1>Property</h1>
+    <p class="status">Never amended: these are its words on every day since 4 February 1997.</p>
+    <div class="asat" hidden>
+      <label>Show as at <input type="date" min="1997-02-04" max="2030-12-31"></label>
+      <output></output>
+    </div>
+  </header>
+  <div class="text version" data-version="current">
+<p class="d0" id="p-1"><span class="lab">(1)</span> No one may be deprived of property except in terms of law of general application, and no law may permit arbitrary deprivation of property.</p>
+<p class="d0" id="p-2"><span class="lab">(2)</span> Property may be expropriated only in terms of law of general application—</p>
+<p class="d1" id="p-2-a"><span class="lab">(a)</span> for a public purpose or in the public interest; and</p>
+<p class="d1" id="p-2-b"><span class="lab">(b)</span> subject to compensation, the amount of which and the time and manner of payment of which have either been agreed to by those affected or decided or approved by a court.</p>
+<p class="d0" id="p-3"><span class="lab">(3)</span> The amount of the compensation and the time and manner of payment must be just and equitable, reflecting an equitable balance between the public interest and the interests of those affected, having regard to all relevant circumstances, including—</p>
+<p class="d1" id="p-3-a"><span class="lab">(a)</span> the current use of the property;</p>
+<p class="d1" id="p-3-b"><span class="lab">(b)</span> the history of the acquisition and use of the property;</p>
+<p class="d1" id="p-3-c"><span class="lab">(c)</span> the market value of the property;</p>
+<p class="d1" id="p-3-d"><span class="lab">(d)</span> the extent of direct state investment and subsidy in the acquisition and beneficial capital improvement of the property; and</p>
+<p class="d1" id="p-3-e"><span class="lab">(e)</span> the purpose of the expropriation.</p>
+<p class="d0" id="p-4"><span class="lab">(4)</span> For the purposes of this section—</p>
+<p class="d1" id="p-4-a"><span class="lab">(a)</span> the public interest includes the nation’s commitment to land reform, and to reforms to bring about equitable access to all South Africa’s natural resources; and</p>
+<p class="d1" id="p-4-b"><span class="lab">(b)</span> property is not limited to land.</p>
+<p class="d0" id="p-5"><span class="lab">(5)</span> The state must take reasonable legislative and other measures, within its available resources, to foster conditions which enable citizens to gain access to land on an equitable basis.</p>
+<p class="d0" id="p-6"><span class="lab">(6)</span> A person or community whose tenure of land is legally insecure as a result of past racially discriminatory laws or practices is entitled, to the extent provided by an Act of Parliament, either to tenure which is legally secure or to comparable redress.</p>
+<p class="d0" id="p-7"><span class="lab">(7)</span> A person or community dispossessed of property after 19 June 1913 as a result of past racially discriminatory laws or practices is entitled, to the extent provided by an Act of Parliament, either to restitution of that property or to equitable redress.</p>
+<p class="d0" id="p-8"><span class="lab">(8)</span> No provision of this section may impede the state from taking legislative and other measures to achieve land, water and related reform, in order to redress the results of past racial discrimination, provided that any departure from the provisions of this section is in accordance with the provisions of <a href="/s/36/">section 36(1)</a>.</p>
+<p class="d0" id="p-9"><span class="lab">(9)</span> Parliament must enact the legislation referred to in subsection (6).</p>
+  </div>
+  
+</article>
+<div class="grid2">
+  <div><section class="lean"><h3>In Lean</h3><pre><code>def s25 : Provision where
+  key := key!"s25"
+  kind := .section
+  chapter := 2
+  paths := ["1", "2", "2.a", "2.b", "3", "3.a", …]  -- 18 subsections
+  refs := [ … ]  -- 2 references, each checked
+  repealed := false
+  text := law!"No one may be deprived of property except in terms of law of general application, and no l…"</code></pre><a class="src" href="https://github.com/Zaangazowanie/rsa-lean/blob/main/RsaLean/Text/Ch02.lean#L191">RsaLean/Text/Ch02.lean:191 ↗</a></section><section class="checks"><h3>Checked statements <span class="count">1</span></h3><article class="stmt"><header><code class="name">s25_refs</code><span class="ok" title="Checked by the Lean kernel">✓ checked</span></header><p>The 2 references in s25 all resolve, and each is quoted from its text.</p><details><summary>Lean statement</summary><pre><code>theorem s25_refs : constitution.provisionOk s25 = true</code></pre><a class="src" href="https://github.com/Zaangazowanie/rsa-lean/blob/main/RsaLean/Checks/Refs.lean#L22">RsaLean/Checks/Refs.lean:22 ↗</a></details></article></section></div>
+  <aside><section class="side"><h3>References out <span class="count">2</span></h3><ul class="refs"><li><a href="/s/36/#p-1">s 36(1)</a> <span class="muted">from s 25(8)</span></li><li><a href="/s/25/#p-6">s 25(6)</a> <span class="muted">from s 25(9)</span></li></ul></section></aside>
+</div>
+
+</main>
+<footer>
+  <p><strong>A formal model of the text, not legal advice.</strong> For the law, read the official text and consult a lawyer.</p>
+  <p>Code MIT · Text: official public text of the Republic of South Africa ·
+     <a href="https://github.com/Zaangazowanie/rsa-lean">GitHub</a> · <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> ·
+     sister project: <a href="https://bwlean.michaelponcana.com">Botswana</a> ·
+     a <a href="https://www.michaelponcana.com">Michael Poncana</a> project · build 137b937</p>
+</footer>
+</body>
+</html>

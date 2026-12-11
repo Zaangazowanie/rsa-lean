@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings · RSA Lean</title>
+<meta name="description" content="The Constitution of the Republic of South Africa, 1996, formalised in Lean 4 and checked by computer.">
+<link rel="canonical" href="https://rsalean.michaelponcana.com/findings/">
+<meta property="og:title" content="Findings · RSA Lean">
+<meta property="og:description" content="The Constitution of South Africa as code a computer can check.">
+<meta property="og:url" content="https://rsalean.michaelponcana.com/findings/">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
+<script defer src="/site.js?v=4"></script>
+</head>
+<body>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="/"><span class="mark">RSA</span><span class="lean">Lean</span></a>
+  <nav>
+    <a href="/constitution/">Constitution</a>
+    <a href="/amendments/">Amendments</a>
+    <a href="/checks/">Checks</a>
+    <a href="/findings/">Findings</a>
+    <a href="/verify/">Verify</a>
+  </nav>
+  <form class="search" action="/search/" role="search">
+    <input name="q" type="search" placeholder="Search the Constitution" aria-label="Search the Constitution" autocomplete="off">
+  </form>
+</header>
+<main class="">
+<p class="kicker">What Lean found</p><h1>Findings</h1><p class="lede">These come from building the model. Some are proved in Lean, and those link to the statements that prove them. The others are facts from the primary sources that the model had to account for. None of them is a legal opinion.</p>
+<article class="finding"><span class="n">1</span><div><h2>South African Sign Language is missing from the official texts</h2><p>The Constitution Eighteenth Amendment Act, 2023 made South African Sign Language the twelfth official language. It took effect on 26 June 2026 (Proclamation Notice 321 of 2026, Government Gazette 54901). The Department of Justice&#x27;s 2026 printed edition and its website (text dated 7 May 2026) both still list eleven languages in s 6(1), and still carry the old s 6(5)(a)(iii). Lean replays the Act on the printed section 6 and proves that the print differs from the law in force.</p><p><a href="/s/6/">See it →</a> <a class="pill" href="/checks/#eighteenth_replays">eighteenth_replays</a> <a class="pill" href="/checks/#s6_1_as_enacted">s6_1_as_enacted</a> <a class="pill" href="/checks/#print2026_is_out_of_date">print2026_is_out_of_date</a></p></div></article>
+<article class="finding"><span class="n">2</span><div><h2>The commencement proclamation was gazetted with blanks</h2><p>Proclamation Notice 321 of 2026 printed “No. R. ____ 2026” and left the place and date of signing blank. An erratum (Notice 324, GG 54933, 2 July 2026) adds that it was signed at Pretoria on 26 March 2026, and the DoJ acts index gives 26 March 2026 as the commencement. The proclamation says “with immediate effect”, so the two readings are 26 March (signing) and 26 June 2026 (publication). We use 26 June and record both.</p><p><a href="/amendments/#a18">See it →</a> </p></div></article>
+<article class="finding"><span class="n">3</span><div><h2>A reference to a paragraph that has never existed</h2><p>Schedule 6, item 21 says “Section 199(3)(a) of the new Constitution may not be enforced …”. Section 199(3) has no paragraph (a), either today or in the text as adopted in 1996. Lean proves that this reference does not resolve. Every other one of the 313 internal references does.</p><p><a href="/schedule/6/">See it →</a> <a class="pill" href="/checks/#dangling_1">dangling_1</a> <a class="pill" href="/checks/#all_refs_resolve">all_refs_resolve</a></p></div></article>
+<article class="finding"><span class="n">4</span><div><h2>The Sixteenth Amendment took effect before the Fourteenth and Fifteenth</h2><p>Amendments are numbered by assent. The Sixteenth (Matatiele and Gauteng boundaries) commenced on 3 April 2009. The Fourteenth and Fifteenth (ending floor-crossing) commenced on 17 April 2009, two weeks later. Apart from this, every Act took effect in number order.</p><p><a href="/amendments/#a16">See it →</a> <a class="pill" href="/checks/#commencements_not_in_order">commencements_not_in_order</a> <a class="pill" href="/checks/#sixteenth_before_fourteenth">sixteenth_before_fourteenth</a> <a class="pill" href="/checks/#in_order_but_sixteenth">in_order_but_sixteenth</a></p></div></article>
+<article class="finding"><span class="n">5</span><div><h2>The First Amendment was retrospective</h2><p>It was assented to on 28 August 1997, but s 4 deems it in force from 4 February 1997, the day the Constitution itself took effect. It is the only amendment in force before its assent.</p><p><a href="/amendments/#a1">See it →</a> <a class="pill" href="/checks/#first_was_retrospective">first_was_retrospective</a> <a class="pill" href="/checks/#others_prospective">others_prospective</a></p></div></article>
+<article class="finding"><span class="n">6</span><div><h2>The clause that protects the Bill of Rights is itself less protected than s 1</h2><p>Section 74(1) protects s 1 and protects itself with a 75 per cent vote. Section 74(2), which protects Chapter 2, has no such clause: it can be amended under s 74(3) with two thirds of the Assembly, and the NCOP only if s 74(3)(b) applies.</p><p><a href="/s/74/">See it →</a> <a class="pill" href="/checks/#s74_1_protects_itself">s74_1_protects_itself</a> <a class="pill" href="/checks/#s74_2_ordinary">s74_2_ordinary</a></p></div></article>
+<article class="finding"><span class="n">7</span><div><h2>Only dignity and life are wholly beyond emergency powers</h2><p>Of the 27 rights sections, the Table in s 37 protects 7, and only two of those entirely: human dignity (s 10) and life (s 11). The other 20 may be departed from in a state of emergency, within the limits of s 37(4). The fair-trial rights in s 35(3) are protected except paragraph (d), the right to a trial without unreasonable delay.</p><p><a href="/s/37/">See it →</a> <a class="pill" href="/checks/#entirely_protected">entirely_protected</a> <a class="pill" href="/checks/#twenty_rights_derogable">twenty_rights_derogable</a> <a class="pill" href="/checks/#fair_trial_gap">fair_trial_gap</a> <a class="pill" href="/checks/#table_sound">table_sound</a></p></div></article>
+<article class="finding"><span class="n">8</span><div><h2>Printing slips in the official texts</h2><p>The DoJ website prints s 1(b) as “Non-racalism and non-sexism” (the 2026 print has “Non-racialism”). The Table of Non-Derogable Rights prints “subsection 1(i)” for s 28(1)(i). Neither changes the law, but both show that the official texts are not checked against each other.</p><p><a href="/s/1/">See it →</a> </p></div></article>
+</main>
+<footer>
+  <p><strong>A formal model of the text, not legal advice.</strong> For the law, read the official text and consult a lawyer.</p>
+  <p>Code MIT · Text: official public text of the Republic of South Africa ·
+     <a href="https://github.com/Zaangazowanie/rsa-lean">GitHub</a> · <a href="https://github.com/Zaangazowanie/law-lean-core">law-lean-core</a> ·
+     sister project: <a href="https://bwlean.michaelponcana.com">Botswana</a> ·
+     a <a href="https://www.michaelponcana.com">Michael Poncana</a> project · build 137b937</p>
+</footer>
+</body>
+</html>
