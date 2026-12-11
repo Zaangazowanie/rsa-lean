@@ -17,6 +17,10 @@ jobs:
           auto-config: false
           build: true
           use-mathlib-cache: false
+      - name: Build the site (fails if the generator breaks)
+        run: |
+          python3 tools/build_site.py
+          test -s site/dist/index.html && test -s site/dist/s/36/index.html && test -s site/dist/data/threads.json
       - name: Count lines, statements and sorries
         run: python3 tools/stats.py | tee stats.txt
       - uses: actions/upload-artifact@v4
