@@ -204,7 +204,9 @@ def era(n):
 LT = {a["n"]: a for a in threads["amendments"]}
 
 # ---------------------------------------------------------------------------------------------- layout
-CSS_V = "11"
+# the version on style.css and site.js: a hash of their contents, so every change reaches readers past any cache
+import hashlib as _h
+CSS_V = _h.sha1(b"".join(p.read_bytes() for p in sorted((ROOT / "site" / "static").iterdir()))).hexdigest()[:10]
 NAV = [("/", "Explore"), ("/constitution/", "Read"), ("/amendments/", "Amendments"), ("/checks/", "Checks"),
        ("/findings/", "Findings"), ("/verify/", "Verify"), ("/popia/", "POPIA")]
 
