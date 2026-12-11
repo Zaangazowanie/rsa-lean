@@ -86,8 +86,8 @@ theorem untouched_reads_today (p : Provision) (h : untouched amendments p.key = 
   have : Nat.blt d commencement = false := by
     cases h' : Nat.blt d commencement
     · rfl
-    · have h2 : d < commencement := by simpa using h'
-      omega
+    · have h2 : d < commencement := Nat.lt_of_succ_le (Nat.le_of_ble_eq_true h')
+      exact absurd h2 (Nat.not_lt.mpr hd)
   simp [this, hl]
 
 /-- Sections never amended since 1997. -/
