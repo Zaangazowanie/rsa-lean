@@ -1,0 +1,28 @@
+{
+ "_about": "When each provision of POPIA took effect. Every entry cites the instrument that fixed it.",
+ "instruments": [
+  {"id": "R25-2014", "what": "Proclamation R. 25 of 2014", "gazette": "Government Gazette 37544, 11 April 2014",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37544rg10173pro25.pdf", "file": "popia/sources/37544rg10173pro25.pdf",
+   "day": "2014-04-11", "units": [[1, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0], [112, 0], [113, 0]],
+   "words": "section 1; Part A of Chapter 5; section 112; and section 113"},
+  {"id": "R21-2020a", "what": "Proclamation R. 21 of 2020, paragraph (a)", "gazette": "Government Gazette 43461, 22 June 2020",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/202006/43461rg11136pr21.pdf", "file": "popia/sources/43461rg11136pr21.pdf",
+   "day": "2020-07-01", "range": [[2, 38], [55, 109]], "units": [[111, 0], [114, 1], [114, 2], [114, 3]],
+   "words": "sections 2 to 38; sections 55 to 109; section 111; and section 114(1), (2) and (3)"},
+  {"id": "R21-2020b", "what": "Proclamation R. 21 of 2020, paragraph (b)", "gazette": "Government Gazette 43461, 22 June 2020",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/202006/43461rg11136pr21.pdf", "file": "popia/sources/43461rg11136pr21.pdf",
+   "day": "2021-06-30", "units": [[110, 0], [114, 4]], "words": "sections 110 and 114(4)"}
+ ],
+ "applicability": [
+  {"what": "Section 58(2) applies to processing already under way when the Act commenced (s 114(3))",
+   "notices": [
+    {"id": "GN297-2021", "gazette": "Government Gazette 44383, Notice 297, 1 April 2021", "day": "2021-07-01",
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202104/44383gon297.pdf"},
+    {"id": "GN560-2021", "gazette": "Government Gazette 44761, Notice 560, 25 June 2021 (amends Notice 297)", "day": "2022-02-01",
+     "url": "https://www.gov.za/sites/default/files/gcis_document/202106/44761gon560.pdf"}],
+   "inForce": "2022-02-01",
+   "govza": {"url": "https://www.gov.za/documents/protection-personal-information-act", "says": "2021-07-01", "checked": "2026-12-11"}}
+ ],
+ "sections": 115,
+ "subsections": {"114": 4}
+}

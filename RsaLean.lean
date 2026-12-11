@@ -9,3 +9,4 @@ import RsaLean.Model.Amending
 import RsaLean.Model.Emergency
 import RsaLean.Model.Limitation
 import RsaLean.Model.Powers
+import RsaLean.Popia

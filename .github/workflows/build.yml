@@ -14,7 +14,8 @@ jobs:
           python3 tools/inserted.py
           python3 tools/rebuild.py
           python3 tools/gen_lean.py
-          git diff --exit-code -- RsaLean data
+          bash tools/popia_build.sh
+          git diff --exit-code -- RsaLean data popia/data
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
