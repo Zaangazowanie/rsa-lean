@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "4a9a9354547445b092eba0440f03e849f309c927",
+   "rev": "c19c7a2ea5d64fa6b09a9b1a3cc19b90c9c790b0",
    "name": "LawLean",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
